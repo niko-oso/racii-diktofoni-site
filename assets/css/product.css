@@ -117,8 +117,8 @@
 .pp-chips a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 12px;border-radius:100px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:500;transition:box-shadow .2s,color .2s}
 .pp-chips a:hover{box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc-ink)}
 .pp-chips .ico{width:17px;height:17px;color:var(--acc)}
-.pp-promo{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:18px;background:#fff}
-.pp-promo__i{width:42px;height:42px;border-radius:12px;background:#FFF1EA;color:var(--acc);display:grid;place-items:center;flex:none}
+.pp-promo{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;background:#fff}
+.pp-promo__i{width:46px;height:46px;border-radius:13px;background:#FFF1EA;color:var(--acc);display:grid;place-items:center;flex:none}
 .pp-promo b{display:block;font-size:15px;font-weight:650}
 .pp-promo span{display:block;font-size:13.5px;color:var(--mute);line-height:1.45;margin-top:3px}
 
@@ -146,7 +146,7 @@
 .pp .pp-tocart{flex:1;height:54px;border-radius:100px;background:var(--acc);gap:10px;padding:0 20px;font-size:15px}
 .pp .pp-tocart:hover{background:var(--acc-2)}
 .pp .pp-tocart.is-added{background:var(--ok);box-shadow:0 10px 30px -12px rgba(31,184,102,.7)}
-.pp-1click{width:100%;margin-top:8px;height:50px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--txt)}
+.pp-1click{width:100%;margin-top:28px;height:50px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--txt)}
 .pp-1click:hover{box-shadow:inset 0 0 0 1px var(--txt)}
 .pp-svc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .pp-svc__h{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
@@ -515,4 +515,29 @@
   .pp-meta__acts{gap:4px;margin-left:-8px}
   .pp-act{width:40px;padding:0;justify-content:center;background:#fff}
   .pp-act span{display:none}
+}
+
+/* правки 16.12: подарок, логотип бренда, фото менеджера, иконки файлов */
+.pp-promo .pp-promo__i{display:grid;place-items:center;margin-top:0}
+.pp-promo__i .ico{width:22px;height:22px;display:block}
+.pp-brand{gap:0;padding:14px 18px 14px 22px}
+.pp-brand__logo{flex:none;display:flex;align-items:center;padding-right:20px;margin-right:18px;border-right:1px solid var(--line);height:38px}
+.pp-brand__logo img{display:block;width:136px;height:auto}
+.pp-brand > span:not(.pp-brand__logo){flex:1;min-width:0}
+.pp-brand b{font-size:14.5px}
+.pp-help .ava--img{overflow:hidden;background:#E8EBF0}
+.ava--img img{width:100%;height:100%;object-fit:cover;display:block}
+.pp-docs__i{width:40px;height:48px;background:none;border-radius:0;position:relative;display:block;font:inherit;letter-spacing:0}
+.pp-file{display:block;width:40px;height:48px;overflow:visible}
+.pp-file__pg{fill:#fff;stroke:#D5DAE1;stroke-width:1.5}
+.pp-file__fold{fill:#F2F4F7;stroke:#D5DAE1;stroke-width:1.5;stroke-linejoin:round}
+.pp-file__ln{fill:none;stroke:#E2E6EC;stroke-width:2;stroke-linecap:round}
+.pp-docs__i i{position:absolute;left:-3px;bottom:7px;height:17px;padding:0 6px;border-radius:5px;background:var(--acc);color:#fff;font:700 9.5px/17px var(--f);letter-spacing:.06em;font-style:normal;box-shadow:0 4px 10px -4px rgba(255,90,31,.6)}
+.pp-docs__i--zip i{background:var(--txt);box-shadow:0 4px 10px -4px rgba(15,18,24,.5)}
+.pp-docs a:hover .pp-file__pg{stroke:var(--acc)}
+.pp-docs a:hover .pp-file__fold{stroke:var(--acc);fill:#FFF1EA}
+@media (max-width:760px){
+  .pp-brand{padding:12px 14px 12px 16px}
+  .pp-brand__logo{padding-right:14px;margin-right:14px;height:34px}
+  .pp-brand__logo img{width:112px}
 }
