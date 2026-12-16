@@ -148,3 +148,37 @@ body.cool .chips span{background:transparent;box-shadow:inset 0 0 0 1px var(--li
 body.cool .chips label:hover span{background:transparent;box-shadow:inset 0 0 0 1px #CDD3DC}
 body.cool .chips input:checked+span{background:var(--acc);box-shadow:0 8px 20px -10px rgba(255,90,31,.8)}
 body.cool .chips input:focus-visible+span{box-shadow:inset 0 0 0 1px var(--acc),0 0 0 3px rgba(255,90,31,.3)}
+
+/* ---------- Первый экран: без вспышки старого фона (оранжевое свечение + сетка) до загрузки фото ---------- */
+@media (min-width:1081px){
+  body.cool .hero .hero__bg{display:none}
+  body.cool .hero:not(.is-photo) .hero__photo.is-on{opacity:1}
+}
+
+/* ---------- Первый экран: новые широкие баннеры во всю ширину + мягкое затемнение под текстом ---------- */
+@media (min-width:1081px){
+  body.cool .hero .hero__photo[data-photo]{background:#0A0C10}
+  body.cool .hero .hero__photo[data-photo] img{position:absolute;inset:0;left:0;right:0;top:0;bottom:0;width:100%;height:100%;min-height:0;max-width:none;object-fit:cover;object-position:72% 50%;-webkit-mask-image:none;mask-image:none;filter:none}
+  body.cool .hero .hero__photo[data-photo="1"] img{object-position:78% 60%}
+  body.cool .hero .hero__photo[data-photo="2"] img{object-position:82% 35%}
+  body.cool .hero .hero__photo[data-photo="3"] img{object-position:74% 35%}
+  /* затемнение: слева под текстом заметнее, к центру сходит на нет; снизу — под пагинацию; справа сверху не затемняем (лица) */
+  body.cool .hero .hero__photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(90deg,rgba(7,8,11,.74) 0%,rgba(7,8,11,.56) 24%,rgba(7,8,11,.24) 42%,rgba(7,8,11,.06) 54%,rgba(7,8,11,0) 62%),
+    linear-gradient(0deg,rgba(7,8,11,.6) 0%,rgba(7,8,11,.2) 18%,rgba(7,8,11,0) 32%)}
+}
+/* на экранах ниже 1920 первый экран выше пропорции баннера 3:1 — не раздуваем картинку (иначе люди уезжают под текст):
+   ширина не меньше 1640px, прижата к низу и правому краю, верх плавно уходит в тёмный фон */
+@media (min-width:1081px){
+  body.cool .hero .hero__photo[data-photo] img{inset:auto;left:auto;top:auto;right:0;bottom:0;width:max(100%,1640px);height:auto;min-height:0;object-fit:fill;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%);mask-image:linear-gradient(180deg,transparent 0,#000 9%)}
+}
+/* узкий десктоп: на «Диктофонах» сдвигаем кадр так, чтобы мужчина стоял правее текста, а лицо девушки оставалось в кадре */
+@media (min-width:1081px) and (max-width:1300px){
+  body.cool .hero .hero__photo[data-photo] img{width:max(100%,1300px)}
+  body.cool .hero .hero__photo[data-photo="3"] img{right:auto;left:-40px;width:1400px}
+}
+
+/* ---------- Слайдер: вторая кнопка — белая с чёрным текстом ---------- */
+body.cool .slide .btn--ghost-d{background:#fff;color:var(--txt);box-shadow:none}
+body.cool .slide .btn--ghost-d:hover{background:#E8EBF0;color:var(--txt)}
