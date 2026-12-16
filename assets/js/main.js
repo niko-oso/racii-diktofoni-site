@@ -418,6 +418,7 @@ document.querySelectorAll('a[href="#podbor"]').forEach(a => a.addEventListener('
           /* вариант 3: сначала точно центрируем точку, потом открываем балун без автосдвига карты — центр не сбивается с первого клика */
           pm.options.set('balloonAutoPan', false);
           map.balloon.close();
+          if (matchMedia('(max-width:1080px)').matches) box.closest('.map').scrollIntoView({ behavior: 'smooth', block: 'center' }); /* карта под карточками — показываем её */
           map.setCenter(ll, 15, { duration: 400 }).then(() => { map.setCenter(ll, 15); pm.balloon.open(); });
           return;
         }
