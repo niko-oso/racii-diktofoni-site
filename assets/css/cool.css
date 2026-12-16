@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Вариант 3 — холодный светлый. Подключается после light.css (body.light.cool)
+   Единая холодная шкала серого вместо песочной: фон, подложки, поля, линии, тени.
+   Акцент — тот же сигнальный оранжевый #FF5A1F.
+   ========================================================================== */
+body.cool{
+  --paper:#F2F4F7;      /* фон страницы, подложки, поля ввода */
+  --paper-2:#E8EBF0;    /* ховер подложек, вторичные плашки */
+  --line:#E2E6EC;       /* линии, рамки */
+  --mute:#667085;       /* вторичный текст */
+  --txt:#0F1218;        /* основной текст */
+  --txt-d:#F4F6F9;      /* текст на тёмном */
+  --ink:#0D1015; --ink-2:#13171D; --ink-3:#1A1F26; --ink-4:#252B33; /* тёмные блоки — холодный графит */
+  --mute-d:#98A1AE;
+  --card:#FFFFFF;
+  background:var(--paper);
+}
+
+/* ---------- Тени: холодный оттенок вместо коричневого ---------- */
+body.cool .usp__in{box-shadow:0 30px 60px -34px rgba(16,24,40,.28),0 0 0 1px rgba(16,24,40,.04)}
+body.cool .task:hover{box-shadow:0 0 0 1px rgba(255,90,31,.45),0 30px 50px -30px rgba(16,24,40,.28)}
+
+/* ---------- Карточки и подложки с зашитыми тёплыми оттенками ---------- */
+body.cool .usp__it:hover{background:#F8F9FB}
+
+body.cool .pc__img{background:#fff}
+body.cool .art__cov--2,body.cool .art__cov--4{background:radial-gradient(circle at 30% 30%,#fff,#E4E8EE)}
+body.cool .art__cov--3{background:linear-gradient(150deg,#FFE3D6,#F2F4F7)}
+body.cool .art__cov--img{background:#E4E8EE}
+body.cool .map{background:#E6E9EE}
+
+/* ---------- Поля, чекбоксы, рамки ---------- */
+body.cool .cbx__b{border-color:#C8CED8}
+body.cool .b2b2__tabs button::after{box-shadow:inset 0 0 0 1.5px #C8CED8}
+body.cool .dd__btn:hover{box-shadow:inset 0 0 0 1px #B9C1CC}
+body.cool .fld input::placeholder,body.cool .fld textarea::placeholder,body.cool .mdl .dd__val.is-ph{color:#98A2B3}
+body.cool .search input::placeholder{color:#8A94A6}
+
+/* ---------- Плитки иконок в акцентном тоне чуть холоднее и чище ---------- */
+body.cool .sg__i{background:#FFF2EC}
+body.cool .b2b{background:linear-gradient(135deg,#FFFFFF 0%,#F3F5F8 100%);box-shadow:0 0 0 1px rgba(16,24,40,.05)}
+body.cool .b2b3{background:#fff}
+body.cool .art__cov--1{background:radial-gradient(circle at 70% 40%,rgba(255,90,31,.2),transparent 55%),#EDF0F4}
+
+/* ---------- Популярные категории: карточка целиком белая, на ховере — оранжевое свечение за товаром ---------- */
+body.cool .cat:not(.cat--dark){background:#fff;box-shadow:0 0 0 1px rgba(16,24,40,.04)}
+body.cool .cat{isolation:isolate}
+body.cool .cat:not(.cat--dark)::before{right:-40px;bottom:-50px;width:340px;height:340px;background:radial-gradient(circle,rgba(255,90,31,.26) 0%,rgba(255,90,31,.10) 40%,transparent 68%);transition:opacity .4s ease}
+body.cool .cat:not(.cat--dark):hover{box-shadow:0 0 0 1px rgba(255,90,31,.18),0 30px 50px -30px rgba(16,24,40,.28)}
+
+/* ---------- Витрина: табы на белом, выбранный — оранжевый ---------- */
+body.cool .tabs{background:#fff;box-shadow:0 0 0 1px var(--line)}
+body.cool .tab:hover{color:var(--txt)}
+body.cool .tab.is-on{background:var(--acc);color:#fff;box-shadow:0 6px 16px -6px rgba(255,90,31,.55)}
+body.cool .tab.is-on sup{color:rgba(255,255,255,.8)}
+
+/* ---------- Пункты выдачи: светлые карточки с тонкой рамкой и акцентной полосой ---------- */
+body.cool .pt,body.cool .pts .pt:first-of-type,body.cool .pts .pt:last-of-type{background:#fff;box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden;transition:box-shadow .25s}
+body.cool .pt::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:0 3px 3px 0;background:var(--acc);opacity:.0;transition:opacity .25s}
+body.cool .pt:hover{box-shadow:inset 0 0 0 1px #CDD3DC,0 18px 36px -24px rgba(16,24,40,.25)}
+body.cool .pt:hover::before{opacity:1}
+body.cool .pt__n{color:var(--acc)}
+
+/* ---------- Квиз: варианты на белом с тонкой рамкой, выбранный — оранжевая рамка и лёгкий тон ---------- */
+body.cool .qz__opt{background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,background .2s}
+body.cool .qz__opt:hover{background:#fff;box-shadow:inset 0 0 0 1px #CDD3DC,0 10px 24px -16px rgba(16,24,40,.25)}
+body.cool .qz__opt.is-on,body.cool .qz__opt.is-on:hover{background:#FFF7F3;box-shadow:inset 0 0 0 1.5px var(--acc)}
+body.cool .qz__oi{background:#FFF1EA;color:var(--acc)}
+body.cool .qz__opt.is-on .qz__oi{background:#fff;color:var(--acc)}
+body.cool .qz__ck,body.cool .qz__opt:hover .qz__ck{background:#fff;box-shadow:inset 0 0 0 1.5px #C8CED8}
+body.cool .qz__opt.is-on .qz__ck,body.cool .qz__opt.is-on:hover .qz__ck{background:var(--acc);box-shadow:0 4px 12px -4px rgba(255,90,31,.6)}
+
+/* ---------- Поля с фоном: список сфер B2B и e-mail рассылки ---------- */
+body.cool .b2b3 .dd__btn,body.cool .b2b3 .dd__btn:hover{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+body.cool .b2b3 .dd.is-open .dd__btn,body.cool .b2b3 .dd__btn:focus-visible{background:#fff;box-shadow:inset 0 0 0 1px var(--acc),0 0 0 3px rgba(255,90,31,.14)}
+body.cool .sub form{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+body.cool .sub form:focus-within{background:#fff;box-shadow:inset 0 0 0 1px var(--acc),0 0 0 3px rgba(255,90,31,.14)}
+
+/* ---------- Уточнения: квиз без заливки выбранного; без обводок у категорий на ховере, списка сфер и e-mail ---------- */
+body.cool .qz__opt.is-on,body.cool .qz__opt.is-on:hover{background:#fff}
+body.cool .cat:not(.cat--dark):hover{box-shadow:0 30px 50px -30px rgba(16,24,40,.28)}
+body.cool .b2b3 .dd__btn,body.cool .b2b3 .dd__btn:hover,body.cool .b2b3 .dd.is-open .dd__btn,body.cool .b2b3 .dd__btn:focus-visible{background:var(--paper);box-shadow:none}
+body.cool .sub form,body.cool .sub form:focus-within{background:var(--paper);box-shadow:none}
+
+/* ---------- Лёгкая обводка у списка сфер и e-mail; блок «Пункты выдачи» на белом ---------- */
+body.cool .b2b3 .dd__btn,body.cool .b2b3 .dd__btn:hover,body.cool .b2b3 .dd.is-open .dd__btn,body.cool .b2b3 .dd__btn:focus-visible{box-shadow:inset 0 0 0 1px var(--line)}
+body.cool .sub form,body.cool .sub form:focus-within{box-shadow:inset 0 0 0 1px var(--line)}
+body.cool section:has(.pick){background:#fff;padding:100px 0;margin-top:120px}
+@media (max-width:760px){body.cool section:has(.pick){padding:56px 0;margin-top:80px}}
+
+/* ---------- Квиз без тени на ховере; поля — только обводка; карта по высоте текстовой части ---------- */
+body.cool .qz__opt:hover{box-shadow:inset 0 0 0 1px #CDD3DC}
+body.cool .qz__opt.is-on:hover{box-shadow:inset 0 0 0 1.5px var(--acc)}
+body.cool .b2b3 .dd__btn,body.cool .b2b3 .dd__btn:hover,body.cool .b2b3 .dd.is-open .dd__btn,body.cool .b2b3 .dd__btn:focus-visible{background:transparent}
+body.cool .sub form,body.cool .sub form:focus-within{background:transparent}
+body.cool .pick{border-radius:0;overflow:visible;background:transparent;box-shadow:none}
+body.cool .map{border-radius:var(--r-xl);overflow:hidden;min-height:0}
+@media (min-width:1081px){body.cool .pts{padding:0 0 0 48px;justify-content:flex-start}}
+@media (min-width:1081px) and (max-width:1180px){body.cool .pts{padding-left:32px}}
+@media (max-width:1080px){body.cool .pts{padding:32px 0 0}body.cool .map{min-height:400px}}
+@media (max-width:980px){body.cool .map{min-height:360px}}
+@media (max-width:760px){body.cool .pts{padding:28px 0 0}body.cool .map{min-height:300px;border-radius:var(--r-l)}}
+
+/* ---------- Карта с обводкой; перетаскивание витрины ---------- */
+body.cool .map{position:relative}
+body.cool .map{box-shadow:0 1px 3px rgba(16,24,40,.06),0 28px 56px -28px rgba(16,24,40,.28)}
+body.cool .rail{cursor:grab}
+body.cool .rail.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+body.cool .rail.is-drag a{pointer-events:none}
+
+/* ---------- «О магазине»: без верхнего разделителя (и его отступа) и без нижней линии под FAQ ---------- */
+body.cool .seo2{padding-top:0;border-top:0}
+body.cool .faq details:nth-last-child(-n+2){border-bottom:0}
+
+/* ---------- Слайдер: текст, пагинация и стрелки поуже контейнера, равные отступы слева и справа; фон и фото — во всю ширину ---------- */
+@media (min-width:1081px){
+  body.cool .hero .wrap{padding-left:calc(var(--pad) + var(--hin));padding-right:calc(var(--pad) + var(--hin))}
+  body.cool .hero{--hin:clamp(17px,(100vw - 1155px)/5,57px)}
+}
+
+/* ---------- Формы: поля без заливки, только тонкая обводка (как «Сфера деятельности») ---------- */
+body.cool .fld input,body.cool .fld textarea,body.cool .fld select,
+body.cool .fld input:hover,body.cool .fld textarea:hover,body.cool .fld select:hover{background:transparent;border-color:var(--line)}
+body.cool .fld input:hover,body.cool .fld textarea:hover,body.cool .fld select:hover{border-color:#CDD3DC}
+body.cool .fld input:focus,body.cool .fld textarea:focus,body.cool .fld select:focus{background:transparent;border-color:var(--acc)}
+body.cool .fld.is-err input,body.cool .fld.is-err textarea{background:transparent;border-color:#E5484D}
+body.cool .fld input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #fff inset;-webkit-text-fill-color:var(--txt)}
+body.cool .mdl .dd__btn{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+body.cool .mdl .dd__btn:hover{box-shadow:inset 0 0 0 1px #CDD3DC}
+body.cool .mdl .dd.is-open .dd__btn,body.cool .mdl .dd__btn:focus-visible{background:transparent;box-shadow:inset 0 0 0 1px var(--acc)}
+
+/* ---------- Бренды: настоящие логотипы; спокойный монохром, цвет при наведении ---------- */
+body.cool .brand{filter:none}
+body.cool .brand img{display:block;width:auto;height:auto;max-width:136px;max-height:38px;filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}
+body.cool .brand:hover img{filter:none;opacity:1}
+body.cool .brand--mid img{max-height:62px}
+body.cool .brand--yae img{max-width:150px}
+body.cool .brand--inv img,body.cool .brand--inv:hover img{filter:brightness(0)}
+body.cool .brand--inv:hover img{opacity:.9}
+@media (max-width:760px){
+  body.cool .brand img{max-width:104px;max-height:30px}
+  body.cool .brand--mid img{max-height:50px}
+  body.cool .brand--yae img{max-width:114px}
+}
+
+/* Варианты-«чипсы» в формах — тоже без заливки, с тонкой обводкой; выбранный остаётся оранжевым */
+body.cool .chips span{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+body.cool .chips label:hover span{background:transparent;box-shadow:inset 0 0 0 1px #CDD3DC}
+body.cool .chips input:checked+span{background:var(--acc);box-shadow:0 8px 20px -10px rgba(255,90,31,.8)}
+body.cool .chips input:focus-visible+span{box-shadow:inset 0 0 0 1px var(--acc),0 0 0 3px rgba(255,90,31,.3)}

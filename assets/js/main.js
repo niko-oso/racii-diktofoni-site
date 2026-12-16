@@ -412,10 +412,25 @@ document.querySelectorAll('a[href="#podbor"]').forEach(a => a.addEventListener('
         balloonContentBody: rows
       }, { preset: 'islands#dotIcon', iconColor: '#FF5A1F' });
       map.geoObjects.add(pm);
-      pt.addEventListener('click', e => { if (e.target.closest('a')) return; map.setCenter(ll, 15, { duration: 400 }); pm.balloon.open(); });
+      pt.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        if (document.body.classList.contains('cool')) {
+          /* вариант 3: сначала точно центрируем точку, потом открываем балун без автосдвига карты — центр не сбивается с первого клика */
+          pm.options.set('balloonAutoPan', false);
+          map.balloon.close();
+          map.setCenter(ll, 15, { duration: 400 }).then(() => { map.setCenter(ll, 15); pm.balloon.open(); });
+          return;
+        }
+        map.setCenter(ll, 15, { duration: 400 }); pm.balloon.open();
+      });
       return pm;
     });
-    if (marks.length > 1) map.setBounds(map.geoObjects.getBounds(), { checkZoomRange: true, zoomMargin: 50 });
+    if (document.body.classList.contains('cool') && marks.length > 1) {
+      /* вариант 3: обзорный вид — обе точки чуть выше центра, на широкой карте сдвинуты вправо (как в макете) */
+      const ll = marks.map(m => m.geometry.getCoordinates()), lat = (ll[0][0] + ll[1][0]) / 2, lon = (ll[0][1] + ll[1][1]) / 2;
+      const wide = box.offsetWidth >= 700;
+      map.setCenter([lat - 0.027, wide ? lon - 0.18 : lon], 9);
+    } else if (marks.length > 1) map.setBounds(map.geoObjects.getBounds(), { checkZoomRange: true, zoomMargin: 50 });
     box.closest('.map').classList.add('is-loaded');
   };
   /* карта грузится сразу после загрузки страницы (не тормозит первый экран), чтобы к прокрутке до блока уже была готова */
@@ -423,11 +438,10 @@ document.querySelectorAll('a[href="#podbor"]').forEach(a => a.addEventListener('
 })();
 
 /* ===== Выпадающий список «Сфера деятельности» (B2B) ===== */
-(function () {
-  const dd = document.getElementById('b2bSphere'); if (!dd) return;
+document.querySelectorAll('.dd').forEach(function (dd, ddi) {
   const btn = dd.querySelector('.dd__btn'), list = dd.querySelector('.dd__list'), val = dd.querySelector('.dd__val'), inp = dd.querySelector('input');
   const opts = [...list.querySelectorAll('[role="option"]')];
-  opts.forEach((o, i) => o.id = 'b2bSph' + i);
+  opts.forEach((o, i) => o.id = 'dd' + ddi + 'o' + i);
   let act = -1;
   const setAct = i => { act = (i + opts.length) % opts.length; opts.forEach((o, k) => o.classList.toggle('is-act', k === act)); list.setAttribute('aria-activedescendant', opts[act].id); opts[act].scrollIntoView({ block: 'nearest' }); };
   const open = () => { dd.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); const s = opts.findIndex(o => o.getAttribute('aria-selected') === 'true'); setAct(s < 0 ? 0 : s); list.focus({ preventScroll: true }); };
@@ -446,7 +460,10 @@ document.querySelectorAll('a[href="#podbor"]').forEach(a => a.addEventListener('
     else if (e.key === 'Escape' || e.key === 'Tab') { close(e.key === 'Escape'); }
   });
   document.addEventListener('click', e => { if (!dd.contains(e.target)) close(); });
-})();
+  const ph = val.textContent, nrm = x => x.replace(/\s+/g, ' ').trim();
+  dd.ddSet = text => { const i = opts.findIndex(o => nrm(o.textContent) === nrm(text || '')); if (i >= 0) { opts.forEach((o, k) => o.setAttribute('aria-selected', k === i)); val.textContent = opts[i].textContent; val.classList.remove('is-ph'); inp.value = opts[i].textContent; } else { opts.forEach(o => o.setAttribute('aria-selected', 'false')); val.textContent = ph; val.classList.add('is-ph'); inp.value = ''; } };
+  const form = dd.closest('form'); if (form) form.addEventListener('reset', () => setTimeout(() => dd.ddSet('')));
+});
 
 /* ===== Формы: модальные окна, маска телефона, проверка полей ===== */
 (function () {
@@ -486,7 +503,8 @@ document.querySelectorAll('a[href="#podbor"]').forEach(a => a.addEventListener('
   const fields = f => [...f.querySelectorAll('input[required], input[type=email], input[type=tel]')];
   document.querySelectorAll('.mdl form').forEach(f => {
     fields(f).forEach(el => {
-      el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', () => check(el));
+      el.addEventListener('input', () => { el.dataset.touched = '1'; });
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'blur', () => { if (el.type === 'checkbox' || el.dataset.touched) check(el); });
       el.addEventListener('input', () => { if ((el.closest('.fld') || el.closest('.cbx') || {}).classList?.contains('is-err')) check(el); });
     });
     const file = f.querySelector('.file input');
@@ -514,7 +532,7 @@ document.querySelectorAll('a[href="#podbor"]').forEach(a => a.addEventListener('
   const reset = d => {
     const f = d.querySelector('form'), ok = d.querySelector('.frm__ok');
     if (!ok) return;
-    ok.remove(); f.hidden = false; f.reset();
+    ok.remove(); f.hidden = false; f.reset(); f.querySelectorAll('[data-touched]').forEach(x => delete x.dataset.touched);
     f.querySelectorAll('.is-err').forEach(x => x.classList.remove('is-err'));
     f.querySelectorAll('.fld__e').forEach(x => x.innerHTML = '');
     const file = f.querySelector('.file'); if (file) { file.classList.remove('has-file'); const t = file.querySelector('.file__t'); if (t.dataset.def) t.textContent = t.dataset.def; }
@@ -525,7 +543,7 @@ document.querySelectorAll('a[href="#podbor"]').forEach(a => a.addEventListener('
       const d = document.getElementById(a.dataset.modal); if (!d || !d.showModal) return;
       e.preventDefault();
       const fab = document.getElementById('fab'); if (fab) fab.classList.remove('is-open');
-      if (d.id === 'mKp') { const s = document.querySelector('#b2bSphere input'), sel = d.querySelector('select[name=sphere]'); if (s && sel && s.value) { const n = x => x.replace(/\s+/g, ' ').trim(); const o = [...sel.options].find(o => n(o.text) === n(s.value)); if (o) sel.value = o.value; } }
+      if (d.id === 'mKp') { const s = document.querySelector('#b2bSphere input'), k = document.getElementById('kpSphere'); if (s && k && k.ddSet && s.value) k.ddSet(s.value); }
       d.showModal(); document.documentElement.classList.add('mdl-open');
       const first = d.querySelector('input:not([type=radio]):not([type=hidden])'); if (first && matchMedia('(pointer:fine)').matches) first.focus();
       return;
@@ -535,4 +553,34 @@ document.querySelectorAll('a[href="#podbor"]').forEach(a => a.addEventListener('
     if (e.target.matches('dialog.mdl')) e.target.close(); /* клик по фону */
   });
   document.querySelectorAll('dialog.mdl').forEach(d => d.addEventListener('close', () => { document.documentElement.classList.remove('mdl-open'); setTimeout(() => reset(d), 300); }));
+})();
+
+/* ===== Вариант 3: витрина и отзывы перелистываются перетаскиванием мышью ===== */
+(function () {
+  if (!document.body.classList.contains('cool')) return;
+  ['rail', 'rrail'].forEach(id => {
+    const r = document.getElementById(id); if (!r) return;
+    let x0 = 0, s0 = 0, down = false, moved = false;
+    const stepW = () => r.firstElementChild ? r.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(r).columnGap || 16) : 300;
+    r.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; x0 = e.clientX; s0 = r.scrollLeft;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) < 6) return;
+      if (!moved) { moved = true; r.classList.add('is-drag'); }
+      r.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return; down = false;
+      if (!moved) return;
+      const s = stepW(), target = Math.round(r.scrollLeft / s) * s;
+      r.classList.remove('is-drag');
+      r.scrollTo({ left: target, behavior: 'smooth' });
+    });
+    r.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    r.addEventListener('dragstart', e => e.preventDefault());
+  });
 })();

@@ -445,13 +445,13 @@
         <div class="pt" data-ll="47.221246,39.684847">
           <span class="pt__n">ПУНКТ 01 · РОСТОВ-НА-ДОНУ</span>
           <b>ул.&nbsp;Республиканская,&nbsp;1/8</b>
-          <div class="pt__rows"><span><svg class="ico"><use href="#i-clock"/></svg>Пн–Пт 9:00–17:00, Сб–Вс 10:00–16:00</span><span><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+79885443329">+7 (988) 544-33-29</a></span></div>
+          <div class="pt__rows"><span><svg class="ico"><use href="#i-clock"/></svg><i class="nw">Пн–Пт 9:00–17:00,</i> <i class="nw">Сб–Вс 10:00–16:00</i></span><span><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+79885443329">+7 (988) 544-33-29</a></span></div>
           <a href="https://yandex.ru/maps/?rtext=~47.221246%2C39.684847&amp;rtt=auto" target="_blank" rel="noopener" class="pt__go"><svg class="ico"><use href="#i-route"/></svg>Маршрут</a>
         </div>
         <div class="pt" data-ll="47.366128,39.716971">
           <span class="pt__n">ПУНКТ 02 · АКСАЙСКИЙ РАЙОН</span>
           <b>х.&nbsp;Нижнетемерницкий, ул.&nbsp;Гайдара,&nbsp;6к2</b>
-          <div class="pt__rows"><span><svg class="ico"><use href="#i-clock"/></svg>Пн–Пт 9:00–17:00, Сб–Вс 10:00–16:00</span><span><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+79034051010">+7 (903) 405-10-10</a></span></div>
+          <div class="pt__rows"><span><svg class="ico"><use href="#i-clock"/></svg><i class="nw">Пн–Пт 9:00–17:00,</i> <i class="nw">Сб–Вс 10:00–16:00</i></span><span><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+79034051010">+7 (903) 405-10-10</a></span></div>
           <a href="https://yandex.ru/maps/?rtext=~47.366128%2C39.716971&amp;rtt=auto" target="_blank" rel="noopener" class="pt__go"><svg class="ico"><use href="#i-route"/></svg>Маршрут</a>
         </div>
       </div>
@@ -562,10 +562,28 @@
         <label class="fld"><span class="fld__l">Компания или ИНН</span><input type="text" name="company" autocomplete="organization" placeholder="ООО «Компания»"></label>
         <label class="fld"><span class="fld__l">Телефон <i>*</i></span><input type="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" required data-err="Введите телефон полностью"><span class="fld__e"></span></label>
         <label class="fld"><span class="fld__l">E-mail</span><input type="email" name="email" autocomplete="email" placeholder="mail@company.ru" data-err="Проверьте адрес почты"><span class="fld__e"></span></label>
-        <label class="fld"><span class="fld__l">Сфера деятельности</span><span class="sel"><select name="sphere">
-          <option value="">Выберите сферу</option>
-          <option>Кафе, рестораны и отели</option><option>Стройка и девелопмент</option><option>Охрана и ЧОП</option><option>Склад и логистика</option><option>Производство и заводы</option><option>Торговые центры и магазины</option><option>Мероприятия и ивенты</option><option>Медицина и клиники</option><option>Школы и образование</option><option>ЖКХ и управляющие компании</option><option>Транспорт и такси</option><option>Сельское хозяйство</option><option>Энергетика и нефтегаз</option><option>Спорт и фитнес-клубы</option><option>Госучреждения</option><option>Другая сфера</option>
-        </select><svg class="ico"><use href="#i-chev"/></svg></span></label>
+        <div class="fld fld--dd"><span class="fld__l" id="kpSphereLbl">Сфера деятельности</span><div class="dd dd--fld" id="kpSphere">
+          <button type="button" class="dd__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="kpSphereLbl kpSphereVal"><span class="dd__val is-ph" id="kpSphereVal">Выберите сферу</span><svg class="ico dd__chev"><use href="#i-chev"/></svg></button>
+          <ul class="dd__list" role="listbox" tabindex="-1" aria-labelledby="kpSphereLbl">
+            <li role="option" aria-selected="false">Кафе, рестораны и&nbsp;отели</li>
+            <li role="option" aria-selected="false">Стройка и&nbsp;девелопмент</li>
+            <li role="option" aria-selected="false">Охрана и&nbsp;ЧОП</li>
+            <li role="option" aria-selected="false">Склад и&nbsp;логистика</li>
+            <li role="option" aria-selected="false">Производство и&nbsp;заводы</li>
+            <li role="option" aria-selected="false">Торговые центры и&nbsp;магазины</li>
+            <li role="option" aria-selected="false">Мероприятия и&nbsp;ивенты</li>
+            <li role="option" aria-selected="false">Медицина и&nbsp;клиники</li>
+            <li role="option" aria-selected="false">Школы и&nbsp;образование</li>
+            <li role="option" aria-selected="false">ЖКХ и&nbsp;управляющие компании</li>
+            <li role="option" aria-selected="false">Транспорт и&nbsp;такси</li>
+            <li role="option" aria-selected="false">Сельское хозяйство</li>
+            <li role="option" aria-selected="false">Энергетика и&nbsp;нефтегаз</li>
+            <li role="option" aria-selected="false">Спорт и&nbsp;фитнес-клубы</li>
+            <li role="option" aria-selected="false">Госучреждения</li>
+            <li role="option" aria-selected="false">Другая сфера</li>
+          </ul>
+          <input type="hidden" name="sphere" value="">
+        </div></div>
         <fieldset class="fld"><legend class="fld__l">Сколько раций нужно</legend>
           <div class="chips">
             <label><input type="radio" name="qty" value="до 5" checked><span>до 5</span></label>
