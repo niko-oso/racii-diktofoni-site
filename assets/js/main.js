@@ -35,6 +35,7 @@ if (/shot/.test(location.search)) document.documentElement.classList.add('shot')
     { id: 'sale', name: 'Уценка', icon: 'percent', cnt: 21,
       cols: [['Уценённые', 8], ['Сток и витринные образцы', 7], ['Восстановленные', 4], ['Бывшие в употреблении', 2]], tasks: [], brands: [] }
   ];
+  window.SHOP_MEGA = MEGA;
 
   const R = (o) => ({ dev: 'radio', o });
   const P = {
@@ -105,6 +106,7 @@ if (/shot/.test(location.search)) document.documentElement.classList.add('shot')
     hdr.classList.add('is-compact'); const small = hdr.offsetHeight;
     hdr.classList.toggle('is-compact', was);
     hdr.style.setProperty('--hdr-gap', Math.max(0, full - small) + 'px');
+    document.documentElement.style.setProperty('--hdr-full', full + 'px'); document.documentElement.style.setProperty('--hdr-small', small + 'px');
     void hdr.offsetHeight;
     hdr.style.transition = ''; $$('*', hdr).forEach(el => el.style.transition = '');
   }
@@ -121,7 +123,9 @@ if (/shot/.test(location.search)) document.documentElement.classList.add('shot')
   document.fonts && document.fonts.ready.then(measureGap);
 
   /* ======================= Hero slider ======================= */
-  const hero = $('#hero'), slides = $$('.slide', hero), bars = $$('.hbar', hero);
+  const hero = $('#hero');
+  if (hero) { /* слайдер есть только на главной */
+  const slides = $$('.slide', hero), bars = $$('.hbar', hero);
   let cur = 0, timer;
   function go(n) {
     cur = (n + slides.length) % slides.length;
@@ -142,19 +146,21 @@ if (/shot/.test(location.search)) document.documentElement.classList.add('shot')
   hero.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
   hero.addEventListener('touchend', e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) go(cur + (d < 0 ? 1 : -1)); sx = null; });
   go(0);
+  }
 
   /* ======================= Showcase ======================= */
+  const PLINK = document.body.classList.contains('cool') ? 'product.html' : '#'; /* вариант 3: карточки ведут на страницу товара */
   const stLbl = { hit: ['Хит', 'st--hit'], new: ['Новинка', 'st--new'], sale: ['', 'st--sale'] };
   function card(k) {
     const p = P[k];
     const sale = p.op ? Math.round((1 - p.p / p.op) * 100) : 0;
     const st = p.st.map(s => s === 'sale' ? (sale ? `<span class="st st--sale">−${sale}%</span>` : '') : `<span class="st ${stLbl[s][1]}">${stLbl[s][0]}</span>`).join('');
     return `<article class="pc">
-      <a href="#" class="pc__img"><div class="stickers">${st}</div>${p.img ? `<img src="${p.img}" alt="${p.n}" loading="lazy">` : `<span data-dev="${p.dev}" data-o='${esc(JSON.stringify(p.o))}' style="height:100%;display:flex;align-items:center;justify-content:center"></span>`}</a>
+      <a href="${PLINK}" class="pc__img"><div class="stickers">${st}</div>${p.img ? `<img src="${p.img}" alt="${p.n}" loading="lazy">` : `<span data-dev="${p.dev}" data-o='${esc(JSON.stringify(p.o))}' style="height:100%;display:flex;align-items:center;justify-content:center"></span>`}</a>
       <div class="pc__acts"><button type="button" aria-label="В избранное">${ico('heart')}</button><button type="button" aria-label="Сравнить">${ico('cmp')}</button></div>
       <div class="pc__body">
         <div class="pc__meta"><span>${p.b.toUpperCase()}</span><span class="pc__rate">${ico('star')}${p.r.toFixed(1).replace('.', ',')}<span>(${p.rc})</span></span></div>
-        <a href="#" class="pc__name">${p.n}</a>
+        <a href="${PLINK}" class="pc__name">${p.n}</a>
         <div class="pc__specs">${p.sp.map(s => `<span>${s}</span>`).join('')}</div>
         <div class="pc__avail"><i></i>В наличии · самовывоз сегодня</div>
         <div class="pc__foot">
@@ -163,7 +169,9 @@ if (/shot/.test(location.search)) document.documentElement.classList.add('shot')
         </div>
       </div></article>`;
   }
+  window.SHOP_CARD = card; window.SHOP_PREP = el => { renderDevices(el); typo(el); };
   const rail = $('#rail');
+  if (rail && $('#sprev')) { /* витрина с табами — только на главной */
   function fill(tab) {
     rail.innerHTML = TABS[tab].map(card).join('');
     renderDevices(rail); typo(rail);
@@ -180,14 +188,19 @@ if (/shot/.test(location.search)) document.documentElement.classList.add('shot')
     next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8;
   }
   rail.addEventListener('scroll', upd, { passive: true });
-  const step = (r) => (r.firstElementChild ? r.firstElementChild.getBoundingClientRect().width + 16 : 300);
   $('#sprev').addEventListener('click', () => rail.scrollBy({ left: -step(rail), behavior: 'smooth' }));
   $('#snext').addEventListener('click', () => rail.scrollBy({ left: step(rail), behavior: 'smooth' }));
   fill('hit');
+  }
 
+  const step = (r) => (r.firstElementChild ? r.firstElementChild.getBoundingClientRect().width + 16 : 300);
+  /* стрелки у любых лент: data-rail-prev / data-rail-next = id ленты */
+  $$('[data-rail-prev],[data-rail-next]').forEach(b => b.addEventListener('click', () => { const r = document.getElementById(b.dataset.railPrev || b.dataset.railNext); if (r) r.scrollBy({ left: (b.dataset.railPrev ? -1 : 1) * step(r), behavior: 'smooth' }); }));
   const rrail = $('#rrail');
+  if (rrail && $('#rprev')) {
   $('#rprev').addEventListener('click', () => rrail.scrollBy({ left: -step(rrail), behavior: 'smooth' }));
   $('#rnext').addEventListener('click', () => rrail.scrollBy({ left: step(rrail), behavior: 'smooth' }));
+  }
 
   /* ======================= Cart toast ======================= */
   const toast = $('#toast'); let tt;
@@ -196,7 +209,7 @@ if (/shot/.test(location.search)) document.documentElement.classList.add('shot')
     const b = e.target.closest('.tocart'); if (!b) return;
     b.classList.add('is-added'); b.querySelector('span').textContent = 'В корзине';
     const k = Object.keys(P).find(k => P[k].n === b.dataset.name);
-    cartN++; cartSum += k ? P[k].p : 0;
+    cartN++; cartSum += k ? P[k].p : (+b.dataset.price || 0);
     $$('[data-cart-n]').forEach(x => x.textContent = cartN);
     $$('[data-cart-sum]').forEach(x => x.textContent = rub(cartSum));
     $('#toastTxt').textContent = b.dataset.name + ' — в корзине';
@@ -204,10 +217,10 @@ if (/shot/.test(location.search)) document.documentElement.classList.add('shot')
   });
 
   /* ======================= Brands marquee ======================= */
-  const tr = $('#brandsTrack'); tr.innerHTML += tr.innerHTML;
+  const tr = $('#brandsTrack'); if (tr) tr.innerHTML += tr.innerHTML;
 
   /* ======================= FAB, SEO, footer ======================= */
-  $('#fabBtn').addEventListener('click', () => $('#fab').classList.toggle('is-open'));
+  $('#fabBtn') && $('#fabBtn').addEventListener('click', () => $('#fab').classList.toggle('is-open'));
   $$('.fcol h4').forEach(h => h.addEventListener('click', () => h.parentNode.classList.toggle('is-open')));
 
   /* ======================= Reveal ======================= */
@@ -315,7 +328,7 @@ addEventListener('mousedown', () => document.documentElement.classList.remove('k
           <div class="qz__act"><a href="#" class="btn btn--acc btn--sm">Смотреть подборку <svg class="ico ico--arr"><use href="#i-arr"/></svg></a><button type="button" class="qz__again" id="qzAgain">Пройти заново</button></div>
         </div>
         <div class="qz__res-r">
-          <ul class="qz__picks">${top.map((k, i) => `<li><a href="#"><span class="qz__pi"><img src="${PP[k].img}" alt=""></span><span class="qz__pn">${i === 0 ? '<em>Лучшее совпадение</em>' : ''}${t(PP[k].n)}</span><b>${rub(PP[k].p)}</b></a></li>`).join('')}</ul>
+          <ul class="qz__picks">${top.map((k, i) => `<li><a href="${document.body.classList.contains('cool') ? 'product.html' : '#'}"><span class="qz__pi"><img src="${PP[k].img}" alt=""></span><span class="qz__pn">${i === 0 ? '<em>Лучшее совпадение</em>' : ''}${t(PP[k].n)}</span><b>${rub(PP[k].p)}</b></a></li>`).join('')}</ul>
         </div>
         <form class="qz__send" onsubmit="event.preventDefault();this.classList.add('is-sent')">
           <span class="qz__send-ic"><svg class="bico"><use href="#b-tg"/></svg><svg class="bico"><use href="#b-max"/></svg></span>
@@ -559,8 +572,7 @@ document.querySelectorAll('.dd').forEach(function (dd, ddi) {
 /* ===== Вариант 3: витрина и отзывы перелистываются перетаскиванием мышью ===== */
 (function () {
   if (!document.body.classList.contains('cool')) return;
-  ['rail', 'rrail'].forEach(id => {
-    const r = document.getElementById(id); if (!r) return;
+  document.querySelectorAll('.rail').forEach(r => {
     let x0 = 0, s0 = 0, down = false, moved = false;
     const stepW = () => r.firstElementChild ? r.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(r).columnGap || 16) : 300;
     r.addEventListener('pointerdown', e => {
