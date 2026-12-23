@@ -636,7 +636,7 @@
 @media (max-width: 760px) { .sec--sub { padding-top: 56px; } .sub::before { left: 4px; width: 150px; height: 150px; } }
 /* Комплект: шаги — больше воздуха до карточек, кружки в акцентном цвете */
 .bnd__how { margin-bottom: 26px; }
-.bnd__how i { background: var(--acc); box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--acc) 70%, transparent); }
+.bnd__how i { background: var(--ink); }
 @media (max-width: 760px) { .bnd__how { margin-bottom: 20px; } }
 /* Без синих обводок: активное состояние — мягкая заливка */
 .vlist button { border-color: transparent; background: var(--bg); }
