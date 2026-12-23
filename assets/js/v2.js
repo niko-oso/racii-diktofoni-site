@@ -265,7 +265,7 @@
   var sm = $('#specsMore');
   if (sm) sm.addEventListener('click', function () {
     var on = $('#specsBox').classList.toggle('is-all');
-    sm.firstChild.textContent = on ? 'Свернуть ' : 'Все характеристики ';
+    sm.firstChild.textContent = on ? 'Свернуть ' : 'Все\u00a0характеристики ';
     $('.ico', sm).style.transform = on ? 'rotate(180deg)' : '';
   });
 

@@ -648,3 +648,9 @@
 .bi:not(.is-on):hover { box-shadow: var(--sh); }
 /* Комплект: все карточки белые, выбор — только чекбокс */
 .bi, .bi.is-on:not(.bi--base), .bi--base { background: var(--card); }
+.specs-more { display: flex; width: max-content; margin: 24px auto 0; }
+/* Комплектация: тоньше рамка карточки, фото крупнее */
+.kit li { padding: 8px 8px 16px; gap: 14px; }
+.kit li > span, .kit li > i { height: 180px; padding: 10px; }
+@media (max-width: 760px) { .kit li { padding: 6px 6px 14px; } .kit li > span, .kit li > i { height: 140px; padding: 8px; } }
+.sl--pic img { object-position: 50% 50%; }
