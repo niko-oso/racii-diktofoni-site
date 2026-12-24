@@ -675,3 +675,106 @@
 
 /* ленты карточек: привязка с учётом бокового отступа */
 .rng, .use, .bnd__g, .prev { scroll-padding-inline: var(--pad); }
+
+/* мобилка: одна плашка за раз — покупка занимает место нижнего меню */
+@media (max-width: 760px) {
+  .mbar { bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 86; }
+  body:not(.is-buy) .mbar.is-on { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
+  .is-buy .tabbar { transform: translateY(calc(100% + 30px)); opacity: 0; visibility: hidden; pointer-events: none; }
+  .mbar.is-on ~ .pal { bottom: calc(var(--tab) + 10px); }
+  .mbar.is-on ~ .totop { bottom: calc(var(--tab) + 16px); }
+}
+@keyframes tbBump { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.45); } 65% { transform: scale(.9); } }
+.tabbar b.is-bump { animation: tbBump .6s var(--ease); }
+
+/* бренд над заголовком: логотип, под ним «N моделей бренда» — блок по высоте равен кнопкам действий */
+.pp-brand { align-items: center; }
+.pp-brand a.pp-brand__l { flex-direction: column; align-items: flex-start; justify-content: center; gap: 7px; min-width: 0; height: 44px; }
+.pp-brand__l img { height: 15px; }
+.pp-brand__l span { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 1; white-space: nowrap; }
+.pp-brand__l .ico { width: 14px; height: 14px; transition: transform .2s; }
+.pp-brand__l:hover .ico { transform: translateX(2px); }
+.pp-acts { gap: 6px; flex: none; }
+.pp-acts button { width: 44px; height: 44px; border-radius: 13px; }
+
+/* мобилка: два лейбла в одну строку — иконка крупнее, текст в две строки, всё по центру по вертикали */
+@media (max-width: 760px) {
+  .plq { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .plq > span { height: auto; min-height: 54px; padding: 9px 12px; gap: 10px; align-items: center; font-size: 13px; line-height: 1.25; border-radius: 12px; }
+  .plq > span > .ico { width: 22px; height: 22px; flex: none; }
+}
+@media (max-width: 360px) { .plq > span { padding: 8px 10px; gap: 8px; font-size: 12.5px; } .plq > span > .ico { width: 20px; height: 20px; } }
+.plq .plq__t, .plq .plq__x { display: inline; height: auto; padding: 0; border-radius: 0; font: inherit; gap: 0; background: none; }
+@media (max-width: 760px) { .plq > span { padding: 9px 12px; } .plq .plq__t { display: block; } }
+@media (max-width: 420px) { .plq .plq__x { display: none; } }
+@media (max-width: 760px) {
+  .plq { grid-template-columns: min-content minmax(0, 1fr); }
+  .plq > span { padding: 9px 12px 9px 11px; gap: 9px; }
+  .plq .plq__x { display: none; }
+}
+@media (max-width: 760px) { .plq > span { padding: 9px 10px; gap: 8px; font-size: 12.5px; } }
+@media (max-width: 760px) { .plq--warn .plq__t { max-width: 130px; } }
+
+/* мини-блок дальности: картинка всегда у верхнего края карточки, цифры — на одной линии внизу */
+.rmini__c { align-items: stretch; align-content: start; grid-template-rows: auto 1fr; }
+.rmini__c div { display: flex; flex-direction: column; justify-content: flex-end; }
+.rmini__g { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 360px) { .rmini__c div { padding: 8px 7px; } .rmini__c b { font-size: 14px; } .rmini__c small { font-size: 11px; } }
+.rmini__c { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 360px) { .rmini__g { gap: 6px; } .rmini__c div { padding: 7px 6px 8px; } .rmini__c b { font-size: 13px; letter-spacing: -.01em; } }
+
+/* доставка: иконка и цена по центру пункта по вертикали */
+.dl li { align-items: center; }
+.dl li .ico { margin-top: 0; }
+
+/* консультант: аватар крупнее, текст отодвинут от аватара, кнопки не слипаются с текстом */
+.help { gap: 10px; }
+.help .ava { width: 54px; height: 54px; margin-right: 6px; }
+.help > span:nth-child(2) { margin-right: 6px; }
+@media (max-width: 440px) {
+  .help { gap: 8px; }
+  .help .ava { width: 48px; height: 48px; margin-right: 6px; }
+  .help > span:nth-child(2) { margin-right: 4px; }
+}
+@media (max-width: 360px) { .help .ava { width: 44px; height: 44px; margin-right: 4px; } .help a { width: 34px; height: 34px; } .help b { font-size: 14px; } }
+@media (max-width: 360px) { .help { gap: 6px; padding: 12px 10px; font-size: 12.5px; } .help .ava { width: 42px; height: 42px; } .help a { width: 32px; height: 32px; border-radius: 9px; } .help a svg { width: 19px; height: 19px; } .help > span:nth-child(2) { margin-right: 2px; } }
+
+/* мобилка: над табами карточки +10px, под ними до первого раздела −10px */
+@media (max-width: 760px) { .pnav { margin-top: 38px; } #range { padding-top: 46px; } }
+
+/* испытания: без карточки инженера — видео на всю высоту левой части */
+.tst__r { grid-template-rows: 1fr; }
+@media (min-width: 1081px) { .tst__vis > img { object-position: 20% 50%; } }
+@media (max-width: 1080px) { .tst__vis > img { object-position: 20% 22%; } }
+@media (max-width: 760px) { .sec-h--row { gap: 12px; } .sec-h--row > div:first-child { flex: 1 1 auto; } }
+/* отзывы и вопросы: кнопка справа на одной линии с двухстрочным заголовком */
+@media (max-width: 760px) { .sec-h--row > .btn { flex: none; margin-bottom: 2px; } }
+@media (max-width: 360px) { .sec-h--row > .btn { padding: 0 14px; font-size: 13.5px; } }
+
+/* отзывы: сводка рейтинга отдельно от ленты отзывов */
+.prevw { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; }
+.prevw > .prev { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1180px) { .prevw { grid-template-columns: 1fr; } }
+/* мобилка: светлая горизонтальная сводка над лентой */
+@media (max-width: 1180px) {
+  .prevw { gap: 12px; }
+  .prevw > .rev-sum { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 20px; align-items: center; background: var(--card); color: var(--txt); padding: 18px 18px 18px 20px; border-radius: var(--r); border: 0; }
+  .prevw > .rev-sum > b { grid-column: 1; grid-row: 1; font-size: 46px; color: var(--ink); align-self: end; }
+  .prevw > .rev-sum > div:not(.bars) { grid-column: 1; grid-row: 2 / 4; align-self: start; }
+  .prevw > .rev-sum .stars { margin: 6px 0 4px; }
+  .prevw > .rev-sum .stars .ico { width: 14px; height: 14px; }
+  .prevw > .rev-sum p { color: var(--mute); font-size: 13px; white-space: nowrap; }
+  .prevw > .rev-sum .bars { grid-column: 2; grid-row: 1 / 4; margin: 0; padding-left: 20px; border-left: 1px solid var(--line); gap: 5px; align-self: center; }
+  .prevw > .rev-sum .bars div { grid-template-columns: 10px minmax(0, 1fr) 20px; gap: 8px; color: var(--mute); font-size: 12.5px; }
+  .prevw > .rev-sum .bars i { display: block; background: var(--bg); }
+}
+@media (max-width: 360px) { .prevw > .rev-sum { column-gap: 14px; padding: 16px 14px; } .prevw > .rev-sum > b { font-size: 40px; } .prevw > .rev-sum .bars { padding-left: 14px; } }
+@media (max-width: 1180px) and (min-width: 761px) {
+  .prevw > .rev-sum { grid-template-columns: auto minmax(0, 1fr); column-gap: 40px; padding: 26px 32px; }
+  .prevw > .rev-sum > b { font-size: 60px; }
+  .prevw > .rev-sum .bars { padding-left: 40px; gap: 7px; }
+  .prevw > .rev-sum .bars div { font-size: 13.5px; }
+}
+
+/* лейбл «Нужна регистрация частот»: фирменный синий вместо охры — информационный, в палитре сайта */
+.plq--warn { background: color-mix(in srgb, var(--hot) 12%, #fff); color: var(--hot); box-shadow: none; }

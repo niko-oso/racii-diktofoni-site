@@ -636,3 +636,24 @@
     last = y;
   }, { passive: true });
 })();
+
+/* ===== карточка товара, мобилка: плашка покупки и нижнее меню сменяют друг друга в одном месте =====
+   вниз — плашка «цена · 1 клик · в корзину» вместо меню; вверх — меню; после «В корзину» — меню и отклик счётчика */
+(function () {
+  var mbar = document.getElementById('mbar'), tb = document.getElementById('tabbar'); if (!mbar || !tb) return;
+  var B = document.body, last = scrollY, added = false;
+  var set = function (on) { B.classList.toggle('is-buy', on); };
+  addEventListener('scroll', function () {
+    var y = scrollY;
+    if (added || !mbar.classList.contains('is-on') || tb.classList.contains('is-cat')) set(false);
+    else if (y > last + 4) set(true);
+    else if (y < last - 4) set(false);
+    last = y;
+  }, { passive: true });
+  var add = mbar.querySelector('[data-cart-add]');
+  if (add) add.addEventListener('click', function () {
+    added = true; set(false);
+    var b = tb.querySelector('[data-cart]');
+    if (b) { b.classList.remove('is-bump'); void b.offsetWidth; b.classList.add('is-bump'); }
+  });
+})();
