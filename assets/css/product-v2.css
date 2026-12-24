@@ -626,14 +626,10 @@
 .fi em { position: absolute; left: -6px; bottom: 7px; padding: 3px 6px; border-radius: 5px; background: var(--c); color: #fff; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .04em; line-height: 1; box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--c) 70%, transparent); }
 .docs__dl { width: 36px; height: 36px; padding: 9px; border-radius: 50%; background: var(--bg); color: var(--ink); flex: none; transform: rotate(90deg); transition: background-color .2s, color .2s; }
 .docs a:hover .docs__dl { background: var(--acc); color: #fff; }
-/* Подписка: отступ сверху в ритме карточки, свечение подарка не заходит на край */
+/* Подписка: отступ сверху в ритме карточки */
 .psec.sec--last { padding-bottom: 0; }
 .sec--sub { padding-top: 80px; }
-.sub::before { left: 24px; width: 220px; height: 220px; background: radial-gradient(closest-side, color-mix(in srgb, var(--acc) 11%, transparent), transparent); }
-.sub__gift { filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--acc) 22%, transparent)); }
-[data-theme="tech"] .sub__gift { filter: hue-rotate(208deg) saturate(1.15) drop-shadow(0 12px 14px color-mix(in srgb, var(--acc) 22%, transparent)); }
-[data-theme="mini"] .sub__gift { filter: hue-rotate(236deg) saturate(.9) drop-shadow(0 12px 14px color-mix(in srgb, var(--acc) 22%, transparent)); }
-@media (max-width: 760px) { .sec--sub { padding-top: 56px; } .sub::before { left: 4px; width: 150px; height: 150px; } }
+@media (max-width: 760px) { .sec--sub { padding-top: 56px; } }
 /* Комплект: шаги — больше воздуха до карточек, кружки в акцентном цвете */
 .bnd__how { margin-bottom: 26px; }
 .bnd__how i { background: var(--ink); }
@@ -654,3 +650,28 @@
 .kit li > span, .kit li > i { height: 180px; padding: 10px; }
 @media (max-width: 760px) { .kit li { padding: 6px 6px 14px; } .kit li > span, .kit li > i { height: 140px; padding: 8px; } }
 .sl--pic img { object-position: 50% 50%; }
+
+/* видео-слайд с готовой обложкой: без своей подписи и кнопки */
+.sl--vcover img { object-position: 50% 60%; }
+
+/* панель покупки на мобилке — над нижним меню */
+@media (max-width: 760px) { .mbar { bottom: var(--tab); padding-bottom: 10px; border-bottom: 1px solid var(--line); } }
+@media (max-width: 760px) {
+  .pal, .totop { transition: bottom .3s var(--ease), opacity .3s, transform .3s, visibility .3s; }
+  .mbar.is-on ~ .pal { bottom: calc(var(--tab) + 84px); }
+  .mbar.is-on ~ .totop { bottom: calc(var(--tab) + 88px); }
+}
+@media (max-width: 760px) { .mbar { left: 10px; right: 10px; bottom: calc(var(--tab) + 18px); border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 14px 30px -16px rgba(6, 10, 26, .35); } }
+@media (max-width: 760px) { .mbar.is-on ~ .pal { bottom: calc(var(--tab) + 104px); } .mbar.is-on ~ .totop { bottom: calc(var(--tab) + 108px); } }
+@media (max-width: 760px) { .mbar { transform: translateY(calc(100% + var(--tab) + 40px)); opacity: 0; transition: transform .35s var(--ease), opacity .25s; } .mbar.is-on { transform: none; opacity: 1; } }
+
+/* панель «В корзину» уходит вместе с нижним меню у футера */
+@media (max-width: 760px) {
+  .is-tabhid .mbar.is-on { transform: translateY(calc(100% + var(--tab) + 40px)); opacity: 0; pointer-events: none; }
+  .is-tabhid .mbar.is-on ~ .pal { bottom: 10px; }
+  .is-tabhid .mbar.is-on ~ .totop { bottom: 16px; }
+}
+@media (max-width: 760px) { body.v2-pp { padding-bottom: 0; } }
+
+/* ленты карточек: привязка с учётом бокового отступа */
+.rng, .use, .bnd__g, .prev { scroll-padding-inline: var(--pad); }

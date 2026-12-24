@@ -109,10 +109,10 @@
   var heroImg = $('#heroImg img');
   function placeHot() {
     if (!heroImg) return;
-    var box = $('#hero').getBoundingClientRect();
+    var box = $('#hero').getBoundingClientRect(), ib = heroImg.getBoundingClientRect();
     var iw = +heroImg.dataset.w, ih = +heroImg.dataset.h;
-    var k = Math.max(box.width / iw, box.height / ih);
-    var ox = (box.width - iw * k) * 0.68, oy = (box.height - ih * k) * 0.5;
+    var k = Math.max(ib.width / iw, ib.height / ih);
+    var ox = (ib.left - box.left) + (ib.width - iw * k) * 0.68, oy = (ib.top - box.top) + (ib.height - ih * k) * 0.5;
     $$('.hot').forEach(function (h) {
       var x = ox + h.dataset.x * k, y = oy + h.dataset.y * k;
       h.style.left = x + 'px'; h.style.top = y + 'px';
@@ -573,4 +573,66 @@
   if (scrim) scrim.addEventListener('click', function () { toggle(false); });
   mega.addEventListener('click', function (e) { if (e.target.closest('[data-mega-close]')) toggle(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
+})();
+
+/* аккордеоны details[name]: открыт только один (запасной вариант для старых браузеров) */
+(function () {
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (!d.open || !d.matches || !d.matches('details[name]')) return;
+    document.querySelectorAll('details[name="' + d.getAttribute('name') + '"][open]').forEach(function (o) { if (o !== d) o.open = false; });
+  }, true);
+})();
+
+/* мобильное меню: бургер, поиск, каталог */
+(function () {
+  var m = document.getElementById('mnav'), b = document.getElementById('burger');
+  if (!m || !b) return;
+  function set(on, focusSearch) {
+    m.classList.toggle('is-open', on);
+    m.setAttribute('aria-hidden', on ? 'false' : 'true');
+    b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    document.body.classList.toggle('is-mnav', on);
+    if (on && focusSearch) setTimeout(function () { document.getElementById('mnavQ').focus(); }, 320);
+  }
+  b.addEventListener('click', function () { set(!m.classList.contains('is-open')); });
+  var s = document.getElementById('mSearch');
+  if (s) s.addEventListener('click', function () { set(true, true); });
+  m.addEventListener('click', function (e) {
+    if (e.target.closest('[data-mnav-cat]')) { set(false); var c = document.getElementById('catBtn'); if (c) setTimeout(function () { c.click(); }, 50); return; }
+    if (e.target.closest('[data-mnav-close]')) set(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 900) set(false); });
+})();
+
+/* нижнее меню: каталог и поиск */
+(function () {
+  var t = document.getElementById('tabbar'); if (!t) return;
+  t.addEventListener('click', function (e) {
+    if (e.target.closest('[data-tab-cat]')) { var c = document.getElementById('catBtn'); if (c) c.click(); }
+    if (e.target.closest('[data-tab-search]')) { var s = document.getElementById('mSearch'); if (s) s.click(); }
+  });
+})();
+
+/* нижнее меню: состояние кнопки «Каталог» = открыт ли каталог */
+(function () {
+  var t = document.getElementById('tabbar'), c = document.getElementById('catBtn'); if (!t || !c) return;
+  var sync = function () { t.classList.toggle('is-cat', c.getAttribute('aria-expanded') === 'true'); };
+  new MutationObserver(sync).observe(c, { attributes: true, attributeFilter: ['aria-expanded'] }); sync();
+})();
+
+/* ===== нижнее меню (мобилка): прячется, когда долистали до футера; при скролле вверх возвращается ===== */
+(function () {
+  var tb = document.getElementById('tabbar'), ftr = document.querySelector('.ftr'); if (!tb || !ftr) return;
+  var last = scrollY, hid = false, B = document.body;
+  var set = function (h) { if (h === hid) return; hid = h; tb.classList.toggle('is-hid', h); B.classList.toggle('is-tabhid', h); };
+  addEventListener('scroll', function () {
+    var y = scrollY, inFtr = ftr.getBoundingClientRect().top < innerHeight - 20;
+    if (tb.classList.contains('is-cat') || B.classList.contains('is-mnav')) { last = y; return; }
+    if (!inFtr) set(false);
+    else if (y < last - 2) set(false);
+    else if (y > last + 2) set(true);
+    last = y;
+  }, { passive: true });
 })();
