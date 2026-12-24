@@ -778,3 +778,8 @@
 
 /* лейбл «Нужна регистрация частот»: фирменный синий вместо охры — информационный, в палитре сайта */
 .plq--warn { background: color-mix(in srgb, var(--hot) 12%, #fff); color: var(--hot); box-shadow: none; }
+
+/* лайтбокс: тёмная подложка рамки — без белой каймы по краям и в углах тёмных слайдов */
+.lbx__frame { background: var(--ink); isolation: isolate; }
+.lbx__frame .track { background: var(--ink); }
+.lbx__frame .sl--photo img, .lbx__frame .sl--video img { display: block; width: calc(100% + 2px); height: calc(100% + 2px); margin: -1px; }

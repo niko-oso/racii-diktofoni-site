@@ -1,7 +1,7 @@
 /* =========================================================
    racii-diktofoni.ru — ВАРИАНТ ДИЗАЙНА 2
    Самостоятельный файл: не зависит от main.css / cool.css.
-   Три палитры: tech (синий, по умолчанию), eng (графит + оранжевый), mini (минимализм: графит + фиолетовый)
+   Четыре палитры: tech (синий, по умолчанию), eng (графит + оранжевый), navy (тёмно-синий), violet (светло-фиолетовый)
    ========================================================= */
 
 :root,
@@ -34,21 +34,6 @@
   --ok: #1E9E57;
   --hot: #E5262B;
   --sky: #E9E6E0;
-}
-[data-theme="mini"] {
-  --acc: #5A3EE0;
-  --acc-h: #472DC2;
-  --acc-2: #A996FF;
-  --ink: #111114;
-  --ink-2: #1E1E23;
-  --bg: #F5F5F7;
-  --card: #FFFFFF;
-  --line: #E6E6EA;
-  --mute: #696A72;
-  --txt: #111114;
-  --ok: #138A52;
-  --hot: #E5383B;
-  --sky: #E9E7F2;
 }
 
 :root {
@@ -1256,7 +1241,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .sub__l { display: flex; align-items: center; gap: 32px; }
 .sub__gift { flex: none; width: 130px; height: auto; transform: rotate(-6deg); filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--acc) 30%, transparent)); }
 [data-theme="tech"] .sub__gift { filter: hue-rotate(208deg) saturate(1.15) drop-shadow(0 18px 24px color-mix(in srgb, var(--acc) 30%, transparent)); }
-[data-theme="mini"] .sub__gift { filter: hue-rotate(236deg) saturate(.9) drop-shadow(0 18px 24px color-mix(in srgb, var(--acc) 30%, transparent)); }
+
 .sub h2 { font-size: clamp(26px, 2.4vw, 36px); font-weight: 780; letter-spacing: -.025em; line-height: 1.1; }
 .sub p { color: var(--mute); margin-top: 12px; font-size: 15.5px; }
 .sub__f { display: flex; gap: 8px; padding: 6px; border-radius: 99px; background: var(--bg); transition: box-shadow .2s; }
@@ -1413,7 +1398,7 @@ html.mega-lock .fab, html.mega-lock .totop { display: none; }
 .sub::before { left: 24px; width: 220px; height: 220px; background: radial-gradient(closest-side, color-mix(in srgb, var(--acc) 11%, transparent), transparent); }
 .sub__gift { filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--acc) 22%, transparent)); }
 [data-theme="tech"] .sub__gift { filter: hue-rotate(208deg) saturate(1.15) drop-shadow(0 12px 14px color-mix(in srgb, var(--acc) 22%, transparent)); }
-[data-theme="mini"] .sub__gift { filter: hue-rotate(236deg) saturate(.9) drop-shadow(0 12px 14px color-mix(in srgb, var(--acc) 22%, transparent)); }
+
 @media (max-width: 760px) { .sub::before { left: 4px; width: 150px; height: 150px; } }
 /* Мега-меню: промо ИИ-подбора — фото рации на скале фоном всей карточки */
 .mega__promo::before { display: none; }
@@ -1725,3 +1710,34 @@ body.is-mnav { overflow: hidden; }
   .st--ok { font-size: 0; gap: 0; width: 26px; padding: 0; justify-content: center; }
   .st--ok .ico { width: 15px; height: 15px; }
 }
+
+/* лев в логотипе перекрашивается под палитру */
+[data-theme="eng"] { --lion-1: #FFC24A; --lion-2: #FF8A2A; --lion-3: #FF4D1F; }
+
+/* ===== Тёмно-синяя: глубокий кобальт, светлее «чернильного» --ink ===== */
+[data-theme="navy"] {
+  --acc: #2648A8; --acc-h: #1D3A8E; --acc-2: #7FA6FF;
+  --ink: #0A1330; --ink-2: #16214A;
+  --bg: #F1F4FA; --card: #FFFFFF; --line: #E0E6F2; --mute: #57627D; --txt: #0A1330;
+  --ok: #10A45B; --hot: #FF6A2B; --sky: #DFE7F7;
+  --grad: linear-gradient(120deg, #1F3E9C 0%, #2C55BE 55%, #3F74DA 100%);
+  --grad-h: linear-gradient(120deg, #19338A 0%, #2448A8 55%, #3364C6 100%);
+  --lion-1: #9CC0FF; --lion-2: #4A7BE0; --lion-3: #1F3E9C;
+}
+[data-theme="navy"] .btn--acc { box-shadow: 0 12px 28px -12px rgba(38, 72, 168, .7), inset 0 1px 0 rgba(255, 255, 255, .18); }
+[data-theme="navy"] .hero h1 span, [data-theme="navy"] .ai h2 span { background: linear-gradient(100deg, #D4E3FF 0%, #94B6FF 50%, #6F93F0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme="navy"] .sub__gift { filter: hue-rotate(214deg) saturate(.75) brightness(.9) drop-shadow(0 12px 14px color-mix(in srgb, var(--acc) 22%, transparent)); }
+
+/* ===== Фиолетовая: светлый лавандово-фиолетовый ===== */
+[data-theme="violet"] {
+  --acc: #7354F5; --acc-h: #6040E6; --acc-2: #C3A8FF;
+  --ink: #120E26; --ink-2: #1F1A3A;
+  --bg: #F5F3FC; --card: #FFFFFF; --line: #E8E3F5; --mute: #665F80; --txt: #120E26;
+  --ok: #10A45B; --hot: #FF5E3A; --sky: #ECE6FB;
+  --grad: linear-gradient(120deg, #6A4BF2 0%, #8A6BFF 55%, #B08CFF 100%);
+  --grad-h: linear-gradient(120deg, #5A3BE0 0%, #7957F2 55%, #9C76F5 100%);
+  --lion-1: #E2C8FF; --lion-2: #A585FF; --lion-3: #6A4BF2;
+}
+[data-theme="violet"] .btn--acc { box-shadow: 0 12px 28px -12px rgba(115, 84, 245, .7), inset 0 1px 0 rgba(255, 255, 255, .2); }
+[data-theme="violet"] .hero h1 span, [data-theme="violet"] .ai h2 span { background: linear-gradient(100deg, #F0E2FF 0%, #C6A8FF 50%, #9C86FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme="violet"] .sub__gift { filter: hue-rotate(238deg) saturate(.9) drop-shadow(0 12px 14px color-mix(in srgb, var(--acc) 24%, transparent)); }

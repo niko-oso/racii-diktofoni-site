@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/v2.css">
 <link rel="preload" as="image" href="assets/img/hero-main.jpg" fetchpriority="high">
-<script>try{var q=(location.search.match(/[?&]theme=(tech|eng|mini)/)||[])[1],t=q||localStorage.getItem('v2theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var q=(location.search.match(/[?&]theme=(tech|eng|navy|violet)/)||[])[1],t=q||localStorage.getItem('v2theme');if(!/^(tech|eng|navy|violet)$/.test(t))t="tech";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="v2 v2-home">
 <script src="assets/js/v2-sprite.js"></script>
@@ -450,7 +450,7 @@
 <div class="pal" id="pal" aria-label="Палитра концепта"><span>Палитра:</span>
   <button type="button" data-th="tech"><i style="background:linear-gradient(120deg,#3355FF,#22B8FF)"></i><span>Синяя</span></button>
   <button type="button" data-th="eng"><i style="background:#FF5A1F"></i><span>Инженерная</span></button>
-  <button type="button" data-th="mini"><i style="background:#5A3EE0"></i><span>Минимализм</span></button>
+  <button type="button" data-th="navy"><i style="background:linear-gradient(120deg,#1F3E9C,#3F74DA)"></i><span>Тёмно-синяя</span></button><button type="button" data-th="violet"><i style="background:linear-gradient(120deg,#6A4BF2,#B08CFF)"></i><span>Фиолетовая</span></button>
 </div>
 <!-- ============ плавающие кнопки: наверх и связь ============ -->
 <button class="totop" id="totop" type="button" aria-label="Наверх"><svg class="ico"><use href="#i-arr"/></svg></button>
