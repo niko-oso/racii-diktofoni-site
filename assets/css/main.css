@@ -2092,3 +2092,11 @@ body.is-mnav { overflow: hidden; }
   .tabbar__cat i { top: -16px; width: 42px; height: 42px; margin-left: -21px; border-radius: 14px; }
   .tabbar__cat .ico { width: 22px; height: 22px; }
 }
+/* поиск над баннером: без подложки, только обводка; крестик очистки белый (в белой шапке — штатный) */
+.hdr--over:not(.is-solid) .search { background: transparent; border-color: rgba(255, 255, 255, .3); -webkit-backdrop-filter: none; backdrop-filter: none; transition: border-color .2s; }
+.hdr--over:not(.is-solid) .search:hover { border-color: rgba(255, 255, 255, .45); }
+.hdr--over:not(.is-solid) .search:focus-within { border-color: rgba(255, 255, 255, .6); }
+.hdr--over:not(.is-solid) .search input::placeholder { color: rgba(255, 255, 255, .8); }
+.hdr--over:not(.is-solid) .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-left: 8px; cursor: pointer; opacity: .85;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.hdr--over:not(.is-solid) .search input::-webkit-search-cancel-button:hover { opacity: 1; }
