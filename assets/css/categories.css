@@ -1,0 +1,121 @@
+/* =========================================================
+   Каталог: все разделы (categories.html) — поверх main.css и catalog.css
+   ========================================================= */
+
+/* ---------- плитки разделов 1-го уровня ---------- */
+.ks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.ks__i { position: relative; grid-column: span 4; display: flex; flex-direction: column; min-width: 0; padding: 28px 28px 24px; border-radius: var(--r); background: var(--card); overflow: hidden; transition: box-shadow .3s, transform .3s var(--ease); }
+.ks__i:hover { box-shadow: var(--sh-l); }
+.ks__i--main { grid-column: span 8; }
+
+.ks__h { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; max-width: calc(100% - 130px); }
+.ks__h h2 { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
+.ks__h h2 a { transition: color .2s; }
+.ks__h h2 a:hover { color: var(--acc); }
+.ks__h span { font-size: 14px; color: var(--mute); }
+
+.ks__img { position: absolute; top: 20px; right: 20px; width: 120px; height: 120px; object-fit: contain; object-position: right top; filter: drop-shadow(0 10px 14px rgba(6, 10, 26, .16)); transition: transform .4s var(--ease); pointer-events: none; }
+.ks__i:hover .ks__img { transform: scale(1.05); }
+
+.ks__l { position: relative; z-index: 1; list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 2px; }
+.ks__l a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 15px; font-weight: 500; line-height: 1.3; border-bottom: 1px solid var(--line); transition: color .2s; }
+.ks__l li:last-child a { border-bottom: 0; }
+.ks__l a:hover { color: var(--acc); }
+.ks__l small { flex: none; font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+.ks__f { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; }
+.ks__f .link { margin-left: auto; }
+.ks__more { font-size: 14px; font-weight: 600; color: var(--mute); transition: color .2s; }
+.ks__more:hover { color: var(--acc); }
+
+/* главный раздел «Рации»: список в две колонки, крупное фото справа */
+.ks__i--main { padding-right: 300px; }
+.ks__i--main .ks__h { max-width: none; }
+.ks__i--main .ks__h h2 { font-size: 30px; }
+.ks__i--main .ks__img { top: auto; bottom: 0; right: 24px; width: 260px; height: 92%; object-position: center bottom; }
+.ks__i--main .ks__l { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.ks__i--main .ks__l li:nth-last-child(2) a { border-bottom: 0; }
+
+/* малые разделы: иконка, название, подразделы строкой */
+.ks__i--s { grid-column: span 3; padding: 22px 22px 20px; }
+.ks__i--s .ks__h { max-width: none; }
+.ks__i--s .ks__h h2 { font-size: 18px; }
+.ks__ic { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: 14px; background: var(--soft); color: var(--acc); }
+.ks__ic .ico { width: 24px; height: 24px; }
+.ks__i--sale .ks__ic { background: color-mix(in srgb, var(--hot) 12%, #fff); color: var(--hot); }
+.ks__i--s .ks__l { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; }
+.ks__i--s .ks__l a { padding: 0; border: 0; font-size: 14px; color: var(--mute); }
+.ks__i--s .ks__l a:hover { color: var(--acc); }
+
+/* блоки ниже: отступ как у листинга */
+.v2-cats .lsec:first-of-type { padding-top: 88px; }
+
+/* ---------- планшет ---------- */
+@media (max-width: 1099px) {
+  .ks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ks__i, .ks__i--s { grid-column: span 1; }
+  .ks__i--main { grid-column: 1 / -1; padding-right: 260px; }
+  .ks__i--main .ks__img { width: 220px; right: 16px; }
+}
+
+/* ---------- мобилка ---------- */
+@media (max-width: 767px) {
+  .ks { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ks__i, .ks__i--main { padding: 22px 20px 20px; }
+  .ks__h { max-width: calc(100% - 96px); }
+  .ks__h h2, .ks__i--main .ks__h h2 { font-size: 21px; }
+  .ks__img, .ks__i--main .ks__img { top: 16px; bottom: auto; right: 16px; width: 84px; height: 84px; object-position: right top; }
+  .ks__i--main .ks__h { max-width: calc(100% - 96px); }
+  /* подразделы — чипсами, чтобы плитка не растягивалась */
+  .ks__l, .ks__i--main .ks__l { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .ks__l a, .ks__l li:last-child a, .ks__i--main .ks__l li:nth-last-child(2) a { gap: 6px; padding: 8px 12px; border: 0; border-radius: 99px; background: var(--bg); font-size: 14px; }
+  .ks__f { padding-top: 16px; }
+  .ks__i--s { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; padding: 18px 20px; }
+  .ks__ic { grid-row: 1 / span 2; width: 44px; height: 44px; margin: 0; border-radius: 12px; }
+  .ks__i--s .ks__h { max-width: none; }
+  .ks__i--s .ks__l { margin-top: 8px; gap: 2px 12px; }
+  .ks__i--s .ks__l a, .ks__i--s .ks__l li:last-child a { padding: 0; background: none; border-radius: 0; font-size: 13.5px; }
+  .v2-cats .lsec:first-of-type { padding-top: 56px; }
+}
+
+/* обычные плитки: картинка в потоке справа от заголовка — не наезжает на список */
+.ks__i:not(.ks__i--main):not(.ks__i--s) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 16px; }
+.ks__i:not(.ks__i--main):not(.ks__i--s) .ks__h { grid-column: 1; grid-row: 1; max-width: none; align-self: start; }
+.ks__i:not(.ks__i--main):not(.ks__i--s) .ks__img { position: static; grid-column: 2; grid-row: 1; width: 104px; height: 104px; margin: -8px -8px 0 0; }
+.ks__i:not(.ks__i--main):not(.ks__i--s) .ks__l { grid-column: 1 / -1; grid-row: 2; margin-top: 14px; }
+.ks__i:not(.ks__i--main):not(.ks__i--s) .ks__f { grid-column: 1 / -1; grid-row: 3; align-self: end; }
+@media (max-width: 767px) {
+  .ks__i:not(.ks__i--main):not(.ks__i--s) .ks__img { width: 84px; height: 84px; margin: -6px -4px 0 0; }
+  .ks__i:not(.ks__i--main):not(.ks__i--s) .ks__l { margin-top: 12px; }
+}
+
+/* все разделы — одинаковые карточки, сетка 3×3 */
+.ks__i { grid-column: span 4; }
+@media (max-width: 1099px) {
+  .ks__i { grid-column: span 1; }
+  /* 9-я карточка на планшете — во всю ширину, список в две колонки, чтобы не оставалась одна */
+  .ks__i:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ks__i:last-child:nth-child(odd) .ks__l { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .ks__i:last-child:nth-child(odd) .ks__l li:nth-last-child(2) a { border-bottom: 0; }
+}
+@media (max-width: 767px) {
+  .ks__i:last-child:nth-child(odd) { grid-column: auto; }
+}
+/* мобила: подразделы — списком с разделителями, как на ПК */
+@media (max-width: 767px) {
+  .ks .ks__i .ks__l { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 16px; }
+  .ks .ks__i .ks__l a, .ks .ks__i .ks__l li:nth-last-child(2) a { justify-content: space-between; gap: 12px; padding: 11px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; font-size: 15px; }
+  .ks .ks__i .ks__l li:last-child a { border-bottom: 0; }
+  .ks .ks__i .ks__f { padding-top: 12px; }
+}
+/* «Уценка» — обычная карточка (одна колонка списка), как остальные */
+@media (max-width: 1099px) {
+  .ks .ks__i:last-child:nth-child(odd) { grid-column: span 1; }
+  .ks .ks__i:last-child:nth-child(odd) .ks__l { grid-template-columns: minmax(0, 1fr); }
+  .ks .ks__i:last-child:nth-child(odd) .ks__l li:nth-last-child(2) a { border-bottom: 1px solid var(--line); }
+}
+/* мобила: «Весь раздел» — по левому краю */
+@media (max-width: 767px) {
+  .ks .ks__i .ks__f { justify-content: flex-start; }
+  .ks .ks__i .ks__f .link { margin-left: 0; }
+}

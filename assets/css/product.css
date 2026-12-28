@@ -133,7 +133,7 @@
 .pp-brand a:hover { color: var(--acc); }
 .pp-acts { display: flex; gap: 4px; }
 .pp-acts button { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--mute); background: var(--card); }
-.pp-acts button:hover, .pp-acts button[aria-pressed="true"] { color: var(--hot); }
+.pp-acts button:hover, .pp-acts button[aria-pressed="true"] { color: var(--acc); }
 .pp-acts .ico { width: 20px; height: 20px; }
 .pp-h1 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
 .pp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 14px; color: var(--mute); }
@@ -170,7 +170,7 @@
 .buy__parts { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: var(--bg); font-size: 14px; width: 100%; text-align: left; }
 .buy__parts .ico { width: 18px; height: 18px; color: var(--acc); }
 .buy__parts b { white-space: nowrap; }
-.buy__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.buy__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 .buy__btns .btn { height: 56px; font-size: 16.5px; padding: 0 14px; }
 .buy__sub { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-size: 14px; }
 .buy__sub a, .buy__sub button { display: inline-flex; align-items: center; gap: 6px; color: var(--acc); font-weight: 600; }
@@ -794,3 +794,15 @@
 }
 /* переключатель источника: двухстрочная подпись выровнена по левому краю */
 .srcsw button { text-align: left; line-height: 1.2; }
+
+/* длинные крошки на мобиле: затухание слева, когда начало цепочки уехало */
+.crumbs.is-long { -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px); mask-image: linear-gradient(90deg, transparent, #000 32px); }
+/* «Проверено специалистами» — в одну строку на всех ширинах */
+@media (max-width: 760px) {
+  .plq--ok .plq__t { display: inline; white-space: nowrap; }
+  .plq--ok .plq__w { display: inline; }
+  .plq > .plq--ok { align-items: center; height: 34px; min-height: 0; padding: 0 12px; }
+}
+.pp-acts button[data-cmpt][aria-pressed="true"] { color: var(--acc); }
+.pp-acts button[data-tg][aria-pressed="true"] .ico { fill: currentColor; }
+.pp-acts button[data-cmpt][aria-pressed="true"] .ico { stroke-width: 2.6; }

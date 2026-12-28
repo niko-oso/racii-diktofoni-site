@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/main.css?v=1228b">
 <link rel="preload" as="image" href="assets/img/hero-main.jpg" fetchpriority="high">
 <script>try{var q=(location.search.match(/[?&]theme=(tech|eng|violet)/)||[])[1],t=q||localStorage.getItem('v2theme');if(!/^(tech|eng|violet)$/.test(t))t="tech";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -31,16 +31,17 @@
       <a class="hicon m-only hicon--max" href="#" aria-label="Написать в MAX"><svg class="bico"><use href="#b-max"/></svg></a>
       <a class="hicon m-only hicon--tel" href="tel:+79885443329" aria-label="Позвонить"><svg class="ico"><use href="#i-phone"/></svg></a>
       <button class="hicon m-only" id="mSearch" type="button" aria-label="Поиск"><svg class="ico"><use href="#i-search"/></svg></button>
-      <a class="hicon hicon--fav" href="#" aria-label="Избранное"><svg class="ico"><use href="#i-heart"/></svg><b>3</b></a>
-      <a class="hicon hicon--cart" href="#" aria-label="Корзина"><svg class="ico"><use href="#i-cart"/></svg><b data-cart>2</b></a>
-      <a class="hicon d-only" href="#" aria-label="Войти"><svg class="ico"><use href="#i-user"/></svg></a>
+      <a class="hicon hicon--fav" href="fav.html" aria-label="Избранное"><svg class="ico"><use href="#i-heart"/></svg><b data-favn>3</b></a>
+      <a class="hicon hicon--cmp" href="compare.html" aria-label="Сравнение товаров"><svg class="ico"><use href="#i-cmp"/></svg><b data-cmpn>4</b></a>
+      <a class="hicon hicon--cart" href="cart.html" aria-label="Корзина"><svg class="ico"><use href="#i-cart"/></svg><b data-cart>2</b></a>
+      <a class="hicon d-only" href="#" data-modal="mLogin" aria-label="Войти"><svg class="ico"><use href="#i-user"/></svg></a>
     </nav>
   </div>
   <div class="wrap hdr__nav">
-    <a href="#">Рации</a><a href="#">Антенны</a><a href="#">Усилители связи</a><a href="#">Гарнитуры</a><a href="#">Диктофоны</a><a href="#">Аксессуары</a>
-    <a href="#">Акции</a><a href="#b2b">Для&nbsp;организаций</a>
+    <a href="catalog.html">Рации</a><a href="#">Антенны</a><a href="#">Усилители связи</a><a href="#">Гарнитуры</a><a href="#">Диктофоны</a><a href="#">Аксессуары</a>
+    <a href="#">Акции</a><a href="b2b.html">Для&nbsp;организаций</a>
     <span class="sp"></span>
-    <a href="#ai" class="is-ai"><svg class="ico"><use href="#i-spark"/></svg>Подбор с&nbsp;ИИ</a>
+    <a href="podbor.html" class="is-ai"><svg class="ico"><use href="#i-spark"/></svg>Подбор с&nbsp;ИИ</a>
     <div class="thm thm--hdr"><button type="button" class="thm__btn" aria-haspopup="menu" aria-expanded="false" aria-label="Цвет сайта" title="Цвет сайта"><span class="thm__ic"><svg class="ico"><use href="#i-palette"/></svg><i class="thm__cur"></i></span><span class="thm__lbl">Цвет</span><svg class="ico thm__chev"><use href="#i-chev"/></svg></button><div class="thm__menu" role="menu" aria-label="Цвет сайта"><span class="thm__h">Цвет сайта</span><button type="button" role="menuitemradio" data-th="tech"><i style="background:linear-gradient(120deg,#3355FF,#22B8FF)"></i>Синий<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="eng"><i style="background:#FF5A1F"></i>Оранжевый<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="violet"><i style="background:linear-gradient(120deg,#6A4BF2,#B08CFF)"></i>Фиолетовый<svg class="ico thm__ok"><use href="#i-check"/></svg></button></div></div>
   </div>
   <div class="mega" id="mega" aria-label="Каталог">
@@ -52,7 +53,7 @@
         <h4>Не&nbsp;знаете, какая рация нужна?</h4>
         <p>Опишите задачу&nbsp;— ИИ-консультант предложит 3&nbsp;модели из&nbsp;наличия.</p>
         <img class="mega__bg" src="assets/img/mega-ai.jpg" alt="" aria-hidden="true" loading="lazy">
-        <a href="#ai" class="btn btn--acc btn--sm" data-mega-close>Подобрать с&nbsp;ИИ <svg class="ico"><use href="#i-arr"/></svg></a>
+        <a href="podbor.html" class="btn btn--acc btn--sm" data-mega-close>Подобрать с&nbsp;ИИ <svg class="ico"><use href="#i-arr"/></svg></a>
       </div>
     </div>
   </div>
@@ -61,10 +62,10 @@
 <!-- ============ НИЖНЕЕ МЕНЮ (мобилка) ============ -->
 <nav class="tabbar" id="tabbar" aria-label="Навигация магазина">
   <button type="button" data-tab-search><svg class="ico"><use href="#i-search"/></svg><span>Поиск</span></button>
-  <a href="#"><svg class="ico"><use href="#i-heart"/></svg><b>3</b><span>Избранное</span></a>
+  <a href="fav.html"><svg class="ico"><use href="#i-heart"/></svg><b data-favn>3</b><span>Избранное</span></a>
   <button type="button" class="tabbar__cat" data-tab-cat aria-label="Каталог"><i><svg class="ico tabbar__g"><use href="#i-grid"/></svg><svg class="ico tabbar__x"><use href="#i-x"/></svg></i><span>Каталог</span></button>
-  <a href="#"><svg class="ico"><use href="#i-cart"/></svg><b data-cart>2</b><span>Корзина</span></a>
-  <a href="#"><svg class="ico"><use href="#i-user"/></svg><span>Профиль</span></a>
+  <a href="cart.html"><svg class="ico"><use href="#i-cart"/></svg><b data-cart>2</b><span>Корзина</span></a>
+  <a href="#" data-modal="mLogin"><svg class="ico"><use href="#i-user"/></svg><span>Профиль</span></a>
 </nav>
 <!-- ============ МОБИЛЬНОЕ МЕНЮ ============ -->
 <div class="mnav" id="mnav" aria-hidden="true">
@@ -77,20 +78,22 @@
     <label class="mnav__s"><svg class="ico"><use href="#i-search"/></svg><input type="search" placeholder="Поиск по&nbsp;каталогу" id="mnavQ"></label>
     <button class="mnav__cat" type="button" data-mnav-cat><svg class="ico"><use href="#i-grid"/></svg><span>Каталог товаров</span><svg class="ico mnav__go"><use href="#i-chev"/></svg></button>
     <nav class="mnav__l" aria-label="Разделы">
-      <a href="#"><svg class="ico"><use href="#i-radio"/></svg>Рации</a>
+      <a href="catalog.html"><svg class="ico"><use href="#i-radio"/></svg>Рации</a>
       <a href="#"><svg class="ico"><use href="#i-antenna"/></svg>Антенны</a>
       <a href="#"><svg class="ico"><use href="#i-signal"/></svg>Усилители связи</a>
       <a href="#"><svg class="ico"><use href="#i-headset"/></svg>Гарнитуры</a>
       <a href="#"><svg class="ico"><use href="#i-mic"/></svg>Диктофоны</a>
       <a href="#"><svg class="ico"><use href="#i-box"/></svg>Аксессуары</a>
       <a href="#"><svg class="ico"><use href="#i-percent"/></svg>Акции</a>
-      <a href="#b2b" data-mnav-close><svg class="ico"><use href="#i-store"/></svg>Для&nbsp;организаций</a>
+      <a href="compare.html"><svg class="ico"><use href="#i-cmp"/></svg>Сравнение товаров</a>
+      <a href="fav.html"><svg class="ico"><use href="#i-heart"/></svg>Избранное</a>
+      <a href="b2b.html" data-mnav-close><svg class="ico"><use href="#i-store"/></svg>Для&nbsp;организаций</a>
     </nav>
     <div class="mnav__g">
       <details name="mnav"><summary>Покупателям<svg class="ico"><use href="#i-chev"/></svg></summary><nav><a href="#">Доставка и&nbsp;оплата</a><a href="#">Гарантия и&nbsp;сервис</a><a href="#">Возврат</a><a href="#">Бонусная программа</a></nav></details>
       <details name="mnav"><summary>Компания<svg class="ico"><use href="#i-chev"/></svg></summary><nav><a href="#">О&nbsp;магазине</a><a href="#">Испытания</a><a href="#">Статьи</a><a href="#">Контакты</a></nav></details>
     </div>
-    <a class="mnav__ai" href="#ai" data-mnav-close><svg class="ico"><use href="#i-spark"/></svg>Подбор с&nbsp;ИИ<small>Подберём рацию под&nbsp;вашу задачу</small></a>
+    <a class="mnav__ai" href="podbor.html" data-mnav-close><svg class="ico"><use href="#i-spark"/></svg>Подбор с&nbsp;ИИ<small>Подберём рацию под&nbsp;вашу задачу</small></a>
     <div class="thm thm--mnav"><span class="thm__h">Цвет сайта</span><div class="thm__row"><button type="button" role="menuitemradio" data-th="tech"><i style="background:linear-gradient(120deg,#3355FF,#22B8FF)"></i>Синий<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="eng"><i style="background:#FF5A1F"></i>Оранжевый<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="violet"><i style="background:linear-gradient(120deg,#6A4BF2,#B08CFF)"></i>Фиолетовый<svg class="ico thm__ok"><use href="#i-check"/></svg></button></div></div>
     <div class="mnav__c">
       <a href="tel:+79885443329">+7 (988) 544-33-29</a>
@@ -114,15 +117,15 @@
   </div>
 
   <div class="hot hot--l" data-slide="0" data-x="958" data-y="590"><button class="hot__dot" type="button" aria-label="Портативные рации"><svg class="ico"><use href="#i-plus"/></svg></button>
-    <a class="hot__card" href="#cats"><img src="assets/img/cats/portable.webp" alt=""><span><b>Портативные рации</b><small>Защита до&nbsp;IP67, работа в&nbsp;мороз</small><em>от&nbsp;1&nbsp;990&nbsp;₽</em></span></a></div>
+    <a class="hot__card" href="catalog.html"><img src="assets/img/cats/portable.webp" alt=""><span><b>Портативные рации</b><small>Защита до&nbsp;IP67, работа в&nbsp;мороз</small><em>от&nbsp;1&nbsp;990&nbsp;₽</em></span></a></div>
   <div class="hot" data-slide="0" data-x="1140" data-y="610"><button class="hot__dot" type="button" aria-label="Цифровые рации DMR"><svg class="ico"><use href="#i-plus"/></svg></button>
-    <a class="hot__card" href="#cats"><img src="assets/img/cats/dmr.webp" alt=""><span><b>Цифровые DMR</b><small>48&nbsp;моделей</small><em>от&nbsp;6&nbsp;900&nbsp;₽</em></span></a></div>
+    <a class="hot__card" href="catalog.html?std=dmr"><img src="assets/img/cats/dmr.webp" alt=""><span><b>Цифровые DMR</b><small>48&nbsp;моделей</small><em>от&nbsp;6&nbsp;900&nbsp;₽</em></span></a></div>
   <div class="hot hot--l is-off" data-slide="1" data-x="935" data-y="570"><button class="hot__dot" type="button" aria-label="Рация Baofeng UV-5R"><svg class="ico"><use href="#i-plus"/></svg></button>
     <a class="hot__card" href="product.html"><img src="assets/img/products/uv5r.webp" alt=""><span><b>Baofeng UV-5R</b><small>Двухдиапазонная, 5&nbsp;Вт</small><em>2&nbsp;490&nbsp;₽</em></span></a></div>
   <div class="hot is-off" data-slide="1" data-x="1165" data-y="655"><button class="hot__dot" type="button" aria-label="Автомобильные рации"><svg class="ico"><use href="#i-plus"/></svg></button>
     <a class="hot__card" href="#cats"><img src="assets/img/cats/mobile.webp" alt=""><span><b>Автомобильные рации</b><small>27&nbsp;моделей, связь в&nbsp;колонне</small><em>от&nbsp;8&nbsp;900&nbsp;₽</em></span></a></div>
   <div class="hot hot--l is-off" data-slide="2" data-x="930" data-y="495"><button class="hot__dot" type="button" aria-label="Цифровые рации DMR"><svg class="ico"><use href="#i-plus"/></svg></button>
-    <a class="hot__card" href="#cats"><img src="assets/img/cats/dmr.webp" alt=""><span><b>Цифровые DMR</b><small>48&nbsp;моделей, шифрование и&nbsp;группы</small><em>от&nbsp;6&nbsp;900&nbsp;₽</em></span></a></div>
+    <a class="hot__card" href="catalog.html?std=dmr"><img src="assets/img/cats/dmr.webp" alt=""><span><b>Цифровые DMR</b><small>48&nbsp;моделей, шифрование и&nbsp;группы</small><em>от&nbsp;6&nbsp;900&nbsp;₽</em></span></a></div>
   <div class="hot is-off" data-slide="2" data-x="1162" data-y="555"><button class="hot__dot" type="button" aria-label="Гарнитуры для смены"><svg class="ico"><use href="#i-plus"/></svg></button>
     <a class="hot__card" href="#cats"><img src="assets/img/cats/headset.webp" alt=""><span><b>Гарнитуры</b><small>52&nbsp;модели, руки свободны</small><em>от&nbsp;690&nbsp;₽</em></span></a></div>
 
@@ -170,7 +173,7 @@
 <section class="sec" aria-label="Акции">
   <div class="wrap">
     <div class="promo">
-      <a href="#b2b" class="promo__c promo__c--photo"><img src="assets/img/promo-b2b.jpg" alt="" loading="lazy"><small>Для&nbsp;бизнеса</small><b>Комплект раций для&nbsp;объекта со&nbsp;счётом и&nbsp;настройкой за&nbsp;1&nbsp;день</b><span class="promo__tags"><i>Счёт для&nbsp;юрлица</i><i>Настройка каналов</i></span></a>
+      <a href="b2b.html" class="promo__c promo__c--photo"><img src="assets/img/promo-b2b.jpg" alt="" loading="lazy"><small>Для&nbsp;бизнеса</small><b>Комплект раций для&nbsp;объекта со&nbsp;счётом и&nbsp;настройкой за&nbsp;1&nbsp;день</b><span class="promo__tags"><i>Счёт для&nbsp;юрлица</i><i>Настройка каналов</i></span></a>
       <a href="product.html" class="promo__c promo__c--acc"><small>Хит месяца</small><b>Baofeng DR&#8209;1801UV −13% до&nbsp;31&nbsp;декабря</b></a>
       <a href="#" class="promo__c promo__c--ink"><small>Бонусная программа</small><b>Возвращаем 3% бонусами с&nbsp;каждой покупки</b></a>
     </div>
@@ -180,11 +183,11 @@
 <!-- ============ КАТЕГОРИИ ============ -->
 <section class="sec" id="cats" aria-labelledby="h-cats">
   <div class="wrap">
-    <div class="sec-h sec-h--row rv"><div><span class="eyebrow">Каталог</span><h2 class="h2" id="h-cats">Популярные <span class="mbr">категории</span></h2></div><a href="#" class="link">Весь каталог <svg class="ico"><use href="#i-arr"/></svg></a></div>
+    <div class="sec-h sec-h--row rv"><div><span class="eyebrow">Каталог</span><h2 class="h2" id="h-cats">Популярные <span class="mbr">категории</span></h2></div><a href="categories.html" class="link">Весь каталог <svg class="ico"><use href="#i-arr"/></svg></a></div>
     <div class="cats rv">
-      <a href="#" class="cat cat--big"><b>Портативные рации</b><small>214&nbsp;моделей от&nbsp;1&nbsp;290&nbsp;₽</small><span class="cat__go">Смотреть все <svg class="ico"><use href="#i-arr"/></svg></span><img class="cat__bleed" src="assets/img/quiz-radio.webp" alt="" loading="lazy"></a>
-      <a href="#" class="cat"><b>Цифровые DMR</b><small>48&nbsp;моделей</small><img src="assets/img/cats/dmr.webp" alt="" loading="lazy"></a>
-      <a href="#" class="cat"><b>Без&nbsp;регистрации LPD/PMR</b><small>36&nbsp;моделей</small><img src="assets/img/cats/pmr.webp" alt="" loading="lazy"></a>
+      <a href="catalog.html" class="cat cat--big"><b>Портативные рации</b><small>40&nbsp;моделей от&nbsp;1&nbsp;450&nbsp;₽</small><span class="cat__go">Смотреть все <svg class="ico"><use href="#i-arr"/></svg></span><img class="cat__bleed" src="assets/img/quiz-radio.webp" alt="" loading="lazy"></a>
+      <a href="catalog.html?std=dmr" class="cat"><b>Цифровые DMR</b><small>10&nbsp;моделей</small><img src="assets/img/cats/dmr.webp" alt="" loading="lazy"></a>
+      <a href="catalog.html?nr=1" class="cat"><b>Без&nbsp;регистрации LPD/PMR</b><small>11&nbsp;моделей</small><img src="assets/img/cats/pmr.webp" alt="" loading="lazy"></a>
       <a href="#" class="cat"><b>Автомобильные</b><small>27&nbsp;моделей</small><img src="assets/img/cats/mobile.webp" alt="" loading="lazy"></a>
       <a href="#" class="cat"><b>Антенны</b><small>63&nbsp;модели</small><img src="assets/img/cats/antenna.webp" alt="" loading="lazy"></a>
       <a href="#" class="cat"><b>Гарнитуры</b><small>52&nbsp;модели</small><img src="assets/img/cats/headset.webp" alt="" loading="lazy"></a>
@@ -199,17 +202,17 @@
   <div class="wrap">
     <div class="sec-h rv"><div><span class="eyebrow">Рация под&nbsp;задачу</span><h2 class="h2" id="h-tasks">Где будете на&nbsp;связи?</h2><p class="lead">Выберите условия&nbsp;— покажем модели, которые там действительно работают.</p></div><a href="#ai" class="link">Подобрать с&nbsp;ИИ <svg class="ico"><use href="#i-arr"/></svg></a></div>
     <div class="tasks rv">
-      <a href="#" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-hunt.jpg" alt="Рация на лодке у лесного озера, связь 2–5 км" loading="lazy"></div>
+      <a href="catalog.html?pur=hunt%2Cfish" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-hunt.jpg" alt="Рация на лодке у лесного озера, связь 2–5 км" loading="lazy"></div>
         <div class="task__b"><b>Охота и&nbsp;рыбалка</b><p>Лес и&nbsp;камыш глушат сигнал. Нужна мощность от&nbsp;4&nbsp;Вт и&nbsp;защита от&nbsp;воды.</p><div class="task__f"><span>24&nbsp;модели</span><span class="link">Смотреть <svg class="ico"><use href="#i-arr"/></svg></span></div></div></a>
-      <a href="#" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-build.jpg" alt="Рация на стройке и складе, связь 1–3 км, IP54" loading="lazy"></div>
+      <a href="catalog.html?pur=build" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-build.jpg" alt="Рация на стройке и складе, связь 1–3 км, IP54" loading="lazy"></div>
         <div class="task__b"><b>Стройка и&nbsp;склад</b><p>Бетон и&nbsp;металл, шум и&nbsp;пыль. Цифровой звук, IP54&nbsp;и&nbsp;смена на&nbsp;одном заряде.</p><div class="task__f"><span>31&nbsp;модель</span><span class="link">Смотреть <svg class="ico"><use href="#i-arr"/></svg></span></div></div></a>
-      <a href="#" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-cafe.jpg" alt="Рация со скрытой гарнитурой в ресторане, связь 0,5–1,5 км" loading="lazy"></div>
+      <a href="catalog.html?pur=cafe" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-cafe.jpg" alt="Рация со скрытой гарнитурой в ресторане, связь 0,5–1,5 км" loading="lazy"></div>
         <div class="task__b"><b>Кафе, ресторан, отель</b><p>Компактные рации и&nbsp;скрытые гарнитуры, чтобы гости не&nbsp;слышали переговоров.</p><div class="task__f"><span>18&nbsp;моделей</span><span class="link">Смотреть <svg class="ico"><use href="#i-arr"/></svg></span></div></div></a>
-      <a href="#" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-car.jpg" alt="Автомобильная рация 25–50 Вт с антенной на крыше, связь 15–35 км" loading="lazy"></div>
+      <a href="catalog.html?pur=car" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-car.jpg" alt="Автомобильная рация 25–50 Вт с антенной на крыше, связь 15–35 км" loading="lazy"></div>
         <div class="task__b"><b>Автомобиль и&nbsp;колонна</b><p>Автомобильные станции 25–50&nbsp;Вт с&nbsp;антенной на&nbsp;крышу или&nbsp;магнит.</p><div class="task__f"><span>27&nbsp;моделей</span><span class="link">Смотреть <svg class="ico"><use href="#i-arr"/></svg></span></div></div></a>
-      <a href="#" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-mount.jpg" alt="Рация с фонариком для туризма в горах, связь 3–7 км, без регистрации" loading="lazy"></div>
+      <a href="catalog.html?pur=tour" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-mount.jpg" alt="Рация с фонариком для туризма в горах, связь 3–7 км, без регистрации" loading="lazy"></div>
         <div class="task__b"><b>Туризм и&nbsp;горы</b><p>Лёгкие рации с&nbsp;большим аккумулятором и&nbsp;фонариком. Без&nbsp;регистрации частот.</p><div class="task__f"><span>22&nbsp;модели</span><span class="link">Смотреть <svg class="ico"><use href="#i-arr"/></svg></span></div></div></a>
-      <a href="#" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-guard.jpg" alt="Рация с защитой IP67 и кнопкой тревоги для охраны водоёма, связь 3–6 км" loading="lazy"></div>
+      <a href="catalog.html?pur=guard" class="task"><div class="task__scene task__scene--photo"><img src="assets/img/task-guard.jpg" alt="Рация с защитой IP67 и кнопкой тревоги для охраны водоёма, связь 3–6 км" loading="lazy"></div>
         <div class="task__b"><b>Охрана и&nbsp;водоёмы</b><p>Защита IP67, вызов тревоги и&nbsp;работа в&nbsp;мороз. Для&nbsp;охраны и&nbsp;лодочных станций.</p><div class="task__f"><span>16&nbsp;моделей</span><span class="link">Смотреть <svg class="ico"><use href="#i-arr"/></svg></span></div></div></a>
     </div>
   </div>
@@ -289,7 +292,7 @@
         <span class="eyebrow">Для&nbsp;организаций</span>
         <h2 id="h-b2b">Рации для&nbsp;команды&nbsp;— под&nbsp;ключ</h2>
         <p>Подберём модели под&nbsp;объект, запрограммируем всю партию и&nbsp;выставим счёт. Персональный менеджер на&nbsp;весь срок работы.</p>
-        <div class="hero__cta"><button type="button" class="btn btn--acc" data-modal="mCall">Получить КП</button><a href="#" class="btn btn--white">Условия для&nbsp;юрлиц</a></div>
+        <div class="hero__cta"><button type="button" class="btn btn--acc" data-modal="mKP" data-kp="kp">Получить КП</button><a href="b2b.html" class="btn btn--white">Подробнее</a></div>
         <div class="b2b__list">
           <div class="b2b__i"><span class="usp__ic"><svg class="ico"><use href="#i-doc"/></svg></span><b>Счёт за&nbsp;15&nbsp;минут</b><span>Безнал и&nbsp;закрывающие документы</span></div>
           <div class="b2b__i"><span class="usp__ic"><svg class="ico"><use href="#i-tune"/></svg></span><b>Настройка партии</b><span>Единые каналы, ID и&nbsp;группы</span></div>
@@ -312,10 +315,10 @@
               <div class="lk__list lm">
                 <div class="lk__lh">Заказы и&nbsp;документы</div>
                 <div class="lk__row"><span class="lk__ic"><svg class="ico"><use href="#i-truck"/></svg></span><div><b>Заказ №&nbsp;1024</b><small>12&nbsp;раций DMR, программирование</small><div class="lk__trk"><i></i></div></div><span class="lk__st lk__st--blue">В&nbsp;пути</span></div>
-                <div class="lk__row lk__row--inv"><span class="lk__ic"><svg class="ico"><use href="#i-doc"/></svg></span><div><b>Счёт №&nbsp;1023</b><small>184&nbsp;500&nbsp;₽ · с&nbsp;НДС</small></div><span class="lk__st lk__st--wait"><span class="lk__st-a">Ожидает оплаты</span><span class="lk__st-b"><svg class="ico"><use href="#i-check"/></svg>Оплачен</span></span></div>
+                <div class="lk__row lk__row--inv"><span class="lk__ic"><svg class="ico"><use href="#i-doc"/></svg></span><div><b>Счёт №&nbsp;1023</b><small>184&nbsp;500&nbsp;₽ · без&nbsp;НДС</small></div><span class="lk__st lk__st--wait"><span class="lk__st-a">Ожидает оплаты</span><span class="lk__st-b"><svg class="ico"><use href="#i-check"/></svg>Оплачен</span></span></div>
                 <div class="lk__row"><span class="lk__ic"><svg class="ico"><use href="#i-card"/></svg></span><div><b>КП №&nbsp;87</b><small>Гарнитуры и&nbsp;аккумуляторы</small></div><span class="lk__st lk__st--ok">Готово</span></div>
                 <div class="lk__row"><span class="lk__ic"><svg class="ico"><use href="#i-box"/></svg></span><div><b>Заказ №&nbsp;1018</b><small>Гарнитуры, 20&nbsp;шт.</small></div><span class="lk__st lk__st--ok">Доставлен</span></div>
-                <div class="lk__row"><span class="lk__ic"><svg class="ico"><use href="#i-doc"/></svg></span><div><b>Счёт №&nbsp;1017</b><small>96&nbsp;400&nbsp;₽ · с&nbsp;НДС</small></div><span class="lk__st lk__st--ok">Оплачен</span></div>
+                <div class="lk__row"><span class="lk__ic"><svg class="ico"><use href="#i-doc"/></svg></span><div><b>Счёт №&nbsp;1017</b><small>96&nbsp;400&nbsp;₽ · без&nbsp;НДС</small></div><span class="lk__st lk__st--ok">Оплачен</span></div>
                 <div class="lk__row"><span class="lk__ic"><svg class="ico"><use href="#i-doc"/></svg></span><div><b>Акт сверки</b><small>IV&nbsp;квартал 2026</small></div><span class="lk__st lk__st--ok">Подписан</span></div>
               </div>
             </div>
@@ -331,18 +334,18 @@
 <!-- ============ БРЕНДЫ ============ -->
 <section class="sec" aria-labelledby="h-brands">
   <div class="wrap">
-    <div class="sec-h sec-h--row rv"><div><span class="eyebrow">Бренды</span><h2 class="h2" id="h-brands">Официальные <span class="mbr">поставки</span></h2></div><a href="#" class="link">Все&nbsp;бренды <svg class="ico"><use href="#i-arr"/></svg></a></div>
+    <div class="sec-h sec-h--row rv"><div><span class="eyebrow">Бренды</span><h2 class="h2" id="h-brands">Официальные <span class="mbr">поставки</span></h2></div><a href="brands.html" class="link">Все&nbsp;бренды <svg class="ico"><use href="#i-arr"/></svg></a></div>
     <div class="brands rv">
-      <a href="#"><img src="assets/img/brands/motorola.svg" alt="Motorola" loading="lazy"></a>
+      <a href="catalog.html?brand=Motorola"><img src="assets/img/brands/motorola.svg" alt="Motorola" loading="lazy"></a>
       <a href="#"><img src="assets/img/brands/hytera.svg" alt="Hytera" loading="lazy"></a>
-      <a href="#"><img src="assets/img/brands/kenwood.svg" alt="Kenwood" loading="lazy"></a>
-      <a href="#"><img src="assets/img/brands/baofeng.png" alt="Baofeng" loading="lazy"></a>
-      <a href="#" class="b-mid"><img src="assets/img/brands/midland.png" alt="Midland" loading="lazy"></a>
-      <a href="#"><img src="assets/img/brands/icom.svg" alt="Icom" loading="lazy"></a>
-      <a href="#"><img src="assets/img/brands/yaesu.svg" alt="Yaesu" loading="lazy"></a>
+      <a href="catalog.html?brand=Kenwood"><img src="assets/img/brands/kenwood.svg" alt="Kenwood" loading="lazy"></a>
+      <a href="brand.html"><img src="assets/img/brands/baofeng.png" alt="Baofeng" loading="lazy"></a>
+      <a href="catalog.html?brand=Midland" class="b-mid"><img src="assets/img/brands/midland.png" alt="Midland" loading="lazy"></a>
+      <a href="catalog.html?brand=Icom"><img src="assets/img/brands/icom.svg" alt="Icom" loading="lazy"></a>
+      <a href="catalog.html?brand=Yaesu"><img src="assets/img/brands/yaesu.svg" alt="Yaesu" loading="lazy"></a>
       <a href="#"><img src="assets/img/brands/alinco.svg" alt="Alinco" loading="lazy"></a>
-      <a href="#"><img src="assets/img/brands/anytone.png" alt="AnyTone" loading="lazy"></a>
-      <a href="#" class="b-inv"><img src="assets/img/brands/tyt.png" alt="TYT" loading="lazy"></a>
+      <a href="catalog.html?brand=Anytone"><img src="assets/img/brands/anytone.png" alt="AnyTone" loading="lazy"></a>
+      <a href="catalog.html?brand=TYT" class="b-inv"><img src="assets/img/brands/tyt.png" alt="TYT" loading="lazy"></a>
       <a href="#" class="b-inv"><img src="assets/img/brands/alan.png" alt="Alan" loading="lazy"></a>
       <a href="#"><img src="assets/img/brands/vegatel.svg" alt="VEGATEL" loading="lazy"></a>
     </div>
@@ -431,7 +434,7 @@
     <div class="sub rv">
       <div class="sub__l"><img class="sub__gift" src="assets/img/gift.webp" alt="" aria-hidden="true" width="390" height="440" loading="lazy"><div><h2 id="h-sub">Скидки и&nbsp;новинки&nbsp;— раз в&nbsp;месяц, без&nbsp;спама</h2><p>Подпишитесь на&nbsp;рассылку: акции, поступления и&nbsp;полезные статьи о&nbsp;связи.</p></div></div>
       <div class="sub__r">
-        <form class="sub__f" onsubmit="return false"><input type="email" placeholder="Ваш e-mail" aria-label="E-mail" autocomplete="email"><button class="btn btn--acc" type="submit" data-close data-toast="Готово! Первое письмо придёт с&nbsp;ближайшей акцией">Подписаться</button></form>
+        <form class="sub__f" onsubmit="return false"><input type="email" placeholder="Ваш e-mail" aria-label="E-mail" autocomplete="email"><button class="btn btn--acc" type="submit">Подписаться</button></form>
         <small>Нажимая кнопку, вы&nbsp;соглашаетесь с&nbsp;<a href="#">политикой обработки персональных данных</a></small>
       </div>
     </div>
@@ -448,26 +451,15 @@
         <div class="ftr__c"><a href="tel:+79885443329">+7 (988) 544-33-29</a><small>Менеджеры: Пн–Пт 9:00–17:00, заказы&nbsp;— круглосуточно</small></div>
         <div class="ftr__soc"><a href="#" aria-label="Telegram"><svg><use href="#b-tg"/></svg></a><a href="#" aria-label="MAX"><svg><use href="#b-max"/></svg></a></div>
       </div>
-      <div><h4>Каталог</h4><ul><li><a href="#">Портативные рации</a></li><li><a href="#">Цифровые DMR</a></li><li><a href="#">Автомобильные</a></li><li><a href="#">Антенны</a></li><li><a href="#">Усилители связи</a></li><li><a href="#">Уценка</a></li></ul></div>
-      <div><h4>Покупателям</h4><ul><li><a href="#">Доставка и&nbsp;оплата</a></li><li><a href="#">Гарантия и&nbsp;сервис</a></li><li><a href="#">Возврат</a></li><li><a href="#">Бонусная программа</a></li><li><a href="#ai">Подбор рации с&nbsp;ИИ</a></li></ul></div>
-      <div><h4>Компания</h4><ul><li><a href="#">О&nbsp;магазине</a></li><li><a href="#">Испытания</a></li><li><a href="#b2b">Для&nbsp;организаций</a></li><li><a href="#">Статьи</a></li><li><a href="#">Контакты</a></li></ul></div>
+      <div><h4><a href="categories.html">Каталог</a></h4><ul><li><a href="catalog.html">Портативные рации</a></li><li><a href="catalog.html?std=dmr">Цифровые DMR</a></li><li><a href="#">Автомобильные</a></li><li><a href="#">Антенны</a></li><li><a href="#">Усилители связи</a></li><li><a href="#">Уценка</a></li><li><a href="brands.html">Бренды</a></li></ul></div>
+      <div><h4>Покупателям</h4><ul><li><a href="#">Доставка и&nbsp;оплата</a></li><li><a href="#">Гарантия и&nbsp;сервис</a></li><li><a href="#">Возврат</a></li><li><a href="#">Бонусная программа</a></li><li><a href="podbor.html">Подбор рации с&nbsp;ИИ</a></li></ul></div>
+      <div><h4>Компания</h4><ul><li><a href="#">О&nbsp;магазине</a></li><li><a href="#">Испытания</a></li><li><a href="b2b.html">Для&nbsp;организаций</a></li><li><a href="#">Статьи</a></li><li><a href="#">Контакты</a></li></ul></div>
     </div>
     <div class="ftr__bot"><span class="ftr__copy">©&nbsp;2026 Лев Радио</span><span class="ftr__pay" aria-label="Способы оплаты"><span title="Мир"><svg class="pay--mir"><use href="#p-mir"/></svg></span><span title="СБП"><svg class="pay--sbp"><use href="#p-sbp"/></svg></span><span title="Visa"><svg class="pay--visa"><use href="#p-visa"/></svg></span><span title="Mastercard"><svg class="pay--mc"><use href="#p-mc"/></svg></span></span><span class="ftr__links"><a href="#">Политика конфиденциальности</a><a href="#">Оферта</a><a href="#">Cookie</a><a href="#">Карта сайта</a></span><div class="thm thm--ftr"><button type="button" class="thm__btn" aria-haspopup="menu" aria-expanded="false"><i class="thm__cur"></i><span>Цвет сайта</span><svg class="ico thm__chev"><use href="#i-chev"/></svg></button><div class="thm__menu" role="menu" aria-label="Цвет сайта"><button type="button" role="menuitemradio" data-th="tech"><i style="background:linear-gradient(120deg,#3355FF,#22B8FF)"></i>Синий<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="eng"><i style="background:#FF5A1F"></i>Оранжевый<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="violet"><i style="background:linear-gradient(120deg,#6A4BF2,#B08CFF)"></i>Фиолетовый<svg class="ico thm__ok"><use href="#i-check"/></svg></button></div></div></div>
   </div>
 </footer>
 
 <!-- ============ модалка звонка / 1 клик ============ -->
-<div class="mdl" id="mCall" role="dialog" aria-modal="true" aria-labelledby="mCallT">
-  <div class="mdl__box">
-    <button class="mdl__x" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-x"/></svg></button>
-    <h3 id="mCallT">Перезвоним за&nbsp;5&nbsp;минут</h3>
-    <p>Поможем с&nbsp;выбором и&nbsp;оформим заказ по&nbsp;телефону.</p>
-    <label class="fld"><span>Имя</span><input type="text" autocomplete="name"></label>
-    <label class="fld"><span>Телефон</span><input type="tel" autocomplete="tel" placeholder="+7"></label>
-    <button class="btn btn--acc btn--block" type="button" data-close data-toast="Заявка отправлена — скоро перезвоним">Жду звонка</button>
-    <small class="pd">Нажимая кнопку, вы соглашаетесь с&nbsp;политикой обработки персональных данных.</small>
-  </div>
-</div>
 
 <!-- ============ плавающие кнопки: наверх и связь ============ -->
 <button class="totop" id="totop" type="button" aria-label="Наверх"><svg class="ico"><use href="#i-arr"/></svg></button>
@@ -483,5 +475,6 @@
 <div class="toast" id="toast"><svg class="ico"><use href="#i-check"/></svg><span></span></div>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/forms.js"></script>
 </body>
 </html>

@@ -1,0 +1,256 @@
+/* =========================================================
+   Бренды: список (brands.html) и страница бренда (brand.html) — поверх main.css и catalog.css
+   ========================================================= */
+
+/* ---------- указатель: поиск + алфавит ---------- */
+.abc { position: sticky; top: calc(var(--hdr-small, 68px) + 12px); z-index: 5; display: flex; align-items: center; gap: 20px; margin-bottom: 28px; padding: 12px 12px 12px 12px; border-radius: var(--r); background: var(--card); box-shadow: 0 10px 30px -22px rgba(11, 26, 46, .35); }
+.abc__s { position: relative; flex: 0 0 260px; }
+.abc__s .ico { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--mute); pointer-events: none; }
+.abc__s input { width: 100%; height: 44px; padding: 0 14px 0 42px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font: inherit; font-size: 15px; color: var(--txt); outline: none; transition: border-color .2s, background-color .2s; }
+.abc__s input:focus { border-color: var(--acc); background: #fff; }
+.abc__l { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.abc__l div { display: flex; flex-wrap: wrap; gap: 2px; }
+.abc__l a, .abc__l span { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 4px; border-radius: 7px; font-size: 14px; font-weight: 700; }
+.abc__l a { color: var(--ink); transition: background-color .15s, color .15s; }
+.abc__l a:hover { background: var(--soft); color: var(--acc); }
+.abc__l span { color: var(--mute); opacity: .45; font-weight: 500; }
+
+/* ---------- сетка брендов: буква-плитка + карточки в общем потоке ---------- */
+.bl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.bl__g, .bl__grid { display: contents; }
+.bl__g[hidden], .bl__i[hidden] { display: none; }
+.bl__l { display: flex; align-items: flex-start; padding: 18px 20px; border-radius: 18px; background: color-mix(in srgb, var(--acc) 8%, var(--bg)); color: var(--acc); font-size: 34px; line-height: 1; font-weight: 800; scroll-margin-top: calc(var(--hdr-small, 68px) + 110px); }
+.bl__i { display: flex; flex-direction: column; min-width: 0; padding: 16px 16px 14px; border-radius: 18px; background: var(--card); transition: box-shadow .3s, transform .3s var(--ease); }
+.bl__i:hover { box-shadow: var(--sh-l); transform: translateY(-2px); }
+.bl__logo { display: grid; place-items: center; height: 56px; margin-bottom: 14px; }
+.bl__logo img { max-height: 30px; max-width: 80%; width: auto; filter: grayscale(1); opacity: .75; transition: filter .3s, opacity .3s; }
+.bl__i:hover .bl__logo img { filter: none; opacity: 1; }
+.bl__i.b-mid .bl__logo img { max-height: 50px; }
+.bl__i.b-inv .bl__logo img, .bl__i.b-inv:hover .bl__logo img { filter: brightness(0); opacity: .6; }
+.bl__logo--t { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--mute); text-align: center; line-height: 1.1; overflow-wrap: anywhere; transition: color .3s; }
+.bl__i:hover .bl__logo--t { color: var(--ink); }
+.bl__i b { font-size: 15px; font-weight: 700; line-height: 1.25; }
+.bl__i small { margin-top: 2px; font-size: 13px; color: var(--mute); }
+.bl__empty { display: grid; justify-items: center; gap: 8px; padding: 48px 20px; border-radius: var(--r); background: var(--card); text-align: center; }
+.bl__empty b { font-size: 20px; font-weight: 800; }
+.bl__empty p { color: var(--mute); margin-bottom: 10px; }
+.v2-brands .sec--sub { padding-top: 88px; }
+
+/* ---------- шапка страницы бренда ---------- */
+.bh { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: center; margin-bottom: 28px; }
+.bh__logo { display: grid; place-items: center; height: 168px; padding: 28px; border-radius: var(--r); background: var(--card); }
+.bh__logo img { max-width: 100%; max-height: 56px; width: auto; height: auto; }
+.bh__t .lh__h { margin-bottom: 12px; }
+.bh__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 14px; font-size: 14px; color: var(--mute); }
+.bh__meta > span + span::before { content: "·"; margin-right: 18px; opacity: .6; }
+.bh__dlr { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 10px; background: color-mix(in srgb, var(--ok) 12%, #fff); color: var(--ok); font-weight: 650; font-size: 13.5px; transition: background-color .2s; }
+.bh__dlr .ico { width: 16px; height: 16px; }
+.bh__dlr:hover { background: color-mix(in srgb, var(--ok) 20%, #fff); }
+.bh__d { max-width: 760px; font-size: 15.5px; line-height: 1.6; color: var(--txt); }
+
+/* чипы разделов бренда: кнопки вместо ссылок, с количеством */
+.bchips { margin: 0 0 40px; }
+.bchips button { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px 0 12px; border-radius: 99px; border: 0; background: color-mix(in srgb, var(--acc) 10%, var(--bg)); font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s; }
+.bchips button:first-child { padding-left: 16px; }
+.bchips button .ico { width: 17px; height: 17px; color: var(--acc); }
+.bchips button small { font-size: 12.5px; font-weight: 600; color: var(--mute); }
+.bchips button:hover { color: var(--acc); }
+.bchips button.is-on { background: var(--acc); color: #fff; }
+.bchips button.is-on .ico, .bchips button.is-on small { color: rgba(255, 255, 255, .8); }
+
+/* ---------- планшет ---------- */
+@media (max-width: 1199px) { .bl { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1023px) {
+  .bl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .abc { flex-direction: column; align-items: stretch; gap: 12px; }
+  .abc__s { flex: none; }
+  .bh { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }
+  .bh__logo { height: 140px; }
+}
+
+/* ---------- мобилка ---------- */
+@media (max-width: 767px) {
+  .abc { position: static; padding: 0; background: none; box-shadow: none; margin-bottom: 20px; }
+  .abc__s input { background: var(--card); border-color: transparent; }
+  .abc__l { gap: 6px; }
+  .abc__l div { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 4px; padding-bottom: 2px; }
+  .abc__l div::-webkit-scrollbar { display: none; }
+  .abc__l a, .abc__l span { flex: none; min-width: 34px; height: 34px; border-radius: 10px; }
+  .abc__l a { background: var(--card); }
+  .abc__l span { display: none; }
+  .bl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bl__l { grid-column: 1 / -1; padding: 6px 4px 0; background: none; font-size: 24px; }
+  .bl__i { padding: 14px 14px 12px; }
+  .bl__logo { height: 44px; margin-bottom: 10px; }
+  .bl__logo img { max-height: 26px; }
+  .bl__logo--t { font-size: 17px; }
+  .v2-brands .sec--sub { padding-top: 56px; }
+
+  .bh { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 20px; }
+  .bh__logo { justify-self: start; width: 156px; height: 80px; padding: 16px 20px; border-radius: 16px; }
+  .bh__logo img { max-height: 34px; }
+  .bh__t .lh__h { margin-bottom: 10px; }
+  .bh__d { font-size: 15px; }
+  .bchips { margin: 0 0 24px; }
+}
+@media (max-width: 400px) { .bl__l { font-size: 22px; } }
+
+/* буква в сетке — лёгкая метка, а не плитка */
+@media (min-width: 768px) {
+  .bl__l { background: none; padding: 16px 6px; font-size: 40px; border-left: 2px solid color-mix(in srgb, var(--acc) 30%, transparent); border-radius: 0; margin-left: 2px; }
+}
+
+/* мобилка: бренды компактными строками — логотип слева, название и количество справа */
+@media (max-width: 767px) {
+  .bl { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .bl__l { padding: 14px 2px 2px; font-size: 22px; }
+  .bl__g:first-child .bl__l { padding-top: 0; }
+  .bl__i { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; align-items: center; padding: 10px 16px 10px 10px; border-radius: 16px; }
+  .bl__logo { grid-row: 1 / span 2; height: 48px; margin: 0; border-radius: 12px; background: var(--bg); padding: 0 10px; }
+  .bl__logo img { max-height: 22px; max-width: 100%; }
+  .bl__i.b-mid .bl__logo img { max-height: 34px; }
+  .bl__logo--t { font-size: 14px; }
+  .bl__i b { align-self: end; }
+  .bl__i small { align-self: start; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .abc__l div { flex-wrap: nowrap; }
+  .abc__l a, .abc__l span { flex: 1 1 0; min-width: 0; padding: 0; }
+}
+
+/* логотип бренда — по высоте всего правого блока (заголовок + мета + описание) */
+@media (min-width: 768px) {
+  .bh { align-items: stretch; }
+  .bh__logo { height: auto; min-height: 140px; }
+}
+
+/* мобильная шапка бренда: лого → «Официальный дилер» → заголовок → «14 товаров · Китай» в один ряд → описание */
+@media (max-width: 767px) {
+  .bh__t { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; }
+  .bh__meta { display: contents; }
+  .bh__dlr { grid-column: 1 / -1; grid-row: 1; justify-self: start; margin-bottom: 14px; }
+  .bh__t .lh__h { grid-column: 1 / -1; grid-row: 2; margin-bottom: 10px; }
+  .bh__meta > span { grid-row: 3; font-size: 14px; color: var(--mute); white-space: nowrap; }
+  .bh__meta > span + span::before { margin-right: 14px; }
+  .bh__d { grid-column: 1 / -1; grid-row: 4; margin-top: 14px; }
+}
+/* мобильная плашка логотипа — ниже, логотип с ровными полями */
+@media (max-width: 767px) {
+  .bh__logo { width: 156px; height: 52px; padding: 0 18px; border-radius: 14px; }
+  .bh__logo img { max-height: 34px; }
+}
+/* табы бренда на мобиле: лента во всю ширину экрана, первый таб — ровно по левому краю контента */
+@media (max-width: 767px) { .bchips { margin: 0 calc(var(--pad) * -1) 24px; } }
+
+/* =========================================================
+   Список брендов — редизайн: популярные бренды + указатель по буквам
+   (буква слева, карточки справа ровной сеткой; без дыр в сетке)
+   ========================================================= */
+.bpop { margin-bottom: 56px; }
+.bpop[hidden] { display: none; }
+.bpop__h, .bl__hh { margin-bottom: 18px; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -.015em; }
+.bpop__g { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.bpop__i { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; height: 152px; padding: 20px 16px; border-radius: 20px; background: var(--card); transition: box-shadow .3s, transform .3s var(--ease); }
+.bpop__i:hover { box-shadow: var(--sh-l); transform: translateY(-2px); }
+.bpop__i span { display: grid; place-items: center; width: 100%; height: 48px; }
+.bpop__i img { width: auto; height: auto; max-width: 76%; max-height: 38px; }
+.bpop__i small { font-size: 13px; color: var(--mute); }
+
+.bl { display: block; }
+.bl__g { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.bl__g:first-child { border-top: 0; padding-top: 4px; }
+.bl__l { display: block; margin: 0; padding: 12px 0 0; border: 0; border-radius: 0; background: none; font-size: 40px; line-height: 1; font-weight: 800; color: var(--acc); }
+.bl__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.bl__i { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; align-items: center; min-height: 76px; padding: 10px 16px 10px 10px; border-radius: 16px; background: var(--card); }
+.bl__logo { grid-row: 1 / span 2; height: 56px; margin: 0; padding: 0 12px; border-radius: 12px; background: var(--bg); }
+.bl__logo img { max-width: 100%; max-height: 24px; }
+.bl__i.b-mid .bl__logo img { max-height: 38px; }
+.bl__logo--t { font-size: 15px; }
+.bl__i b { align-self: end; font-size: 15px; }
+.bl__i small { align-self: start; margin-top: 2px; }
+.bl__empty { margin-top: 8px; }
+
+@media (max-width: 1199px) {
+  .bl__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  .bpop__g { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bpop__i { height: 128px; }
+  .bl__g { grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding: 20px 0; }
+  .bl__l { font-size: 32px; padding-top: 14px; }
+  .bl__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 767px) {
+  .bpop { margin-bottom: 40px; }
+  .bpop__h, .bl__hh { font-size: 22px; margin-bottom: 14px; }
+  .bpop__g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bpop__i { height: 104px; gap: 10px; padding: 14px 12px; border-radius: 16px; }
+  .bpop__i span { height: 36px; }
+  .bpop__i img { max-height: 28px; }
+  .bl__g { display: block; padding: 18px 0; }
+  .bl__g:first-child { padding-top: 0; }
+  .bl__l { margin-bottom: 10px; padding: 0 2px; font-size: 24px; }
+  .bl__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .bl__i { grid-template-columns: 96px minmax(0, 1fr); min-height: 68px; }
+  .bl__logo { height: 48px; padding: 0 10px; }
+  .bl__logo img { max-height: 22px; }
+  .bl__i.b-mid .bl__logo img { max-height: 34px; }
+  .bl__logo--t { font-size: 14px; }
+}
+
+/* указатель: колонки (как в алфавитном справочнике) — буквы идут сверху вниз, без пустых полос */
+.bl { columns: 4; column-gap: 24px; }
+.bl__g { display: block; break-inside: avoid; padding: 0 0 28px; border: 0; }
+.bl__g:first-child { padding-top: 0; }
+.bl__l { margin: 0 0 12px; padding: 0 2px; font-size: 28px; }
+.bl__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (max-width: 1199px) { .bl { columns: 3; } }
+@media (max-width: 1023px) { .bl { columns: 2; column-gap: 16px; } .bl__g { padding: 0 0 24px; } .bl__l { font-size: 26px; } }
+@media (max-width: 767px) { .bl { columns: 1; } .bl__g { padding: 0 0 20px; } .bl__l { margin-bottom: 10px; font-size: 24px; } }
+.bl__empty[hidden] { display: none; }
+/* узкий десктоп: поиск над алфавитом, буквы в один ряд на всю ширину */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .abc { flex-direction: column; align-items: stretch; gap: 12px; }
+  .abc__s { flex: none; }
+  .abc__l div { flex-wrap: nowrap; }
+  .abc__l a, .abc__l span { flex: 1 1 0; min-width: 0; padding: 0; }
+}
+/* мобила: лента букв во всю ширину экрана, первая буква — по краю контента */
+@media (max-width: 767px) {
+  .abc__l div { margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 2px; scroll-padding: 0 var(--pad); }
+}
+
+/* указатель рядами: в ряду N букв, заголовки букв на одной линии, ряд по высоте самой длинной буквы, затем отступ и следующий ряд */
+.bl { columns: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; align-items: start; }
+.bl__g, .bl__g:first-child { padding: 0; }
+@media (max-width: 1199px) { .bl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .bl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 32px; } }
+@media (max-width: 767px) { .bl { grid-template-columns: minmax(0, 1fr); row-gap: 24px; } }
+
+/* поиск брендов: без обводки, фокус — мягкое кольцо */
+.abc__s input { border-color: transparent; }
+.abc__s input:focus { border-color: transparent; background: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 35%, transparent); }
+
+/* логотипы брендов — в фирменных цветах, без обесцвечивания */
+.bl__logo img, .bl__i:hover .bl__logo img { filter: none; opacity: 1; }
+.bl__logo--t { color: var(--ink); }
+
+/* страница брендов: одинаковые отступы H1 → «Популярные бренды» → «Все бренды от A до Я» */
+.v2-brands .lh { margin-bottom: 56px; }
+.bpop { margin-bottom: 56px; }
+@media (max-width: 1023px) { .v2-brands .lh, .bpop { margin-bottom: 48px; } }
+@media (max-width: 767px) { .v2-brands .lh, .bpop { margin-bottom: 36px; } }
+/* мобила: алфавит в пределах контента — буквы переносятся на следующую строку, без выхода за край */
+@media (max-width: 767px) {
+  .abc__l div { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; gap: 6px; }
+}
+@media (max-width: 360px) { .abc__l div { gap: 4px; } .abc__l a { min-width: 30px; height: 32px; border-radius: 9px; font-size: 13px; } }
+/* мобила: алфавит сеткой — ровные ряды без «сирот» (латиница 8+7, с 560px — в одну строку) */
+@media (max-width: 767px) {
+  .abc__l div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+  .abc__l div a { min-width: 0; width: auto; }
+}
+@media (min-width: 560px) and (max-width: 767px) {
+  .abc__l div { grid-template-columns: repeat(15, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) { .abc__l div { gap: 4px; } }
