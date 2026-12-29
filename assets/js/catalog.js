@@ -36,7 +36,10 @@
   var SEC = { radio: 'Рации', bat: 'Аккумуляторы', ant: 'Антенны', hs: 'Гарнитуры', chg: 'Зарядные устройства', cs: 'Чехлы', cab: 'Кабели программирования' };
   /* страница поиска (body[data-search]): рации и аксессуары, отбор и релевантность — window.LR_SRCH из search.js */
   var SRCH = document.body.hasAttribute('data-search') ? window.LR_SRCH : null;
-  if (BRAND || SRCH) {
+  /* страница акции (body[data-promo="id id …"]): только товары-участники акции, рации и аксессуары */
+  var PROMO = (document.body.getAttribute("data-promo") || "").split(" ").filter(Boolean).map(Number);
+  if (!PROMO.length) PROMO = null;
+  if (BRAND || SRCH || PROMO) {
     if (BRAND) P = P.filter(function (p) { return p.b === BRAND; });
     P.forEach(function (p) { p.sec = 'radio'; });
     /* id | название | раздел | фото | цена | старая | наличие | стикеры | рейтинг | отзывы | популярность | новизна | 3 параметра | характеристики | описание */
@@ -55,6 +58,7 @@
         std: '', band: [], pw: 0, ip: '', bat: 0, rc: 0, ro: 0, pur: [], nr: false, ns: false, enc: false, ok: false, chg: [], kit: 1, pick: ['r'], vars: null, gal: null });
     });
     if (SRCH) { P = P.filter(function (p) { p.rel = SRCH.score(p); return p.rel > 0; }); SRCH.ready(P); if (!P.length) return; }
+    if (PROMO) P = P.filter(function (p) { return PROMO.indexOf(p.id) > -1; });
     BY = {}; P.forEach(function (p) { BY[p.id] = p; });
   }
 
@@ -86,7 +90,7 @@
     { k: 'enc', t: 'Шифрование', get: function (p) { return p.enc; }, help: 'Переговоры не услышат посторонние — даже на той же частоте.' }
   ];
   /* на странице бренда фильтр только по общим свойствам: цена, наличие, раздел */
-  if (BRAND || SRCH) {
+  if (BRAND || SRCH || PROMO) {
     G = [G[0], G[1], { k: 'sec', t: 'Раздел', type: 'cb', vals: Object.keys(SEC).filter(function (k) { return P.some(function (p) { return p.sec === k; }); }).map(function (k) { return [k, SEC[k]]; }), get: function (p) { return [p.sec]; } }];
     TG = [];
   }
@@ -416,7 +420,7 @@
       '</div></article>';
   }
   function banner(mod) {
-    if (SRCH) return ''; /* в поиске баннер подбора не показываем */
+    if (SRCH || PROMO) return ''; /* в поиске и на странице акции баннер подбора не показываем */
     return '<aside class="lban lban--' + (mod || 't') + '" aria-label="Подбор рации"><div class="lban__t"><span class="lban__tag"><svg class="ico"><use href="#i-spark"/></svg>Подбор за&nbsp;1&nbsp;минуту</span><h3>Не&nbsp;знаете, что&nbsp;выбрать? Подберём за&nbsp;1&nbsp;минуту</h3><p>Ответьте на&nbsp;5&nbsp;вопросов о&nbsp;задаче&nbsp;— покажем 3&nbsp;подходящие модели из&nbsp;наличия с&nbsp;объяснением, почему они подходят.</p></div><div class="lban__ph" aria-hidden="true"></div>' +
       '<div class="lban__a"><a class="btn btn--acc" href="podbor.html" data-modal="mQuiz">Подобрать рацию <svg class="ico"><use href="#i-arr"/></svg></a><a class="btn btn--glass" href="index.html#ai"><svg class="ico"><use href="#i-spark"/></svg>Спросить ИИ</a></div>' +
       '</aside>';
@@ -596,7 +600,7 @@
   BRANDS.forEach(function (b) { TITLES['brand=' + encodeURIComponent(b[0])] = 'Рации ' + b[0]; });
   var crumbs = $('.crumbs'), lastC = crumbs && crumbs.lastElementChild, h1 = $('.lh__h');
   function landing() {
-    if (BRAND || SRCH) return secChips();
+    if (BRAND || SRCH || PROMO) return secChips();
     var key = fq().toString(), ttl = TITLES[key] || BASE;
     if (/^price=\d+-\d+$/.test(key) && S.rg.price[0] <= GK.price.min) ttl = 'Рации до ' + rub(S.rg.price[1]);
     if (/^ro=[\d.]+-[\d.]+$/.test(key) && S.rg.ro[1] >= GK.ro.max) ttl = 'Рации с дальностью от ' + S.rg.ro[0] + NB + 'км';
@@ -688,7 +692,7 @@
     var fl = $('#flt'); if (!fl || fl.parentNode.classList.contains('lst__side')) return;
     var side = document.createElement('div'); side.className = 'lst__side';
     fl.parentNode.insertBefore(side, fl); side.appendChild(fl);
-    if (!SRCH) side.insertAdjacentHTML('beforeend', '<aside class="lban lban--v" aria-label="Подбор рации"><span class="lban__tag"><svg class="ico"><use href="#i-spark"/></svg>Подбор за&nbsp;1&nbsp;минуту</span>' +
+    if (!SRCH && !PROMO) side.insertAdjacentHTML('beforeend', '<aside class="lban lban--v" aria-label="Подбор рации"><span class="lban__tag"><svg class="ico"><use href="#i-spark"/></svg>Подбор за&nbsp;1&nbsp;минуту</span>' +
       '<h3>Не&nbsp;знаете, что&nbsp;выбрать?</h3><p>Ответьте на&nbsp;6–7&nbsp;вопросов о&nbsp;задаче&nbsp;— покажем 3&nbsp;модели из&nbsp;наличия и&nbsp;объясним, почему они подходят.</p><div class="lban__ph" aria-hidden="true"></div>' +
       '<div class="lban__a"><a class="btn btn--acc" href="podbor.html">Подобрать рацию <svg class="ico"><use href="#i-arr"/></svg></a><a class="btn btn--glass" href="index.html#ai"><svg class="ico"><use href="#i-spark"/></svg>Спросить ИИ</a></div></aside>');
   })();
