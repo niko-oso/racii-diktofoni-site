@@ -34,8 +34,10 @@
   /* ---------- страница бренда (body[data-brand]): только товары бренда, вместе с аксессуарами ---------- */
   var BRAND = document.body.getAttribute('data-brand') || '';
   var SEC = { radio: 'Рации', bat: 'Аккумуляторы', ant: 'Антенны', hs: 'Гарнитуры', chg: 'Зарядные устройства', cs: 'Чехлы', cab: 'Кабели программирования' };
-  if (BRAND) {
-    P = P.filter(function (p) { return p.b === BRAND; });
+  /* страница поиска (body[data-search]): рации и аксессуары, отбор и релевантность — window.LR_SRCH из search.js */
+  var SRCH = document.body.hasAttribute('data-search') ? window.LR_SRCH : null;
+  if (BRAND || SRCH) {
+    if (BRAND) P = P.filter(function (p) { return p.b === BRAND; });
     P.forEach(function (p) { p.sec = 'radio'; });
     /* id | название | раздел | фото | цена | старая | наличие | стикеры | рейтинг | отзывы | популярность | новизна | 3 параметра | характеристики | описание */
     [
@@ -48,10 +50,11 @@
       [3107, 'Кабель программирования Baofeng USB', 'cab', 'kit-cable', 650, 0, 'in', '', 4.3, 37, 65, 2, [['USB', 'кабель'], ['2-pin', 'разъём'], ['CHIRP', 'программа']], [['Подключение', 'USB-A'], ['Разъём рации', 'Kenwood 2-pin'], ['Программы', 'CHIRP, ПО производителя'], ['Совместимость', 'UV-5R, BF-888S, UV-82']], 'Запись каналов и частот с компьютера — удобно для партии раций.'],
       [3108, 'Чехол для Baofeng UV-5R с креплением на ремень', 'cs', 'bnd-pouch', 790, 0, 'wait', '', 4.6, 14, 50, 6, [['Нейлон', 'материал'], ['MOLLE', 'крепление'], ['UV-5R', 'размер']], [['Материал', 'нейлон'], ['Крепление', 'на ремень и MOLLE'], ['Застёжка', 'липучка'], ['Совместимость', 'UV-5R, UV-82, BF-F8HP']], 'Защищает рацию от ударов и грязи, держит её на ремне или разгрузке.']
     ].forEach(function (a) {
-      P.push({ id: a[0], n: a[1].replace(/ (\d+) (мА·ч|см)/g, ' $1' + NB + '$2'), b: BRAND, sec: a[2], img: 'assets/img/' + a[3] + '.png', p: a[4], o: a[5], stock: a[6], st: a[7] ? a[7].split(' ') : [],
+      P.push({ id: a[0], n: a[1].replace(/ (\d+) (мА·ч|см)/g, ' $1' + NB + '$2'), b: BRAND || 'Baofeng', sec: a[2], img: 'assets/img/' + a[3] + '.png', p: a[4], o: a[5], stock: a[6], st: a[7] ? a[7].split(' ') : [],
         r: a[8], c: a[9], pop: a[10], date: a[11], sp: a[12], six: a[13], d: a[14], acc: true,
         std: '', band: [], pw: 0, ip: '', bat: 0, rc: 0, ro: 0, pur: [], nr: false, ns: false, enc: false, ok: false, chg: [], kit: 1, pick: ['r'], vars: null, gal: null });
     });
+    if (SRCH) { P = P.filter(function (p) { p.rel = SRCH.score(p); return p.rel > 0; }); SRCH.ready(P); if (!P.length) return; }
     BY = {}; P.forEach(function (p) { BY[p.id] = p; });
   }
 
@@ -83,7 +86,7 @@
     { k: 'enc', t: 'Шифрование', get: function (p) { return p.enc; }, help: 'Переговоры не услышат посторонние — даже на той же частоте.' }
   ];
   /* на странице бренда фильтр только по общим свойствам: цена, наличие, раздел */
-  if (BRAND) {
+  if (BRAND || SRCH) {
     G = [G[0], G[1], { k: 'sec', t: 'Раздел', type: 'cb', vals: Object.keys(SEC).filter(function (k) { return P.some(function (p) { return p.sec === k; }); }).map(function (k) { return [k, SEC[k]]; }), get: function (p) { return [p.sec]; } }];
     TG = [];
   }
@@ -94,6 +97,8 @@
   var S = { cb: {}, rg: {}, tg: {}, sort: 'pop', view: 'grid', inst: false };
   var PER = 24, pFrom = 1, pTo = 1;
   var SORTS = [['pop', 'Популярные'], ['asc', 'Сначала дешевле'], ['desc', 'Сначала дороже'], ['new', 'Новинки'], ['rate', 'По рейтингу'], ['range', 'По дальности']];
+  var SORT0 = 'pop';
+  if (SRCH) { SORTS = [['rel', 'По релевантности'], ['asc', 'Сначала дешевле'], ['desc', 'Сначала дороже'], ['rate', 'По рейтингу']]; SORT0 = S.sort = 'rel'; }
 
   function readUrl(src) {
     var q = src || new URLSearchParams(location.search);
@@ -105,7 +110,7 @@
     TG.forEach(function (t) { if (q.get(t.k) === '1') S.tg[t.k] = true; });
     if (q.get('sort')) S.sort = q.get('sort');
     if (q.get('inst') === '1') S.inst = true;
-    try { S.view = q.get('view') || localStorage.getItem('lstView') || 'grid'; if (!q.get('sort') && localStorage.getItem('lstSort')) S.sort = localStorage.getItem('lstSort'); } catch (e) {}
+    try { S.view = q.get('view') || localStorage.getItem('lstView') || 'grid'; if (!SRCH && !q.get('sort') && localStorage.getItem('lstSort')) S.sort = localStorage.getItem('lstSort'); } catch (e) {}
   }
   function fq() {
     var q = new URLSearchParams();
@@ -118,7 +123,8 @@
   }
   function writeUrl() {
     var q = fq();
-    if (S.sort !== 'pop') q.set('sort', S.sort);
+    if (SRCH) q.set('q', SRCH.q);
+    if (S.sort !== SORT0) q.set('sort', S.sort);
     if (S.inst) q.set('inst', '1');
     var keep = new URLSearchParams(location.search).get('theme'); if (keep) q.set('theme', keep);
     var s = q.toString();
@@ -138,7 +144,7 @@
   function list() {
     var a = P.filter(function (p) { return match(p); });
     var f = {
-      pop: function (x, y) { return y.pop - x.pop; }, asc: function (x, y) { return x.p - y.p; }, desc: function (x, y) { return y.p - x.p; },
+      rel: function (x, y) { return y.rel - x.rel || y.pop - x.pop; }, pop: function (x, y) { return y.pop - x.pop; }, asc: function (x, y) { return x.p - y.p; }, desc: function (x, y) { return y.p - x.p; },
       new: function (x, y) { return y.date - x.date || y.pop - x.pop; }, rate: function (x, y) { return y.r - x.r || y.c - x.c; }, range: function (x, y) { return y.ro - x.ro || y.pop - x.pop; }
     }[S.sort] || function (x, y) { return y.pop - x.pop; };
     var on = function (p) { return p.stock === 'in' || p.stock === 'low' ? 0 : 1; };
@@ -410,6 +416,7 @@
       '</div></article>';
   }
   function banner(mod) {
+    if (SRCH) return ''; /* в поиске баннер подбора не показываем */
     return '<aside class="lban lban--' + (mod || 't') + '" aria-label="Подбор рации"><div class="lban__t"><span class="lban__tag"><svg class="ico"><use href="#i-spark"/></svg>Подбор за&nbsp;1&nbsp;минуту</span><h3>Не&nbsp;знаете, что&nbsp;выбрать? Подберём за&nbsp;1&nbsp;минуту</h3><p>Ответьте на&nbsp;5&nbsp;вопросов о&nbsp;задаче&nbsp;— покажем 3&nbsp;подходящие модели из&nbsp;наличия с&nbsp;объяснением, почему они подходят.</p></div><div class="lban__ph" aria-hidden="true"></div>' +
       '<div class="lban__a"><a class="btn btn--acc" href="podbor.html" data-modal="mQuiz">Подобрать рацию <svg class="ico"><use href="#i-arr"/></svg></a><a class="btn btn--glass" href="index.html#ai"><svg class="ico"><use href="#i-spark"/></svg>Спросить ИИ</a></div>' +
       '</aside>';
@@ -589,7 +596,7 @@
   BRANDS.forEach(function (b) { TITLES['brand=' + encodeURIComponent(b[0])] = 'Рации ' + b[0]; });
   var crumbs = $('.crumbs'), lastC = crumbs && crumbs.lastElementChild, h1 = $('.lh__h');
   function landing() {
-    if (BRAND) return secChips();
+    if (BRAND || SRCH) return secChips();
     var key = fq().toString(), ttl = TITLES[key] || BASE;
     if (/^price=\d+-\d+$/.test(key) && S.rg.price[0] <= GK.price.min) ttl = 'Рации до ' + rub(S.rg.price[1]);
     if (/^ro=[\d.]+-[\d.]+$/.test(key) && S.rg.ro[1] >= GK.ro.max) ttl = 'Рации с дальностью от ' + S.rg.ro[0] + NB + 'км';
@@ -665,6 +672,12 @@
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { go(cur() + +b.dataset.lart); }); });
     dots.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+    var dx = null, sx = 0, sl0 = 0, moved = false;
+    tr.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; dx = e.pointerId; sx = e.clientX; sl0 = tr.scrollLeft; moved = false; });
+    window.addEventListener('pointermove', function (e) { if (dx !== e.pointerId) return; var d = e.clientX - sx; if (!moved && Math.abs(d) > 6) { moved = true; tr.classList.add('is-drag'); } if (moved) { e.preventDefault(); tr.scrollLeft = sl0 - d; } });
+    window.addEventListener('pointerup', function (e) { if (dx !== e.pointerId) return; dx = null; if (!moved) return; tr.classList.remove('is-drag'); var d = e.clientX - sx, p = Math.round(sl0 / step()); go(Math.abs(d) > step() * .15 ? p + (d < 0 ? Math.max(1, Math.round(-d / step())) : -Math.max(1, Math.round(d / step()))) : p); });
+    tr.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    tr.addEventListener('dragstart', function (e) { e.preventDefault(); });
     var raf = 0; tr.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
     window.addEventListener('resize', build);
     build();
@@ -675,7 +688,7 @@
     var fl = $('#flt'); if (!fl || fl.parentNode.classList.contains('lst__side')) return;
     var side = document.createElement('div'); side.className = 'lst__side';
     fl.parentNode.insertBefore(side, fl); side.appendChild(fl);
-    side.insertAdjacentHTML('beforeend', '<aside class="lban lban--v" aria-label="Подбор рации"><span class="lban__tag"><svg class="ico"><use href="#i-spark"/></svg>Подбор за&nbsp;1&nbsp;минуту</span>' +
+    if (!SRCH) side.insertAdjacentHTML('beforeend', '<aside class="lban lban--v" aria-label="Подбор рации"><span class="lban__tag"><svg class="ico"><use href="#i-spark"/></svg>Подбор за&nbsp;1&nbsp;минуту</span>' +
       '<h3>Не&nbsp;знаете, что&nbsp;выбрать?</h3><p>Ответьте на&nbsp;6–7&nbsp;вопросов о&nbsp;задаче&nbsp;— покажем 3&nbsp;модели из&nbsp;наличия и&nbsp;объясним, почему они подходят.</p><div class="lban__ph" aria-hidden="true"></div>' +
       '<div class="lban__a"><a class="btn btn--acc" href="podbor.html">Подобрать рацию <svg class="ico"><use href="#i-arr"/></svg></a><a class="btn btn--glass" href="index.html#ai"><svg class="ico"><use href="#i-spark"/></svg>Спросить ИИ</a></div></aside>');
   })();

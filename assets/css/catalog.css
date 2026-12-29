@@ -757,3 +757,7 @@ input:focus-visible + .sw { outline: 2px solid var(--acc); outline-offset: 2px; 
   .pc .qty { grid-template-columns: 32px minmax(0, 1fr) 32px; }
   .pc .qty small { font-size: 10.5px; white-space: nowrap; }
 }
+/* слайдер статей: перетаскивание мышью */
+@media (hover: hover) and (pointer: fine) { .lart { cursor: grab; } }
+.lart.is-drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.lart.is-drag .lart__i { pointer-events: none; }

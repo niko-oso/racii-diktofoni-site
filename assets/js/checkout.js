@@ -89,7 +89,7 @@
   }
 
   /* ---------- доставка ---------- */
-  var LOGO = { ozon: '<i class="co__lg co__lg--ozon">OZON</i>', cdek: '<i class="co__lg co__lg--cdek">СДЭК</i>', ya: '<i class="co__lg co__lg--ya">Я</i>', store: '<i class="co__lg co__lg--ic">' + ico('store') + '</i>', route: '<i class="co__lg co__lg--ic">' + ico('route') + '</i>' };
+  var LOGO = { ozon: '<i class="co__lg co__lg--ozon"><img src="assets/img/logos/ozon-w.svg" alt=""></i>', cdek: '<i class="co__lg co__lg--cdek"><img src="assets/img/logos/cdek-w.svg" alt=""></i>', ya: '<i class="co__lg co__lg--ya"><img src="assets/img/logos/ya-dostavka-ic.svg" alt=""></i>', store: '<i class="co__lg co__lg--ic">' + ico('store') + '</i>', route: '<i class="co__lg co__lg--ic">' + ico('route') + '</i>' };
   function drawDlv() {
     var box = $('#coDlv'), addr = S.addr || {};
     box.innerHTML = dlvList().map(function (o) {

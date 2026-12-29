@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="tech">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск по каталогу — «Лев Радио»</title>
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css?v=1229h">
+<link rel="stylesheet" href="assets/css/catalog.css?v=1229a">
+<link rel="stylesheet" href="assets/css/brands.css">
+<link rel="stylesheet" href="assets/css/search.css?v=1229z">
+<script>try{var q=(location.search.match(/[?&]theme=(tech|eng|violet)/)||[])[1],t=q||localStorage.getItem('v2theme');if(!/^(tech|eng|violet)$/.test(t))t="tech";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="v2 v2-lst v2-search" data-search>
+<script src="assets/js/sprite.js?v=1229b"></script>
+
+<!-- ============ ШАПКА ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__row">
+    <button class="hicon hicon--burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <a class="logo" href="index.html" aria-label="На главную">
+      <span class="logo__mark logo__mark--lion"><svg><use href="#i-lion"/></svg></span>
+      <span class="logo__t"><b>ЛЕВ РАДИО</b><small>Лев на&nbsp;связи!</small></span>
+    </a>
+    <button class="cat-btn" id="catBtn" type="button" aria-expanded="false" aria-controls="mega"><svg class="ico"><use href="#i-grid"/></svg><span>Каталог</span></button>
+    <label class="search"><svg class="ico"><use href="#i-search"/></svg><input type="search" placeholder="Рация для охоты, Baofeng, антенна на авто…" aria-label="Поиск по каталогу"></label>
+    <div class="hphone"><a href="tel:+79885443329">+7 (988) 544-33-29</a><button type="button" data-modal="mCall">Перезвоните мне</button></div>
+    <nav class="hicons" aria-label="Пользователь">
+      <a class="hicon m-only hicon--tg" href="https://t.me/+79885443329" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg class="bico"><use href="#b-tg"/></svg></a>
+      <a class="hicon m-only hicon--max" href="#" aria-label="Написать в MAX"><svg class="bico"><use href="#b-max"/></svg></a>
+      <a class="hicon m-only hicon--tel" href="tel:+79885443329" aria-label="Позвонить"><svg class="ico"><use href="#i-phone"/></svg></a>
+      <button class="hicon m-only" id="mSearch" type="button" aria-label="Поиск"><svg class="ico"><use href="#i-search"/></svg></button>
+      <a class="hicon hicon--fav" href="fav.html" aria-label="Избранное"><svg class="ico"><use href="#i-heart"/></svg><b data-favn>3</b></a>
+      <a class="hicon hicon--cmp" href="compare.html" aria-label="Сравнение товаров"><svg class="ico"><use href="#i-cmp"/></svg><b data-cmpn>4</b></a>
+      <a class="hicon hicon--cart" href="cart.html" aria-label="Корзина"><svg class="ico"><use href="#i-cart"/></svg><b data-cart>2</b></a>
+      <a class="hicon d-only" href="#" data-modal="mLogin" aria-label="Войти"><svg class="ico"><use href="#i-user"/></svg></a>
+    </nav>
+  </div>
+  <div class="wrap hdr__nav">
+    <a href="#">Рации</a><a href="#">Антенны</a><a href="#">Усилители связи</a><a href="#">Гарнитуры</a><a href="#">Диктофоны</a><a href="#">Аксессуары</a>
+    <a href="#">Акции</a><a href="b2b.html">Для&nbsp;организаций</a>
+    <span class="sp"></span>
+    <a href="podbor.html" class="is-ai"><svg class="ico"><use href="#i-spark"/></svg>Подбор с&nbsp;ИИ</a>
+    <div class="thm thm--hdr"><button type="button" class="thm__btn" aria-haspopup="menu" aria-expanded="false" aria-label="Цвет сайта" title="Цвет сайта"><span class="thm__ic"><svg class="ico"><use href="#i-palette"/></svg><i class="thm__cur"></i></span><span class="thm__lbl">Цвет</span><svg class="ico thm__chev"><use href="#i-chev"/></svg></button><div class="thm__menu" role="menu" aria-label="Цвет сайта"><span class="thm__h">Цвет сайта</span><button type="button" role="menuitemradio" data-th="tech"><i style="background:linear-gradient(120deg,#3355FF,#22B8FF)"></i>Синий<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="eng"><i style="background:#FF5A1F"></i>Оранжевый<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="violet"><i style="background:linear-gradient(120deg,#6A4BF2,#B08CFF)"></i>Фиолетовый<svg class="ico thm__ok"><use href="#i-check"/></svg></button></div></div>
+  </div>
+  <div class="mega" id="mega" aria-label="Каталог">
+    <div class="wrap mega__in">
+      <div class="mega__side" id="megaSide"></div>
+      <div class="mega__body" id="megaBody"></div>
+      <div class="mega__promo">
+        <span class="mega__tag"><svg class="ico"><use href="#i-spark"/></svg>ИИ-подбор</span>
+        <h4>Не&nbsp;знаете, какая рация нужна?</h4>
+        <p>Опишите задачу&nbsp;— ИИ-консультант предложит 3&nbsp;модели из&nbsp;наличия.</p>
+        <img class="mega__bg" src="assets/img/mega-ai.jpg" alt="" aria-hidden="true" loading="lazy">
+        <a href="podbor.html" class="btn btn--acc btn--sm" data-mega-close>Подобрать с&nbsp;ИИ <svg class="ico"><use href="#i-arr"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<!-- ============ НИЖНЕЕ МЕНЮ (мобилка) ============ -->
+<nav class="tabbar" id="tabbar" aria-label="Навигация магазина">
+  <button type="button" data-tab-search><svg class="ico"><use href="#i-search"/></svg><span>Поиск</span></button>
+  <a href="fav.html"><svg class="ico"><use href="#i-heart"/></svg><b data-favn>3</b><span>Избранное</span></a>
+  <button type="button" class="tabbar__cat" data-tab-cat aria-label="Каталог"><i><svg class="ico tabbar__g"><use href="#i-grid"/></svg><svg class="ico tabbar__x"><use href="#i-x"/></svg></i><span>Каталог</span></button>
+  <a href="cart.html"><svg class="ico"><use href="#i-cart"/></svg><b data-cart>2</b><span>Корзина</span></a>
+  <a href="#" data-modal="mLogin"><svg class="ico"><use href="#i-user"/></svg><span>Профиль</span></a>
+</nav>
+<!-- ============ МОБИЛЬНОЕ МЕНЮ ============ -->
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="mnav__scrim" data-mnav-close></div>
+  <aside class="mnav__p" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="mnav__h">
+      <a class="logo" href="index.html"><span class="logo__mark logo__mark--lion"><svg><use href="#i-lion"/></svg></span><span class="logo__t"><b>ЛЕВ РАДИО</b><small>Лев на&nbsp;связи!</small></span></a>
+      <button class="mnav__x" type="button" data-mnav-close aria-label="Закрыть меню"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <label class="mnav__s"><svg class="ico"><use href="#i-search"/></svg><input type="search" placeholder="Поиск по&nbsp;каталогу" id="mnavQ"></label>
+    <button class="mnav__cat" type="button" data-mnav-cat><svg class="ico"><use href="#i-grid"/></svg><span>Каталог товаров</span><svg class="ico mnav__go"><use href="#i-chev"/></svg></button>
+    <nav class="mnav__l" aria-label="Разделы">
+      <a href="catalog.html"><svg class="ico"><use href="#i-radio"/></svg>Рации</a>
+      <a href="#"><svg class="ico"><use href="#i-antenna"/></svg>Антенны</a>
+      <a href="#"><svg class="ico"><use href="#i-signal"/></svg>Усилители связи</a>
+      <a href="#"><svg class="ico"><use href="#i-headset"/></svg>Гарнитуры</a>
+      <a href="#"><svg class="ico"><use href="#i-mic"/></svg>Диктофоны</a>
+      <a href="#"><svg class="ico"><use href="#i-box"/></svg>Аксессуары</a>
+      <a href="#"><svg class="ico"><use href="#i-percent"/></svg>Акции</a>
+      <a href="compare.html"><svg class="ico"><use href="#i-cmp"/></svg>Сравнение товаров</a>
+      <a href="fav.html"><svg class="ico"><use href="#i-heart"/></svg>Избранное</a>
+      <a href="b2b.html" data-mnav-close><svg class="ico"><use href="#i-store"/></svg>Для&nbsp;организаций</a>
+    </nav>
+    <div class="mnav__g">
+      <details name="mnav"><summary>Покупателям<svg class="ico"><use href="#i-chev"/></svg></summary><nav><a href="delivery.html">Доставка и&nbsp;оплата</a><a href="#">Гарантия и&nbsp;сервис</a><a href="#">Возврат</a><a href="#">Бонусная программа</a></nav></details>
+      <details name="mnav"><summary>Компания<svg class="ico"><use href="#i-chev"/></svg></summary><nav><a href="#">О&nbsp;магазине</a><a href="#">Испытания</a><a href="articles.html">Статьи</a><a href="#">Контакты</a></nav></details>
+    </div>
+    <a class="mnav__ai" href="podbor.html" data-mnav-close><svg class="ico"><use href="#i-spark"/></svg>Подбор с&nbsp;ИИ<small>Подберём рацию под&nbsp;вашу задачу</small></a>
+    <div class="thm thm--mnav"><span class="thm__h">Цвет сайта</span><div class="thm__row"><button type="button" role="menuitemradio" data-th="tech"><i style="background:linear-gradient(120deg,#3355FF,#22B8FF)"></i>Синий<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="eng"><i style="background:#FF5A1F"></i>Оранжевый<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="violet"><i style="background:linear-gradient(120deg,#6A4BF2,#B08CFF)"></i>Фиолетовый<svg class="ico thm__ok"><use href="#i-check"/></svg></button></div></div>
+    <div class="mnav__c">
+      <a href="tel:+79885443329">+7 (988) 544-33-29</a>
+      <small>Менеджеры: Пн–Пт 9:00–17:00, заказы&nbsp;— круглосуточно</small>
+      <div class="mnav__m">
+        <a href="https://t.me/+79885443329" target="_blank" rel="noopener"><svg class="bico"><use href="#b-tg"/></svg>Telegram</a>
+        <a href="#"><svg class="bico"><use href="#b-max"/></svg>MAX</a>
+      </div>
+      <button type="button" class="btn btn--acc btn--block" data-modal="mCall" data-mnav-close><svg class="ico"><use href="#i-phone"/></svg>Перезвоните мне</button>
+    </div>
+  </aside>
+</div>
+
+
+<main class="lpg sr-pg">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Навигация по разделам"><a href="index.html">Главная</a><span>Поиск</span></nav>
+
+  <!-- ============ СТРОКА ПОИСКА И ИТОГ ============ -->
+  <header class="sr-h">
+    <form class="sr-f" id="srF" role="search" action="search.html">
+      <label class="sr-f__in"><svg class="ico"><use href="#i-search"/></svg><input type="search" name="q" id="srQ" placeholder="Модель, бренд или&nbsp;задача" aria-label="Поиск по&nbsp;магазину" autocomplete="off" enterkeyhint="search"><button type="button" class="sr-f__clr" id="srClr" aria-label="Очистить" hidden><svg class="ico"><use href="#i-x"/></svg></button></label>
+      <button class="btn btn--acc" type="submit">Найти</button>
+    </form>
+    <div class="sr-h__t">
+      <h1 class="sr-h__h" id="srH">Поиск по&nbsp;каталогу</h1>
+      <p class="sr-h__s" id="srSum" aria-live="polite"></p>
+    </div>
+    <p class="sr-fix" id="srFix" hidden></p>
+  </header>
+
+  <!-- ============ РЕЗУЛЬТАТЫ ============ -->
+  <div class="sr-res" id="srRes">
+    <div class="sr-tabs" role="tablist" aria-label="Что нашлось">
+      <button type="button" role="tab" data-srt="p" aria-controls="srP"><svg class="ico"><use href="#i-radio"/></svg>Товары<small></small></button>
+      <button type="button" role="tab" data-srt="s" aria-controls="srS"><svg class="ico"><use href="#i-grid"/></svg><span>Разделы<span class="sr-tabs__x">&nbsp;и&nbsp;подборки</span></span><small></small></button>
+      <button type="button" role="tab" data-srt="a" aria-controls="srA"><svg class="ico"><use href="#i-doc"/></svg>Статьи<small></small></button>
+    </div>
+
+    <!-- товары: тот же листинг, что в каталоге; фильтр — цена, наличие -->
+    <section class="sr-p" id="srP" data-srp="p" role="tabpanel" aria-label="Товары">
+      <span class="sr-cnt" id="lhCnt" aria-live="polite" hidden></span>
+      <div class="sr-brand" id="srBrand" hidden></div>
+
+      <div class="lst" id="lstTop">
+        <aside class="flt" id="flt" aria-label="Фильтры">
+          <div class="flt__h"><b>Фильтры</b><button type="button" class="flt__x" aria-label="Закрыть фильтры"><svg class="ico"><use href="#i-x"/></svg></button></div>
+          <div class="flt__b" id="fltBody"></div>
+          <div class="flt__f"><button type="button" class="btn btn--soft" id="fltReset">Сбросить</button><button type="button" class="btn btn--acc" id="fltShow">Показать</button></div>
+        </aside>
+
+        <div class="lst__main">
+          <div class="tb">
+            <button type="button" class="tb__flt" data-flt-open><svg class="ico"><use href="#i-tune"/></svg>Фильтры<b data-fn hidden></b></button>
+            <div class="dd" id="sortDd">
+              <button type="button" class="dd__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Сортировка"><svg class="ico dd__ic"><use href="#i-chev"/></svg><span>По&nbsp;релевантности</span><svg class="ico dd__chev"><use href="#i-chev"/></svg></button>
+              <ul class="dd__list" role="listbox" aria-label="Сортировка"></ul>
+            </div>
+            <label class="tb__inst"><input type="checkbox" id="instTg"><i class="sw" aria-hidden="true"></i><span>Только в&nbsp;наличии</span></label>
+            <div class="tb__view" role="group" aria-label="Вид списка">
+              <button type="button" data-view="grid" aria-label="Плиткой" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="11" y="2" width="7" height="7" rx="2"/><rect x="2" y="11" width="7" height="7" rx="2"/><rect x="11" y="11" width="7" height="7" rx="2"/></svg></button>
+              <button type="button" data-view="list" aria-label="Списком" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="5" height="5" rx="1.5"/><rect x="9" y="4" width="9" height="3" rx="1.5"/><rect x="2" y="12" width="5" height="5" rx="1.5"/><rect x="9" y="13" width="9" height="3" rx="1.5"/></svg></button>
+            </div>
+          </div>
+          <div class="achips" id="achips" hidden></div>
+
+          <div class="pgrid" id="pgrid" aria-live="polite"></div>
+
+          <div class="lempty" id="lempty" hidden>
+            <div class="lempty__t">
+              <span class="lempty__ic"><svg class="ico"><use href="#i-search"/></svg></span>
+              <h2>По&nbsp;выбранным параметрам товаров&nbsp;нет</h2>
+              <p>Попробуйте убрать часть фильтров или&nbsp;расширить диапазон цены.</p>
+              <button type="button" class="btn btn--acc" data-reset-all>Сбросить фильтры</button>
+            </div>
+            <form class="lempty__f" id="lemptyF" novalidate>
+              <b>Не&nbsp;нашли нужное?</b>
+              <p>Оставьте телефон&nbsp;— найдём модель и&nbsp;перезвоним в&nbsp;течение 15&nbsp;минут.</p>
+              <label class="fld"><span>Телефон</span><input type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required><i class="fld__err"></i></label>
+              <button class="btn btn--ink btn--block" type="submit">Найдите мне</button>
+              <small class="pd">Нажимая кнопку, вы&nbsp;соглашаетесь с&nbsp;<a href="#">политикой обработки персональных данных</a></small>
+            </form>
+          </div>
+
+          <div class="lmore" id="lmore" hidden>
+            <button type="button" class="btn btn--soft lmore__btn" id="moreBtn">Показать ещё</button>
+            <nav class="pager" id="pager" aria-label="Страницы"></nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sr-s" id="srS" data-srp="s" role="tabpanel" aria-label="Разделы и подборки" hidden></section>
+    <section class="sr-a" id="srA" data-srp="a" role="tabpanel" aria-label="Статьи" hidden></section>
+  </div>
+
+  <!-- ============ НИЧЕГО НЕ НАЙДЕНО ============ -->
+  <div class="sr-empty" id="srEmpty" hidden>
+    <div class="sr-tips">
+      <h2>Что можно сделать</h2>
+      <ul>
+        <li><i class="sr-tips__n sr-tips__n--aa" aria-hidden="true">Aa</i><div><b>Проверьте написание</b><span>Например, Baofeng, а&nbsp;не&nbsp;«Бофенг». Раскладку клавиатуры мы&nbsp;исправляем сами.</span></div></li>
+        <li><i class="sr-tips__n" aria-hidden="true"><svg class="ico"><use href="#i-radio"/></svg></i><div><b>Ищите по&nbsp;бренду или&nbsp;модели</b><span class="sr-tips__q"><a href="search.html?q=Motorola">Motorola</a><a href="search.html?q=UV-5R">UV-5R</a><a href="search.html?q=Midland">Midland</a><a href="search.html?q=Talkabout">Talkabout</a></span></div></li>
+        <li><i class="sr-tips__n" aria-hidden="true"><svg class="ico"><use href="#i-chat"/></svg></i><div><b>Опишите задачу своими словами</b><span class="sr-tips__q"><a href="search.html?q=рация%20для%20охоты">рация для&nbsp;охоты</a><a href="search.html?q=без%20регистрации">без&nbsp;регистрации</a><a href="search.html?q=гарнитура">гарнитура</a></span></div></li>
+      </ul>
+      <a class="sr-pq" href="podbor.html">
+        <span class="sr-pq__t"><span class="sr-pq__tag"><svg class="ico"><use href="#i-spark"/></svg>Подбор за&nbsp;1&nbsp;минуту</span><b>Не&nbsp;знаете модель?</b><small>Ответьте на&nbsp;<span style="white-space:nowrap">6–7</span>&nbsp;вопросов&nbsp;— подберём 3&nbsp;рации из&nbsp;наличия</small><span class="sr-pq__btn">Подобрать рацию <svg class="ico"><use href="#i-arr"/></svg></span></span>
+      </a>
+    </div>
+    <div class="sr-ask">
+      <div class="sr-ask__who"><span class="sr-ask__ava"><img src="assets/img/consultant.jpg" alt="" loading="lazy"><i></i></span><span><b>Игорь, консультант</b><small><em>В&nbsp;сети</em> · Пн–Пт 9:00–17:00, заявки&nbsp;— круглосуточно</small></span></div>
+      <h2>Напишите модель&nbsp;— найдём и&nbsp;перезвоним</h2>
+      <p>Проверим наличие у&nbsp;поставщиков, сроки и&nbsp;цену. Перезвоним в&nbsp;течение 15&nbsp;минут.</p>
+      <form class="sr-ask__f" id="srAsk" novalidate>
+        <label class="sr-ask__fl"><span>Модель или&nbsp;задача</span><input type="text" name="model" id="srAskM" placeholder="Например, Motorola R7" autocomplete="off"></label>
+        <label class="sr-ask__fl"><span>Телефон</span><input type="tel" name="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required><i class="sr-ask__err">Введите номер полностью</i></label>
+        <button class="btn btn--acc btn--block" type="submit"><svg class="ico"><use href="#i-phone"/></svg>Найдите мне</button>
+        <small class="sr-ask__pd">Нажимая кнопку, вы&nbsp;соглашаетесь с&nbsp;<a href="#">политикой обработки персональных данных</a></small>
+      </form>
+      <div class="sr-ask__ok" id="srAskOk" hidden><svg class="ico"><use href="#i-check"/></svg><div><b>Заявка принята</b><span>Инженер проверит наличие и&nbsp;перезвонит в&nbsp;течение 15&nbsp;минут.</span></div></div>
+    </div>
+  </div>
+
+  <section class="sr-pop" aria-labelledby="srPopH">
+    <div class="sr-pop__h"><h2 id="srPopH">Популярные разделы</h2><a href="categories.html" class="link">Весь каталог <svg class="ico"><use href="#i-arr"/></svg></a></div>
+    <div class="sr-cats">
+      <a class="sr-cat" href="catalog.html"><span class="sr-cat__ph"><img src="assets/img/cats/portable.webp" alt="" loading="lazy"></span><span><b>Портативные рации</b><small>40&nbsp;моделей</small></span></a>
+      <a class="sr-cat" href="catalog.html?std=dmr"><span class="sr-cat__ph"><img src="assets/img/cats/dmr.webp" alt="" loading="lazy"></span><span><b>Цифровые DMR</b><small>10&nbsp;моделей</small></span></a>
+      <a class="sr-cat" href="catalog.html?nr=1"><span class="sr-cat__ph"><img src="assets/img/cats/pmr.webp" alt="" loading="lazy"></span><span><b>Без&nbsp;регистрации</b><small>11&nbsp;моделей</small></span></a>
+      <a class="sr-cat" href="categories.html"><span class="sr-cat__ph"><img src="assets/img/cats/mobile.webp" alt="" loading="lazy"></span><span><b>Автомобильные</b><small>27&nbsp;моделей</small></span></a>
+      <a class="sr-cat" href="categories.html"><span class="sr-cat__ph"><img src="assets/img/cats/antenna.webp" alt="" loading="lazy"></span><span><b>Антенны</b><small>63&nbsp;модели</small></span></a>
+      <a class="sr-cat" href="categories.html"><span class="sr-cat__ph"><img src="assets/img/cats/headset.webp" alt="" loading="lazy"></span><span><b>Гарнитуры</b><small>52&nbsp;модели</small></span></a>
+      <a class="sr-cat" href="categories.html"><span class="sr-cat__ph"><img src="assets/img/cats/recorder.webp" alt="" loading="lazy"></span><span><b>Диктофоны</b><small>19&nbsp;моделей</small></span></a>
+      <a class="sr-cat" href="categories.html"><span class="sr-cat__ph"><img src="assets/img/cats/booster.webp" alt="" loading="lazy"></span><span><b>Усилители связи</b><small>Для&nbsp;дачи и&nbsp;офиса</small></span></a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ХИТЫ (только когда ничего не найдено) ============ -->
+<section class="sec sec--last sr-hits" aria-labelledby="h-more">
+  <div class="wrap">
+    <div class="sec-h sec-h--row"><div><span class="eyebrow">Витрина</span><h2 class="h2" id="h-more">Выбирают чаще всего</h2></div><a href="catalog.html" class="link">Все рации <svg class="ico"><use href="#i-arr"/></svg></a></div>
+    <div class="grid4" id="simGrid" data-set="hit"></div>
+  </div>
+</section>
+</main>
+
+<!-- ============ ПОДВАЛ ============ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <a class="logo" href="index.html"><span class="logo__mark logo__mark--lion"><svg><use href="#i-lion"/></svg></span><span class="logo__t"><b>ЛЕВ РАДИО</b><small>Лев на&nbsp;связи!</small></span></a>
+        <div class="ftr__c"><a href="tel:+79885443329">+7 (988) 544-33-29</a><small>Менеджеры: Пн–Пт 9:00–17:00, заказы&nbsp;— круглосуточно</small></div>
+        <div class="ftr__soc"><a href="#" aria-label="Telegram"><svg><use href="#b-tg"/></svg></a><a href="#" aria-label="MAX"><svg><use href="#b-max"/></svg></a></div>
+      </div>
+      <div><h4><a href="categories.html">Каталог</a></h4><ul><li><a href="catalog.html">Портативные рации</a></li><li><a href="catalog.html?std=dmr">Цифровые DMR</a></li><li><a href="#">Автомобильные</a></li><li><a href="#">Антенны</a></li><li><a href="#">Усилители связи</a></li><li><a href="#">Уценка</a></li><li><a href="brands.html">Бренды</a></li></ul></div>
+      <div><h4>Покупателям</h4><ul><li><a href="delivery.html">Доставка и&nbsp;оплата</a></li><li><a href="#">Гарантия и&nbsp;сервис</a></li><li><a href="#">Возврат</a></li><li><a href="#">Бонусная программа</a></li><li><a href="podbor.html">Подбор рации с&nbsp;ИИ</a></li></ul></div>
+      <div><h4>Компания</h4><ul><li><a href="#">О&nbsp;магазине</a></li><li><a href="#">Испытания</a></li><li><a href="b2b.html">Для&nbsp;организаций</a></li><li><a href="articles.html">Статьи</a></li><li><a href="#">Контакты</a></li></ul></div>
+    </div>
+    <div class="ftr__bot"><span class="ftr__copy">©&nbsp;2026 Лев Радио</span><span class="ftr__pay" aria-label="Способы оплаты"><span title="Мир"><svg class="pay--mir"><use href="#p-mir"/></svg></span><span title="СБП"><svg class="pay--sbp"><use href="#p-sbp"/></svg></span><span title="Visa"><svg class="pay--visa"><use href="#p-visa"/></svg></span><span title="Mastercard"><svg class="pay--mc"><use href="#p-mc"/></svg></span></span><span class="ftr__links"><a href="#">Политика конфиденциальности</a><a href="#">Оферта</a><a href="#">Cookie</a><a href="#">Карта сайта</a></span><div class="thm thm--ftr"><button type="button" class="thm__btn" aria-haspopup="menu" aria-expanded="false"><i class="thm__cur"></i><span>Цвет сайта</span><svg class="ico thm__chev"><use href="#i-chev"/></svg></button><div class="thm__menu" role="menu" aria-label="Цвет сайта"><button type="button" role="menuitemradio" data-th="tech"><i style="background:linear-gradient(120deg,#3355FF,#22B8FF)"></i>Синий<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="eng"><i style="background:#FF5A1F"></i>Оранжевый<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="violet"><i style="background:linear-gradient(120deg,#6A4BF2,#B08CFF)"></i>Фиолетовый<svg class="ico thm__ok"><use href="#i-check"/></svg></button></div></div></div>
+  </div>
+</footer>
+
+<!-- ============ МИНИ-КОРЗИНА ============ -->
+<div class="mc" id="mcart" role="dialog" aria-modal="true" aria-labelledby="mcT">
+  <div class="mc__scrim" data-mc-close></div>
+  <div class="mc__box">
+    <div class="mc__h"><b id="mcT"><svg class="ico"><use href="#i-check"/></svg>Товар добавлен в&nbsp;корзину</b><button type="button" class="mc__x" data-mc-close aria-label="Закрыть"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="mc__prod" id="mcProd"></div>
+    <div class="mc__acc"><h4>С&nbsp;этим товаром покупают</h4><ul id="mcAcc"></ul></div>
+    <div class="mc__f">
+      <p class="mc__sum" id="mcSum"></p>
+      <a href="cart.html" class="btn btn--acc btn--block">Перейти в&nbsp;корзину</a>
+      <button type="button" class="btn btn--soft btn--block" data-mc-close>Продолжить покупки</button>
+    </div>
+  </div>
+</div>
+
+<!-- купить в 1 клик -->
+<div class="mdl" id="m1c" role="dialog" aria-modal="true" aria-labelledby="m1cT">
+  <div class="mdl__box">
+    <button class="mdl__x" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-x"/></svg></button>
+    <h3 id="m1cT">Купить в&nbsp;1&nbsp;клик</h3>
+    <p>Оставьте телефон&nbsp;— менеджер подтвердит заказ и&nbsp;способ доставки.</p>
+    <div class="mdl__prod"></div>
+    <label class="fld"><span>Телефон</span><input type="tel" autocomplete="tel" placeholder="+7"></label>
+    <button class="btn btn--acc btn--block" type="button" data-close data-toast="Заказ принят — менеджер скоро позвонит">Оформить заказ</button>
+    <small class="pd">Нажимая кнопку, вы соглашаетесь с&nbsp;политикой обработки персональных данных.</small>
+  </div>
+</div>
+
+<!-- сообщить о поступлении -->
+<div class="mdl" id="mNotify" role="dialog" aria-modal="true" aria-labelledby="mNotifyT">
+  <div class="mdl__box">
+    <button class="mdl__x" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-x"/></svg></button>
+    <h3 id="mNotifyT">Сообщим о&nbsp;поступлении</h3>
+    <p>Пришлём письмо или&nbsp;СМС, как&nbsp;только товар появится на&nbsp;складе. Цену не&nbsp;поменяем 3&nbsp;дня.</p>
+    <div class="mdl__prod"></div>
+    <label class="fld"><span>Телефон или&nbsp;e-mail</span><input type="text" autocomplete="email"></label>
+    <button class="btn btn--acc btn--block" type="button" data-close data-toast="Готово — сообщим, когда товар поступит">Сообщить мне</button>
+    <small class="pd">Нажимая кнопку, вы соглашаетесь с&nbsp;политикой обработки персональных данных.</small>
+  </div>
+</div>
+
+<!-- выбор варианта -->
+<div class="mdl" id="mVar" role="dialog" aria-modal="true" aria-labelledby="mVarT">
+  <div class="mdl__box">
+    <button class="mdl__x" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-x"/></svg></button>
+    <h3 id="mVarT">Выберите вариант</h3>
+    <div class="mdl__prod"></div>
+    <p class="vlab" id="mVarL">Цвет</p>
+    <div class="vopts" id="mVarOpts"></div>
+    <button class="btn btn--acc btn--block" type="button" id="mVarAdd"><svg class="ico"><use href="#i-cart"/></svg>В&nbsp;корзину</button>
+  </div>
+</div>
+
+<!-- ============ плавающие кнопки: наверх и связь ============ -->
+<button class="totop" id="totop" type="button" aria-label="Наверх"><svg class="ico"><use href="#i-arr"/></svg></button>
+<div class="fab" id="fab">
+  <div class="fab__list">
+    <a href="https://t.me/+79885443329" target="_blank" rel="noopener"><i><svg class="bico"><use href="#b-tg"/></svg></i>Telegram</a>
+    <a href="#"><i><svg class="bico"><use href="#b-max"/></svg></i>MAX</a>
+    <a href="tel:+79885443329"><i class="fab__ic fab__ic--ink"><svg class="ico"><use href="#i-phone"/></svg></i>Позвонить</a>
+    <a href="#" data-modal="mCall"><i class="fab__ic"><svg class="ico"><use href="#i-clock"/></svg></i>Заказать звонок</a>
+  </div>
+  <button class="fab__main" id="fabBtn" type="button" aria-label="Связаться" aria-expanded="false"><svg class="ico fab__chat"><use href="#i-chat"/></svg><svg class="ico fab__x"><use href="#i-x"/></svg></button>
+</div>
+<div class="toast" id="toast"><svg class="ico"><use href="#i-check"/></svg><span></span></div>
+
+
+<script src="assets/js/main.js?v=1229c"></script>
+<script src="assets/js/sq.js?v=1229c"></script>
+<script src="assets/js/suggest.js?v=1229f"></script>
+<script src="assets/js/forms.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/search.js?v=1229k"></script>
+<script src="assets/js/catalog.js?v=1229c"></script>
+</body>
+</html>

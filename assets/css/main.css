@@ -2311,3 +2311,78 @@ html.mdl-lock { overflow: hidden; }
 #showTabs button.is-on { background: var(--acc); color: #fff; }
 /* шапка: поиск тянется до телефона — справа такой же отступ, как слева от него */
 @media (min-width: 761px) { .hdr__row .search { flex: 1 1 auto; margin-right: 0; } }
+
+/* ===== строка поиска: кнопка «Найти» и подсказки (suggest.js) ===== */
+.search { position: relative; }
+.hdr--over .search:focus-within { background: var(--card); color: var(--txt); }
+.search input::-webkit-search-cancel-button { display: none; }
+
+.sq { position: absolute; z-index: 70; top: calc(100% + 8px); left: 0; color: var(--txt); background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 60px -18px rgba(6, 10, 26, .28); overflow: hidden; text-align: left; cursor: default; }
+.sq[hidden] { display: none; }
+.sq__in { max-height: min(560px, calc(100vh - 140px)); overflow-y: auto; padding: 18px 18px 14px; overscroll-behavior: contain; }
+.sq__cols { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 8px 22px; }
+.sq__cols--one, .sq--narrow .sq__cols, .sq--m .sq__cols { grid-template-columns: minmax(0, 1fr); }
+.sq__g + .sq__g { margin-top: 0; }
+.sq__in--e .sq__g + .sq__g, .sq--narrow .sq__g + .sq__g, .sq--m .sq__g + .sq__g { margin-top: 14px; }
+.sq__t { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 10px 8px; font-size: 13px; font-weight: 650; letter-spacing: .02em; color: var(--mute); }
+.sq__clr { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--acc); cursor: pointer; }
+.sq__i { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; color: var(--txt); text-decoration: none; transition: background-color .15s; }
+.sq__i:hover, .sq__i.is-act { background: var(--bg); }
+.sq__i mark { background: none; color: inherit; font-weight: 750; }
+.sq__ic, .sq__ph { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--bg); overflow: hidden; }
+.sq__ic img { width: 100%; height: 100%; object-fit: cover; }
+.sq__s--b .sq__ic { padding: 8px; background: var(--soft, var(--bg)); }
+.sq__s--b .sq__ic img { object-fit: contain; }
+.sq__ph { width: 56px; height: 56px; padding: 4px; }
+.sq__ph img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sq__tx { min-width: 0; display: grid; gap: 3px; }
+.sq__tx b { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.sq__tx small { font-size: 13px; color: var(--mute); }
+.sq__n { font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sq__pr { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; }
+.sq__pr b { font-size: 15px; font-weight: 750; }
+.sq__pr s { font-size: 13px; color: var(--mute); }
+.sq__pr small { font-size: 12px; color: var(--mute); }
+.sq__r .ico { width: 18px; height: 18px; flex: none; color: var(--mute); }
+.sq__r span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sq__chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 10px 4px; }
+.sq__chip { padding: 8px 14px; border-radius: 99px; background: var(--bg); font-size: 14px; font-weight: 550; }
+.sq__chip:hover, .sq__chip.is-act { background: color-mix(in srgb, var(--acc) 12%, var(--bg)); color: var(--acc); }
+.sq__all { display: inline-flex; gap: 8px; max-width: 100%; margin: 10px 0 0; padding: 8px 10px; background: none; font-size: 15px; font-weight: 600; color: var(--acc); }
+.sq__all span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sq__all .ico { flex: none; width: 18px; height: 18px; }
+.sq__all:hover, .sq__all.is-act { background: none; text-decoration: underline; text-underline-offset: 3px; }
+.sq__fix { display: flex; align-items: center; gap: 8px; margin: 0 10px 12px; font-size: 14px; color: var(--mute); }
+.sq__fix .ico { width: 18px; height: 18px; flex: none; color: var(--acc); }
+.sq__fix b { color: var(--txt); }
+.sq__no { display: grid; gap: 6px; justify-items: start; padding: 6px 10px; }
+.sq__no b { font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.sq__no > span { font-size: 14px; color: var(--mute); }
+.sq__no .link { margin: 6px -10px 0; display: inline-flex; gap: 8px; font-weight: 600; color: var(--acc); }
+.sq__no .link .ico { width: 18px; height: 18px; }
+
+/* мобильное меню: подсказки вместо пунктов меню */
+.sq--m { position: static; margin-top: 10px; border: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; }
+.sq--m .sq__in { max-height: none; overflow: visible; padding: 4px 0 8px; }
+.sq--m .sq__i { padding: 8px 6px; }
+.sq--m .sq__t { padding: 0 6px 8px; }
+.sq--m .sq__chips { padding: 0 6px 4px; }
+.sq--m .sq__all { padding: 8px 6px; }
+.mnav__p.is-sq > :not(.mnav__h):not(.mnav__s):not(.sq) { display: none; }
+.sq { text-shadow: none; }
+.sq--m .sq__all span { white-space: normal; }
+/* крестик очистки поля поиска (suggest.js) */
+.search input::-webkit-search-cancel-button, #mnavQ::-webkit-search-cancel-button { display: none; -webkit-appearance: none; }
+.search__x { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--mute); cursor: pointer; transition: background-color .2s, color .2s; }
+.search__x[hidden] { display: none; }
+.search__x:hover { background: var(--soft-2); color: var(--txt); }
+.search .search__x .ico, .mnav__s .search__x .ico { width: 16px; height: 16px; opacity: 1; color: inherit; }
+.hdr--over:not(.is-solid) .search:not(:focus-within) .search__x { color: rgba(255, 255, 255, .75); }
+.hdr--over:not(.is-solid) .search:not(:focus-within) .search__x:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+/* «Вы искали»: удалить один запрос */
+.sq__rw { position: relative; }
+.sq__rw .sq__r { padding-right: 48px; }
+.sq__rx { position: absolute; top: 50%; right: 8px; display: grid; place-items: center; width: 30px; height: 30px; margin-top: -15px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--mute); cursor: pointer; transition: background-color .2s, color .2s; }
+.sq__rx .ico { width: 16px; height: 16px; }
+.sq__rx:hover { background: var(--soft-2); color: var(--txt); }
+.sq--m .sq__rx { right: 2px; }

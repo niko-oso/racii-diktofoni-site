@@ -467,3 +467,8 @@ body.has-cobar .co-pg { padding-bottom: 110px; }
 /* панель оплаты уходит у самого низа страницы, чтобы не перекрывать подвал */
 .co-bar { transition: transform .35s var(--ease), opacity .25s; }
 .co-bar.is-hid, body.is-buy .co-bar.is-hid { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
+/* настоящие логотипы служб */
+.co__lg img { display: block; width: 84%; height: auto; }
+.co__lg--cdek { background: #00B33C; }
+.co__lg--ya { background: #FFF0EA; }
+.co__lg--ya img { width: 64%; }

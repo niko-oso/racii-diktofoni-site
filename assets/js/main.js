@@ -103,7 +103,7 @@
     pm: { n: 'Рация PMR без\u00a0регистрации, комплект из\u00a02\u00a0шт', img: 'assets/img/cats/pmr.webp', p: 3290, o: 3890, r: '4,4', c: 128, s: [['0,5 Вт', 'мощность'], ['IP54', 'защита'], ['1,5 км', 'в лесу']], st: [['sale', '−15%']] },
     mb: { n: 'Автомобильная рация 50\u00a0Вт с\u00a0магнитной антенной', img: 'assets/img/cats/mobile.webp', p: 11900, o: 0, r: '4,7', c: 37, s: [['50 Вт', 'мощность'], ['12 В', 'питание'], ['15 км', 'трасса']], st: [['new', 'Новинка']] }
   };
-  var SETS = { fav: ['gx', 'bd', 'pm', 'mb'], hit: ['dr', 'uv', 'bd', 'gx'], new: ['vg', 'mb', 'bd', 'dr'], sale: ['dr', 'pm', 'gx', 'uv'], sim: ['uv', 'bd', 'gx', 'mb'] };
+  var SETS = { art: ['uv', 'gx', 'pm', 'dr'], fav: ['gx', 'bd', 'pm', 'mb'], hit: ['dr', 'uv', 'bd', 'gx'], new: ['vg', 'mb', 'bd', 'dr'], sale: ['dr', 'pm', 'gx', 'uv'], sim: ['uv', 'bd', 'gx', 'mb'] };
   /* id моделей витрины в общих данных (products.js: LR_R / LR_X) — для кнопки «Сравнить»; усилитель не сравниваем с рациями */
   var CMPID = { dr: 2025, uv: 257, gx: 155, bd: 9101, mb: 9102, pm: 9103 };
   /* избранное: общий список (localStorage lrFav), счётчики [data-favn]; новые id добавляются в начало */
@@ -888,3 +888,5 @@ document.addEventListener('click', function (e) {
   t.querySelector('span').textContent = b.dataset.toast; t.classList.add('is-on');
   clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('is-on'); }, 2600);
 });
+
+/* строка поиска в шапке и мобильном меню: подсказки и переход на search.html?q= — в suggest.js */

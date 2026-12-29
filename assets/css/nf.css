@@ -1,0 +1,80 @@
+/* ===== 404: страница не найдена (подключается после main.css и catalog.css) ===== */
+
+/* первый экран */
+.nf { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 40px; align-items: center; background: var(--card); border-radius: 28px; padding: 40px 40px 40px 56px; position: relative; overflow: hidden; }
+.nf__t { min-width: 0; position: relative; z-index: 1; }
+.nf__code { font-size: clamp(74px, calc(6vw + 22px), 110px); line-height: .82; font-weight: 700; letter-spacing: -.06em; margin-left: -.04em; background: linear-gradient(120deg, var(--acc), var(--acc-2)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .04em; }
+.nf__h { margin-top: 14px; font-size: clamp(24px, 2vw, 30px); line-height: 1.15; font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
+.nf__p { margin-top: 10px; font-size: 17px; line-height: 1.5; color: var(--mute); max-width: 540px; text-wrap: pretty; }
+
+.nf__s { display: flex; gap: 10px; margin-top: 24px; max-width: 560px; }
+.nf__in { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px; border-radius: 14px; background: var(--bg); border: 1.5px solid transparent; transition: border-color .2s, background-color .2s; cursor: text; }
+.nf__in:focus-within { border-color: var(--acc); background: var(--card); }
+.nf__in .ico { width: 20px; height: 20px; color: var(--mute); flex: none; }
+.nf__in input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; color: var(--txt); }
+.nf__in input::placeholder { color: var(--mute); opacity: .8; }
+.nf__s .btn { height: 52px; padding: 0 28px; border-radius: 14px; flex: none; }
+
+
+.nf__b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+.nf__b .ico { width: 20px; height: 20px; }
+
+
+/* фото */
+.nf__art { position: relative; align-self: stretch; min-height: 425px; border-radius: 24px; overflow: hidden; background: var(--bg); }
+.nf__ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+
+/* ===== адаптив ===== */
+@media (max-width: 1100px) {
+  .nf { padding: 44px; gap: 32px; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+  .nf__art { min-height: 380px; }
+}
+@media (max-width: 900px) {
+  .nf { grid-template-columns: 1fr; padding: 36px 32px 32px; }
+  .nf__art { min-height: 0; aspect-ratio: 16 / 11; }
+  .nf__ph { object-position: 50% 40%; }
+}
+@media (max-width: 600px) {
+  .nf { padding: 26px 20px 20px; border-radius: 22px; gap: 26px; }
+  .nf__code { font-size: 74px; }
+  .nf__h { margin-top: 14px; font-size: 22px; }
+  .nf__p { font-size: 16px; margin-top: 12px; }
+  .nf__s { margin-top: 22px; }
+  .nf__in { height: 52px; padding: 0 14px; }
+  .nf__s .btn { height: 52px; padding: 0 18px; }
+  .nf__b { margin-top: 48px; }
+  .nf__b .btn { flex: 1 1 140px; }
+  .nf__art { aspect-ratio: 4 / 3; border-radius: 18px; }
+  .nf__ph { object-position: 50% 50%; }
+}
+@media (max-width: 400px) {
+  .nf__in .ico { display: none; }
+  .nf__s .btn { padding: 0 16px; }
+}
+
+
+
+/* популярные разделы — компактные плитки */
+.nf-pg { padding-bottom: 96px; }
+.nf-cats { margin-top: 48px; }
+.nf-cats__h { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.nf-cats__h h2 { font-size: 24px; font-weight: 750; letter-spacing: -.02em; line-height: 1.2; }
+.nf-cats__h .link { white-space: nowrap; }
+.nf-cats__g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.nf-cat { display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 12px 18px 12px 12px; border-radius: 18px; background: var(--card); transition: box-shadow .3s, transform .3s var(--ease); }
+.nf-cat:hover { box-shadow: var(--sh-l); transform: translateY(-2px); }
+.nf-cat img { width: 64px; height: 64px; flex: none; object-fit: contain; border-radius: 12px; background: var(--bg); padding: 6px; }
+.nf-cat span { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nf-cat b { font-size: 16px; font-weight: 650; line-height: 1.25; }
+.nf-cat small { font-size: 13px; color: var(--mute); }
+@media (max-width: 1100px) { .nf-cats__g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .nf-cats__g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nf-pg { padding-bottom: 72px; } }
+@media (max-width: 600px) {
+  .nf-cats { margin-top: 36px; }
+  .nf-cats__h h2 { font-size: 21px; }
+  .nf-cats__g { gap: 10px; }
+  .nf-cat { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 14px 14px; min-height: 0; }
+  .nf-cat img { width: 56px; height: 56px; }
+  .nf-cat b { font-size: 15px; }
+}
+.nf-pg .crumbs { padding-bottom: 20px; }
