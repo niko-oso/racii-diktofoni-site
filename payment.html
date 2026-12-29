@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="tech">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оплата заказа: картой, СБП, частями и&nbsp;по&nbsp;счёту&nbsp;— «Лев Радио»</title>
+<meta name="description" content="Как оплатить заказ в&nbsp;«Лев Радио»: банковской картой и&nbsp;через СБП на&nbsp;странице Ozon Pay, частями без&nbsp;переплат, по&nbsp;счёту для&nbsp;юрлиц. Безопасность, чеки и&nbsp;возврат денег.">
+<link rel="canonical" href="https://racii-diktofoni.ru/payment/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css?v=1229h">
+<link rel="stylesheet" href="assets/css/catalog.css?v=1229a">
+<link rel="stylesheet" href="assets/css/delivery.css?v=1230p">
+<link rel="stylesheet" href="assets/css/rq.css?v=1231a">
+<link rel="stylesheet" href="assets/css/payment.css?v=1231f">
+<script>try{var q=(location.search.match(/[?&]theme=(tech|eng|violet)/)||[])[1],t=q||localStorage.getItem('v2theme');if(!/^(tech|eng|violet)$/.test(t))t="tech";if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://racii-diktofoni.ru/"},{"@type":"ListItem","position":2,"name":"Оплата"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можно ли оплатить при получении?","acceptedAnswer":{"@type":"Answer","text":"Нет, все заказы, в том числе с самовывозом, оплачиваются на сайте до получения: картой, через СБП, частями или по счёту для организаций. Наложенного платежа и оплаты курьеру нет."}},{"@type":"Question","name":"Оплата не прошла — что делать?","acceptedAnswer":{"@type":"Answer","text":"Заказ сохранится. Повторите оплату кнопкой «Оплатить» в письме или в личном кабинете, либо выберите другой способ. Неоплаченный заказ храним 3 дня, затем снимаем резерв."}},{"@type":"Question","name":"Можно ли оплатить бонусами?","acceptedAnswer":{"@type":"Answer","text":"Да, частично: бонусы списываются в корзине и уменьшают сумму заказа, остаток оплачивается любым способом."}},{"@type":"Question","name":"Как оплатить доставку по согласованию?","acceptedAnswer":{"@type":"Answer","text":"Товар оплачиваете при оформлении. Стоимость доставки менеджер согласует с вами и пришлёт отдельную ссылку на оплату, организациям — счёт."}},{"@type":"Question","name":"Как получить закрывающие документы?","acceptedAnswer":{"@type":"Answer","text":"Отправим вместе с заказом. Если нужны оригиналы по почте — напишите менеджеру."}},{"@type":"Question","name":"Когда вернутся деньги при отмене заказа?","acceptedAnswer":{"@type":"Answer","text":"Возвращаем не позднее 10 дней с заявки тем же способом, каким вы платили. Сколько деньги идут до карты, зависит от банка."}}]}</script>
+</head>
+<body class="v2 v2-lst v2-dlv v2-pay">
+<script src="assets/js/sprite.js?v=1229b"></script>
+
+<!-- ============ ШАПКА ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__row">
+    <button class="hicon hicon--burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <a class="logo" href="index.html" aria-label="На главную">
+      <span class="logo__mark logo__mark--lion"><svg><use href="#i-lion"/></svg></span>
+      <span class="logo__t"><b>ЛЕВ РАДИО</b><small>Лев на&nbsp;связи!</small></span>
+    </a>
+    <button class="cat-btn" id="catBtn" type="button" aria-expanded="false" aria-controls="mega"><svg class="ico"><use href="#i-grid"/></svg><span>Каталог</span></button>
+    <label class="search"><svg class="ico"><use href="#i-search"/></svg><input type="search" placeholder="Рация для охоты, Baofeng, антенна на авто…" aria-label="Поиск по каталогу"></label>
+    <div class="hphone"><a href="tel:+79885443329">+7 (988) 544-33-29</a><button type="button" data-modal="mCall">Перезвоните мне</button></div>
+    <nav class="hicons" aria-label="Пользователь">
+      <a class="hicon m-only hicon--tg" href="https://t.me/+79885443329" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg class="bico"><use href="#b-tg"/></svg></a>
+      <a class="hicon m-only hicon--max" href="#" aria-label="Написать в MAX"><svg class="bico"><use href="#b-max"/></svg></a>
+      <a class="hicon m-only hicon--tel" href="tel:+79885443329" aria-label="Позвонить"><svg class="ico"><use href="#i-phone"/></svg></a>
+      <button class="hicon m-only" id="mSearch" type="button" aria-label="Поиск"><svg class="ico"><use href="#i-search"/></svg></button>
+      <a class="hicon hicon--fav" href="fav.html" aria-label="Избранное"><svg class="ico"><use href="#i-heart"/></svg><b data-favn>3</b></a>
+      <a class="hicon hicon--cmp" href="compare.html" aria-label="Сравнение товаров"><svg class="ico"><use href="#i-cmp"/></svg><b data-cmpn>4</b></a>
+      <a class="hicon hicon--cart" href="cart.html" aria-label="Корзина"><svg class="ico"><use href="#i-cart"/></svg><b data-cart>2</b></a>
+      <a class="hicon d-only" href="#" data-modal="mLogin" aria-label="Войти"><svg class="ico"><use href="#i-user"/></svg></a>
+    </nav>
+  </div>
+  <div class="wrap hdr__nav">
+    <a href="#">Рации</a><a href="#">Антенны</a><a href="#">Усилители связи</a><a href="#">Гарнитуры</a><a href="#">Диктофоны</a><a href="#">Аксессуары</a>
+    <a href="#">Акции</a><a href="b2b.html">Для&nbsp;организаций</a>
+    <span class="sp"></span>
+    <a href="podbor.html" class="is-ai"><svg class="ico"><use href="#i-spark"/></svg>Подбор с&nbsp;ИИ</a>
+    <div class="thm thm--hdr"><button type="button" class="thm__btn" aria-haspopup="menu" aria-expanded="false" aria-label="Цвет сайта" title="Цвет сайта"><span class="thm__ic"><svg class="ico"><use href="#i-palette"/></svg><i class="thm__cur"></i></span><span class="thm__lbl">Цвет</span><svg class="ico thm__chev"><use href="#i-chev"/></svg></button><div class="thm__menu" role="menu" aria-label="Цвет сайта"><span class="thm__h">Цвет сайта</span><button type="button" role="menuitemradio" data-th="tech"><i style="background:linear-gradient(120deg,#3355FF,#22B8FF)"></i>Синий<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="eng"><i style="background:#FF5A1F"></i>Оранжевый<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="violet"><i style="background:linear-gradient(120deg,#6A4BF2,#B08CFF)"></i>Фиолетовый<svg class="ico thm__ok"><use href="#i-check"/></svg></button></div></div>
+  </div>
+  <div class="mega" id="mega" aria-label="Каталог">
+    <div class="wrap mega__in">
+      <div class="mega__side" id="megaSide"></div>
+      <div class="mega__body" id="megaBody"></div>
+      <div class="mega__promo">
+        <span class="mega__tag"><svg class="ico"><use href="#i-spark"/></svg>ИИ-подбор</span>
+        <h4>Не&nbsp;знаете, какая рация нужна?</h4>
+        <p>Опишите задачу&nbsp;— ИИ-консультант предложит 3&nbsp;модели из&nbsp;наличия.</p>
+        <img class="mega__bg" src="assets/img/mega-ai.jpg" alt="" aria-hidden="true" loading="lazy">
+        <a href="podbor.html" class="btn btn--acc btn--sm" data-mega-close>Подобрать с&nbsp;ИИ <svg class="ico"><use href="#i-arr"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<!-- ============ НИЖНЕЕ МЕНЮ (мобилка) ============ -->
+<nav class="tabbar" id="tabbar" aria-label="Навигация магазина">
+  <button type="button" data-tab-search><svg class="ico"><use href="#i-search"/></svg><span>Поиск</span></button>
+  <a href="fav.html"><svg class="ico"><use href="#i-heart"/></svg><b data-favn>3</b><span>Избранное</span></a>
+  <button type="button" class="tabbar__cat" data-tab-cat aria-label="Каталог"><i><svg class="ico tabbar__g"><use href="#i-grid"/></svg><svg class="ico tabbar__x"><use href="#i-x"/></svg></i><span>Каталог</span></button>
+  <a href="cart.html"><svg class="ico"><use href="#i-cart"/></svg><b data-cart>2</b><span>Корзина</span></a>
+  <a href="#" data-modal="mLogin"><svg class="ico"><use href="#i-user"/></svg><span>Профиль</span></a>
+</nav>
+<!-- ============ МОБИЛЬНОЕ МЕНЮ ============ -->
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="mnav__scrim" data-mnav-close></div>
+  <aside class="mnav__p" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="mnav__h">
+      <a class="logo" href="index.html"><span class="logo__mark logo__mark--lion"><svg><use href="#i-lion"/></svg></span><span class="logo__t"><b>ЛЕВ РАДИО</b><small>Лев на&nbsp;связи!</small></span></a>
+      <button class="mnav__x" type="button" data-mnav-close aria-label="Закрыть меню"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <label class="mnav__s"><svg class="ico"><use href="#i-search"/></svg><input type="search" placeholder="Поиск по&nbsp;каталогу" id="mnavQ"></label>
+    <button class="mnav__cat" type="button" data-mnav-cat><svg class="ico"><use href="#i-grid"/></svg><span>Каталог товаров</span><svg class="ico mnav__go"><use href="#i-chev"/></svg></button>
+    <nav class="mnav__l" aria-label="Разделы">
+      <a href="catalog.html"><svg class="ico"><use href="#i-radio"/></svg>Рации</a>
+      <a href="#"><svg class="ico"><use href="#i-antenna"/></svg>Антенны</a>
+      <a href="#"><svg class="ico"><use href="#i-signal"/></svg>Усилители связи</a>
+      <a href="#"><svg class="ico"><use href="#i-headset"/></svg>Гарнитуры</a>
+      <a href="#"><svg class="ico"><use href="#i-mic"/></svg>Диктофоны</a>
+      <a href="#"><svg class="ico"><use href="#i-box"/></svg>Аксессуары</a>
+      <a href="#"><svg class="ico"><use href="#i-percent"/></svg>Акции</a>
+      <a href="compare.html"><svg class="ico"><use href="#i-cmp"/></svg>Сравнение товаров</a>
+      <a href="fav.html"><svg class="ico"><use href="#i-heart"/></svg>Избранное</a>
+      <a href="b2b.html" data-mnav-close><svg class="ico"><use href="#i-store"/></svg>Для&nbsp;организаций</a>
+    </nav>
+    <div class="mnav__g">
+      <details name="mnav"><summary>Покупателям<svg class="ico"><use href="#i-chev"/></svg></summary><nav><a href="delivery.html">Доставка</a><a href="payment.html">Оплата</a><a href="#">Гарантия и&nbsp;сервис</a><a href="#">Возврат</a><a href="#">Бонусная программа</a></nav></details>
+      <details name="mnav"><summary>Компания<svg class="ico"><use href="#i-chev"/></svg></summary><nav><a href="#">О&nbsp;магазине</a><a href="#">Испытания</a><a href="articles.html">Статьи</a><a href="#">Контакты</a></nav></details>
+    </div>
+    <a class="mnav__ai" href="podbor.html" data-mnav-close><svg class="ico"><use href="#i-spark"/></svg>Подбор с&nbsp;ИИ<small>Подберём рацию под&nbsp;вашу задачу</small></a>
+    <div class="thm thm--mnav"><span class="thm__h">Цвет сайта</span><div class="thm__row"><button type="button" role="menuitemradio" data-th="tech"><i style="background:linear-gradient(120deg,#3355FF,#22B8FF)"></i>Синий<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="eng"><i style="background:#FF5A1F"></i>Оранжевый<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="violet"><i style="background:linear-gradient(120deg,#6A4BF2,#B08CFF)"></i>Фиолетовый<svg class="ico thm__ok"><use href="#i-check"/></svg></button></div></div>
+    <div class="mnav__c">
+      <a href="tel:+79885443329">+7 (988) 544-33-29</a>
+      <small>Менеджеры: Пн–Пт 9:00–17:00, заказы&nbsp;— круглосуточно</small>
+      <div class="mnav__m">
+        <a href="https://t.me/+79885443329" target="_blank" rel="noopener"><svg class="bico"><use href="#b-tg"/></svg>Telegram</a>
+        <a href="#"><svg class="bico"><use href="#b-max"/></svg>MAX</a>
+      </div>
+      <button type="button" class="btn btn--acc btn--block" data-modal="mCall" data-mnav-close><svg class="ico"><use href="#i-phone"/></svg>Перезвоните мне</button>
+    </div>
+  </aside>
+</div>
+
+
+<main class="lpg dlv-pg pay-pg">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Навигация по разделам"><a href="index.html">Главная</a><span>Оплата</span></nav>
+
+  <!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+  <section class="dlv-hero pay-hero" aria-labelledby="payH">
+    <div class="dlv-hero__l">
+      <h1 class="lh__h" id="payH">Оплата заказа</h1>
+      <p class="dlv-hero__lead">Оплачиваете на&nbsp;сайте сразу после оформления&nbsp;— картой, через СБП или&nbsp;частями. Организации&nbsp;— по&nbsp;счёту с&nbsp;закрывающими документами.</p>
+      <ul class="pay-by" aria-label="Принимаем к&nbsp;оплате">
+        <li title="Мир"><svg class="pay--mir"><use href="#p-mir"/></svg></li>
+        <li title="Visa"><svg class="pay--visa"><use href="#p-visa"/></svg></li>
+        <li title="Mastercard"><svg class="pay--mc"><use href="#p-mc"/></svg></li>
+        <li title="СБП"><svg class="pay--sbp"><use href="#p-sbp"/></svg></li>
+      </ul>
+      <ul class="dlv-facts">
+        <li><i><svg class="ico"><use href="#i-wallet"/></svg></i><span><b>Предоплата</b>оплата при&nbsp;получении не&nbsp;нужна</span></li>
+        <li><i><svg class="ico"><use href="#i-doc"/></svg></i><span><b>Чек на&nbsp;e-mail</b>сразу после оплаты</span></li>
+        <li><i><svg class="ico"><use href="#i-coins"/></svg></i><span><b>Частями</b>4&nbsp;платежа при&nbsp;заказе от&nbsp;3&nbsp;000&nbsp;₽</span></li>
+        <li><i><svg class="ico"><use href="#i-bld"/></svg></i><span><b>Счёт для&nbsp;юрлиц</b>PDF сразу после оформления</span></li>
+      </ul>
+    </div>
+
+    <div class="pay-how">
+      <h2>Как проходит оплата</h2>
+      <p class="pay-how__s">Для&nbsp;карты, СБП и&nbsp;оплаты частями</p>
+      <ol class="pay-how__l">
+        <li><i>1</i><div><b>Оформляете заказ</b><p>Выбираете доставку и&nbsp;способ оплаты, нажимаете «Оплатить». Товар резервируем за&nbsp;вами.</p></div></li>
+        <li><i>2</i><div><b>Платите на&nbsp;странице Ozon&nbsp;Pay</b><p>Переходим туда автоматически. Картой или&nbsp;по&nbsp;<span class="nw">QR-коду</span> СБП в&nbsp;приложении банка.</p></div></li>
+        <li><i>3</i><div><b>Получаете подтверждение</b><p>Возвращаем на&nbsp;сайт, пришлём письмо и&nbsp;чек. Статус оплаты&nbsp;— в&nbsp;личном кабинете.</p></div></li>
+      </ol>
+      <p class="pay-how__n"><svg class="ico"><use href="#i-info"/></svg>Не&nbsp;получилось оплатить? Заказ сохранится&nbsp;— оплатите позже кнопкой в&nbsp;письме или&nbsp;в&nbsp;личном кабинете.</p>
+    </div>
+  </section>
+
+  <!-- ============ СПОСОБЫ ОПЛАТЫ ============ -->
+  <section class="dlv-sec" aria-labelledby="payM">
+    <div class="sec-h"><div><span class="eyebrow">Способы</span><h2 class="h2" id="payM">Как&nbsp;можно оплатить</h2></div></div>
+    <div class="pm">
+      <article class="pm__i">
+        <div class="pm__lg"><svg class="pay--mir"><use href="#p-mir"/></svg><svg class="pay--visa"><use href="#p-visa"/></svg><svg class="pay--mc"><use href="#p-mc"/></svg></div>
+        <h3>Банковской картой</h3>
+        <ul class="pm__who"><li>Физлицам</li><li>Юрлицам</li></ul>
+        <p>Мир, Visa, Mastercard на&nbsp;защищённой странице Ozon&nbsp;Pay. Деньги списываются сразу.</p>
+      </article>
+      <article class="pm__i">
+        <div class="pm__lg"><svg class="pay--sbp"><use href="#p-sbp"/></svg></div>
+        <h3>Через СБП</h3>
+        <ul class="pm__who"><li>Физлицам</li><li>Юрлицам</li></ul>
+        <p>Сканируете <span class="nw">QR-код</span> или&nbsp;переходите по&nbsp;ссылке и&nbsp;подтверждаете платёж в&nbsp;приложении своего банка.</p>
+      </article>
+      <article class="pm__i">
+        <div class="pm__lg"><span class="pm__ic"><svg class="ico"><use href="#i-coins"/></svg></span></div>
+        <h3>Частями через Ozon&nbsp;Pay</h3>
+        <ul class="pm__who"><li>Физлицам</li></ul>
+        <p>4&nbsp;равных платежа без&nbsp;переплат. Способ появится при&nbsp;оформлении заказа от&nbsp;3&nbsp;000&nbsp;₽.</p>
+        <a class="pm__go" href="#parts">Как это работает<svg class="ico"><use href="#i-arr"/></svg></a>
+      </article>
+      <article class="pm__i">
+        <div class="pm__lg"><span class="pm__ic"><svg class="ico"><use href="#i-doc"/></svg></span></div>
+        <h3>По&nbsp;счёту</h3>
+        <ul class="pm__who"><li>Юрлицам и&nbsp;ИП</li></ul>
+        <p>PDF-счёт придёт на&nbsp;e-mail сразу после оформления. Срок оплаты&nbsp;— 5&nbsp;банковских дней.</p>
+        <a class="pm__go" href="#req">Реквизиты<svg class="ico"><use href="#i-arr"/></svg></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ ОПЛАТА ЧАСТЯМИ (блок выводится, только если рассрочка подключена) ============ -->
+  <section class="dlv-sec pay-parts" id="parts" aria-labelledby="payP">
+    <div class="pay-parts__l">
+      <span class="eyebrow">Рассрочка</span>
+      <h2 class="h2" id="payP">Оплата частями</h2>
+      <p>Разделите покупку на&nbsp;4&nbsp;равных платежа: первый&nbsp;— при&nbsp;оформлении, остальные&nbsp;— по&nbsp;графику Ozon&nbsp;Pay. Заказ отправим после первого платежа.</p>
+      <ul class="dw__l">
+        <li><svg class="ico"><use href="#i-check"/></svg>Без&nbsp;переплат и&nbsp;скрытых комиссий</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Для&nbsp;физлиц, при&nbsp;заказе от&nbsp;3&nbsp;000&nbsp;₽</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>График и&nbsp;напоминания&nbsp;— в&nbsp;приложении Ozon</li>
+      </ul>
+    </div>
+    <div class="pay-ex" aria-label="Пример графика платежей">
+      <div class="pay-ex__h"><span>Пример: заказ на</span><b>12&nbsp;000&nbsp;₽</b></div>
+      <ol class="pay-ex__l">
+        <li class="is-now"><i></i><b>3&nbsp;000&nbsp;₽</b><small>сегодня</small></li>
+        <li><i></i><b>3&nbsp;000&nbsp;₽</b><small>2-й платёж</small></li>
+        <li><i></i><b>3&nbsp;000&nbsp;₽</b><small>3-й платёж</small></li>
+        <li><i></i><b>3&nbsp;000&nbsp;₽</b><small>4-й платёж</small></li>
+      </ol>
+      <dl class="pay-ex__sum"><dt><span>Итого за&nbsp;4&nbsp;платежа</span></dt><dd><b>12&nbsp;000&nbsp;₽</b></dd><dt><span>Переплата</span></dt><dd><b class="is-ok">0&nbsp;₽</b></dd></dl>
+      <p class="pay-ex__n">Точный график покажет Ozon&nbsp;Pay перед подтверждением платежа.</p>
+    </div>
+  </section>
+
+  <!-- ============ БЕЗОПАСНОСТЬ + ЧЕКИ ============ -->
+  <section class="dlv-sec pay-two" aria-label="Безопасность и&nbsp;чеки">
+    <article class="pay-card">
+      <span class="eyebrow">Безопасность</span>
+      <h2 class="pay-card__h">Данные карты не&nbsp;видит никто, кроме&nbsp;банка</h2>
+      <ul class="pay-card__l">
+        <li><i><svg class="ico"><use href="#i-lock"/></svg></i><div><b>Защищённая страница банка</b><p>Номер карты вводите на&nbsp;странице Ozon&nbsp;Pay, а&nbsp;не&nbsp;на&nbsp;нашем сайте.</p></div></li>
+        <li><i><svg class="ico"><use href="#i-shield"/></svg></i><div><b>Магазин не&nbsp;хранит данные карты</b><p>Мы&nbsp;получаем только подтверждение, что&nbsp;заказ оплачен.</p></div></li>
+        <li><i><svg class="ico"><use href="#i-phone"/></svg></i><div><b>Подтверждение платежа</b><p>Ваш банк может попросить код из&nbsp;SMS или&nbsp;подтверждение в&nbsp;приложении.</p></div></li>
+      </ul>
+    </article>
+    <article class="pay-card">
+      <span class="eyebrow">Чеки</span>
+      <h2 class="pay-card__h">Два чека по&nbsp;одному заказу&nbsp;— так&nbsp;положено по&nbsp;закону</h2>
+      <ol class="pay-chk">
+        <li><i><svg class="ico"><use href="#i-card"/></svg></i><div><b>Чек предоплаты</b><p>Придёт на&nbsp;e-mail сразу после оплаты.</p></div></li>
+        <li><i><svg class="ico"><use href="#i-box"/></svg></i><div><b>Итоговый чек</b><p>Придёт в&nbsp;день, когда вы&nbsp;получите заказ.</p></div></li>
+      </ol>
+      <p class="pay-card__n">Юрлицам и&nbsp;ИП при&nbsp;оплате картой или&nbsp;СБП укажем в&nbsp;чеке наименование и&nbsp;ИНН. При&nbsp;оплате по&nbsp;счёту чек не&nbsp;нужен&nbsp;— отправим закрывающие документы.</p>
+    </article>
+  </section>
+
+  <!-- ============ ВОЗВРАТ ДЕНЕГ ============ -->
+  <section class="dlv-sec" aria-labelledby="payR">
+    <div class="sec-h"><div><span class="eyebrow">Возврат</span><h2 class="h2" id="payR">Как&nbsp;вернуть деньги</h2></div></div>
+    <ol class="dls">
+      <li><b>Оставьте заявку</b><p>В&nbsp;<a href="account.html">личном кабинете</a>, по&nbsp;телефону или&nbsp;в&nbsp;Telegram. Если товар уже у&nbsp;вас&nbsp;— сначала вернёте его.</p></li>
+      <li><b>Мы&nbsp;оформим возврат</b><p>Менеджер проверит заявку и&nbsp;проведёт возврат. Чек возврата придёт на&nbsp;e-mail.</p></li>
+      <li><b>Деньги вернутся тем&nbsp;же способом</b><p>На&nbsp;карту или&nbsp;счёт, с&nbsp;которого платили,&nbsp;— не&nbsp;позднее 10&nbsp;дней с&nbsp;заявки. Срок зачисления зависит от&nbsp;банка.</p></li>
+    </ol>
+    <p class="pay-note"><svg class="ico"><use href="#i-info"/></svg>Оплату по&nbsp;счёту возвращаем переводом на&nbsp;расчётный счёт организации. Списанные бонусы вернутся на&nbsp;бонусный счёт.</p>
+  </section>
+
+  <!-- ============ РЕКВИЗИТЫ ============ -->
+  <section class="dlv-sec pay-req" id="req" aria-labelledby="payQ">
+    <div class="pay-req__t">
+      <span class="eyebrow">Для&nbsp;организаций</span>
+      <h2 class="h2" id="payQ">Реквизиты для&nbsp;оплаты по&nbsp;счёту</h2>
+      <p>Счёт формируется автоматически при&nbsp;оформлении заказа с&nbsp;типом покупателя «Юрлицо / ИП»: придёт на&nbsp;e-mail и&nbsp;будет в&nbsp;личном кабинете. Для&nbsp;крупного заказа менеджер подготовит индивидуальное КП.</p>
+      <ul class="dw__l">
+        <li><svg class="ico"><use href="#i-check"/></svg>Срок оплаты счёта&nbsp;— 5&nbsp;банковских дней, товар на&nbsp;это время в&nbsp;резерве</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Закрывающие документы&nbsp;— вместе с&nbsp;заказом</li>
+      </ul>
+      <div class="pay-req__b">
+        <button class="btn btn--acc" type="button" data-toast="Реквизиты скачиваются (PDF)"><svg class="ico"><use href="#i-doc"/></svg>Скачать PDF</button>
+        <a class="btn btn--line" href="b2b.html">Условия для&nbsp;организаций<svg class="ico"><use href="#i-arr"/></svg></a>
+      </div>
+    </div>
+    <div class="rq rv" id="rqDemo" aria-hidden="true">
+      <i class="rq__glow"></i>
+      <div class="rq__win">
+        <div class="rq__bar"><i></i><i></i><i></i><span class="rq__url"><svg class="ico"><use href="#i-lock"/></svg>levradio.ru/b2b/rekvizity</span></div>
+        <div class="rq__app">
+          <div class="rq__doc rm">
+            <div class="rq__dh"><span class="rq__logo"><svg><use href="#i-lion"/></svg></span><span><b>Карточка предприятия</b><small>ООО «Лев Радио»</small></span><em>PDF</em></div>
+            <dl class="rq__dl">
+              <div><dt>ИНН</dt><dd>6165000000</dd></div>
+              <div><dt>КПП</dt><dd>616501001</dd></div>
+              <div><dt>ОГРН</dt><dd>1206100000000</dd></div>
+              <div><dt>БИК</dt><dd>046015602</dd></div>
+              <div class="rq__w"><dt>Банк</dt><dd>ПАО Сбербанк</dd></div>
+              <div class="rq__w"><dt>Расчётный счёт</dt><dd>40702810452090012345</dd></div>
+              <div class="rq__w"><dt>Юридический адрес</dt><dd>344000, г.&nbsp;Ростов-на-Дону, ул.&nbsp;Республиканская, 1/8</dd></div>
+            </dl>
+            <div class="rq__sg">
+              <span><small>Генеральный директор</small><svg viewBox="0 0 120 34" fill="none"><path d="M4 26c8-12 13-19 17-17s-6 19 0 19 9-15 15-15-2 12 4 12 8-9 13-9 4 7 9 7 11-5 17-7 13-2 33-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/></svg></span>
+              <span class="rq__stamp"><svg viewBox="0 0 80 80"><defs><path id="rqArc" d="M40 40m-28 0a28 28 0 1 1 56 0a28 28 0 1 1-56 0"/></defs><circle cx="40" cy="40" r="37" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="40" cy="40" r="21" fill="none" stroke="currentColor" stroke-width="1.4"/><text font-size="7.6" font-weight="700" letter-spacing="1.6" fill="currentColor"><textPath href="#rqArc">ООО «ЛЕВ РАДИО» · РОСТОВ-НА-ДОНУ ·</textPath></text><use href="#i-lion" x="28" y="29" width="24" height="22"/></svg></span>
+            </div>
+          </div>
+          <div class="rq__side">
+            <div class="rq__chk rm"><i><svg class="ico"><use href="#i-check"/></svg></i><span><b>Действующая организация</b><small>Проверено по&nbsp;ЕГРЮЛ</small></span></div>
+            <div class="rq__cp rm" id="rqCp"><span><small>ИНН</small><b>6165000000</b></span><button type="button" tabindex="-1"><svg class="ico"><use href="#i-doc"/></svg></button><em><svg class="ico"><use href="#i-check"/></svg>Скопировано</em></div>
+            <div class="rq__cp rm"><span><small>Расчётный счёт</small><b>4070…2345</b></span><button type="button" tabindex="-1"><svg class="ico"><use href="#i-doc"/></svg></button></div>
+            <button class="rq__btn rm" id="rqDl" type="button" tabindex="-1"><i class="rq__pr"></i><span class="rq__ba"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Скачать PDF</span><span class="rq__bb"><svg class="ico"><use href="#i-check"/></svg>Скачано · 248 КБ</span></button>
+            <div class="rq__mail rm"><small>Отправить бухгалтеру</small><span class="rq__in" id="rqIn"><span id="rqMail"></span><i></i></span></div>
+          </div>
+        </div>
+        <svg class="rq__cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#0B0F16" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="rq__toast"><i><svg class="ico"><use href="#i-check"/></svg></i><span><b>Реквизиты отправлены</b><small id="rqTo">buh@stroymontazh.ru</small></span></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="dlv-sec" aria-labelledby="payF">
+    <div class="sec-h"><div><span class="eyebrow">Вопросы</span><h2 class="h2" id="payF">Частые вопросы об&nbsp;оплате</h2></div></div>
+    <div class="dlq">
+      <details name="dlq"><summary>Можно ли оплатить при&nbsp;получении?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Нет, все заказы, в&nbsp;том числе с&nbsp;самовывозом, оплачиваются на&nbsp;сайте до&nbsp;получения: картой, через СБП, частями или&nbsp;по&nbsp;счёту для&nbsp;организаций. Наложенного платежа и&nbsp;оплаты курьеру нет.</p></details>
+      <details name="dlq"><summary>Оплата не&nbsp;прошла&nbsp;— что&nbsp;делать?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Заказ сохранится. Повторите оплату кнопкой «Оплатить» в&nbsp;письме или&nbsp;в&nbsp;личном кабинете, либо выберите другой способ. Неоплаченный заказ храним 3&nbsp;дня, затем снимаем резерв.</p></details>
+      <details name="dlq"><summary>Можно ли оплатить бонусами?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Да, частично: бонусы списываются в&nbsp;корзине и&nbsp;уменьшают сумму заказа, остаток оплачивается любым способом.</p></details>
+      <details name="dlq"><summary>Как оплатить доставку по&nbsp;согласованию?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Товар оплачиваете при&nbsp;оформлении. Стоимость доставки менеджер согласует с&nbsp;вами и&nbsp;пришлёт отдельную ссылку на&nbsp;оплату, организациям&nbsp;— счёт.</p></details>
+      <details name="dlq"><summary>Как получить закрывающие документы?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Отправим вместе с&nbsp;заказом. Если нужны оригиналы по&nbsp;почте&nbsp;— напишите менеджеру.</p></details>
+      <details name="dlq"><summary>Когда вернутся деньги при&nbsp;отмене заказа?<svg class="ico"><use href="#i-chev"/></svg></summary><p>Возвращаем не&nbsp;позднее 10&nbsp;дней с&nbsp;заявки тем&nbsp;же способом, каким вы&nbsp;платили. Сколько деньги идут до&nbsp;карты, зависит от&nbsp;банка.</p></details>
+    </div>
+  </section>
+
+  <div class="dlv-ask">
+    <span class="dlv-ask__ava"><img src="assets/img/consultant.jpg" alt="" loading="lazy"><i aria-label="Сейчас онлайн"></i></span>
+    <div class="dlv-ask__t"><b>Остались вопросы по&nbsp;оплате?</b><small>Пн–Пт 9:00–17:00, заявки&nbsp;— круглосуточно</small></div>
+    <a class="dlv-ask__tel" href="tel:+79885443329">+7 (988) 544-33-29</a>
+    <div class="dlv-ask__b">
+      <a class="btn btn--white" href="https://t.me/+79885443329" target="_blank" rel="noopener"><svg class="bico"><use href="#b-tg"/></svg>Telegram</a>
+      <button type="button" class="btn btn--white" data-modal="mCall"><svg class="ico"><use href="#i-phone"/></svg>Перезвоните</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ПОДПИСКА ============ -->
+<section class="sec sec--sub" aria-labelledby="h-sub">
+  <div class="wrap">
+    <div class="sub rv">
+      <div class="sub__l"><img class="sub__gift" src="assets/img/gift.webp" alt="" aria-hidden="true" width="390" height="440" loading="lazy"><div><h2 id="h-sub">Скидки и&nbsp;новинки&nbsp;— раз в&nbsp;месяц, без&nbsp;спама</h2><p>Подпишитесь на&nbsp;рассылку: акции, поступления и&nbsp;полезные статьи о&nbsp;связи.</p></div></div>
+      <div class="sub__r">
+        <form class="sub__f" onsubmit="return false"><input type="email" placeholder="Ваш e-mail" aria-label="E-mail" autocomplete="email"><button class="btn btn--acc" type="submit">Подписаться</button></form>
+        <small>Нажимая кнопку, вы&nbsp;соглашаетесь с&nbsp;<a href="#">политикой обработки персональных данных</a></small>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ ПОДВАЛ ============ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <a class="logo" href="index.html"><span class="logo__mark logo__mark--lion"><svg><use href="#i-lion"/></svg></span><span class="logo__t"><b>ЛЕВ РАДИО</b><small>Лев на&nbsp;связи!</small></span></a>
+        <div class="ftr__c"><a href="tel:+79885443329">+7 (988) 544-33-29</a><small>Менеджеры: Пн–Пт 9:00–17:00, заказы&nbsp;— круглосуточно</small></div>
+        <div class="ftr__soc"><a href="#" aria-label="Telegram"><svg><use href="#b-tg"/></svg></a><a href="#" aria-label="MAX"><svg><use href="#b-max"/></svg></a></div>
+      </div>
+      <div><h4><a href="categories.html">Каталог</a></h4><ul><li><a href="catalog.html">Портативные рации</a></li><li><a href="catalog.html?std=dmr">Цифровые DMR</a></li><li><a href="#">Автомобильные</a></li><li><a href="#">Антенны</a></li><li><a href="#">Усилители связи</a></li><li><a href="#">Уценка</a></li><li><a href="brands.html">Бренды</a></li></ul></div>
+      <div><h4>Покупателям</h4><ul><li><a href="delivery.html">Доставка</a></li><li><a href="payment.html">Оплата</a></li><li><a href="#">Гарантия и&nbsp;сервис</a></li><li><a href="#">Возврат</a></li><li><a href="#">Бонусная программа</a></li><li><a href="podbor.html">Подбор рации с&nbsp;ИИ</a></li></ul></div>
+      <div><h4>Компания</h4><ul><li><a href="#">О&nbsp;магазине</a></li><li><a href="#">Испытания</a></li><li><a href="b2b.html">Для&nbsp;организаций</a></li><li><a href="articles.html">Статьи</a></li><li><a href="#">Контакты</a></li></ul></div>
+    </div>
+    <div class="ftr__bot"><span class="ftr__copy">©&nbsp;2026 Лев Радио</span><span class="ftr__pay" aria-label="Способы оплаты"><span title="Мир"><svg class="pay--mir"><use href="#p-mir"/></svg></span><span title="СБП"><svg class="pay--sbp"><use href="#p-sbp"/></svg></span><span title="Visa"><svg class="pay--visa"><use href="#p-visa"/></svg></span><span title="Mastercard"><svg class="pay--mc"><use href="#p-mc"/></svg></span></span><span class="ftr__links"><a href="#">Политика конфиденциальности</a><a href="#">Оферта</a><a href="#">Cookie</a><a href="#">Карта сайта</a></span><div class="thm thm--ftr"><button type="button" class="thm__btn" aria-haspopup="menu" aria-expanded="false"><i class="thm__cur"></i><span>Цвет сайта</span><svg class="ico thm__chev"><use href="#i-chev"/></svg></button><div class="thm__menu" role="menu" aria-label="Цвет сайта"><button type="button" role="menuitemradio" data-th="tech"><i style="background:linear-gradient(120deg,#3355FF,#22B8FF)"></i>Синий<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="eng"><i style="background:#FF5A1F"></i>Оранжевый<svg class="ico thm__ok"><use href="#i-check"/></svg></button><button type="button" role="menuitemradio" data-th="violet"><i style="background:linear-gradient(120deg,#6A4BF2,#B08CFF)"></i>Фиолетовый<svg class="ico thm__ok"><use href="#i-check"/></svg></button></div></div></div>
+  </div>
+</footer>
+
+<!-- ============ плавающие кнопки: наверх и связь ============ -->
+<button class="totop" id="totop" type="button" aria-label="Наверх"><svg class="ico"><use href="#i-arr"/></svg></button>
+<div class="fab" id="fab">
+  <div class="fab__list">
+    <a href="https://t.me/+79885443329" target="_blank" rel="noopener"><i><svg class="bico"><use href="#b-tg"/></svg></i>Telegram</a>
+    <a href="#"><i><svg class="bico"><use href="#b-max"/></svg></i>MAX</a>
+    <a href="tel:+79885443329"><i class="fab__ic fab__ic--ink"><svg class="ico"><use href="#i-phone"/></svg></i>Позвонить</a>
+    <a href="#" data-modal="mCall"><i class="fab__ic"><svg class="ico"><use href="#i-clock"/></svg></i>Заказать звонок</a>
+  </div>
+  <button class="fab__main" id="fabBtn" type="button" aria-label="Связаться" aria-expanded="false"><svg class="ico fab__chat"><use href="#i-chat"/></svg><svg class="ico fab__x"><use href="#i-x"/></svg></button>
+</div>
+<div class="toast" id="toast"><svg class="ico"><use href="#i-check"/></svg><span></span></div>
+
+<script src="assets/js/main.js?v=1229c"></script>
+<script src="assets/js/sq.js?v=1229c"></script>
+<script src="assets/js/suggest.js?v=1229f"></script>
+<script src="assets/js/forms.js"></script>
+<script src="assets/js/rq.js?v=1231a"></script>
+</body>
+</html>

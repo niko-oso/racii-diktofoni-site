@@ -75,7 +75,7 @@
 /* способы доставки: на ПК — список + панель подробностей, на мобиле — аккордеон */
 (function () {
   var dw = document.getElementById('dw'); if (!dw) return;
-  var mq = matchMedia('(max-width: 1000px)');
+  var mq = matchMedia('(max-width: 1100px)');
   var tabs = [].slice.call(dw.querySelectorAll('.dw__t'));
   function set(t) {
     tabs.forEach(function (b) {
@@ -103,6 +103,6 @@
 })();
 /* на планшете и мобиле все способы по умолчанию свёрнуты */
 (function () {
-  if (!matchMedia('(max-width: 1000px)').matches) return;
+  if (!matchMedia('(max-width: 1100px)').matches) return;
   [].forEach.call(document.querySelectorAll('#dw .dw__t, #dw .dw__p'), function (el) { el.classList.remove('is-on'); if (el.hasAttribute('aria-expanded')) el.setAttribute('aria-expanded', 'false'); });
 })();

@@ -152,7 +152,7 @@
   .dw__k > div { padding: 16px; }
   .dlv-sec { margin-top: 72px; }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   /* способы: аккордеон, подробности сразу под своим пунктом */
   .dw { display: flex; flex-direction: column; gap: 10px; }
   .dw__t { grid-template-columns: 44px minmax(0, 1fr) auto 20px; padding: 16px 18px; }
@@ -264,7 +264,7 @@
 
 /* способы: все панели в одной ячейке, высота = самой высокой — при переключении ничего не прыгает;
    список растягивается на ту же высоту */
-@media (min-width: 1001px) {
+@media (min-width: 1101px) {
   .dw { grid-template-rows: repeat(5, 1fr); }
   .dw__p { display: flex; visibility: hidden; opacity: 0; transition: opacity .2s var(--ease); }
   .dw__p.is-on { visibility: visible; opacity: 1; }
@@ -273,13 +273,13 @@
 .dlg--ozon img, .dlg--cdek img { width: 84%; }
 
 /* аккордеон способов: заметная стрелка-кнопка */
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .dw__t { grid-template-columns: 44px minmax(0, 1fr) auto 32px; }
   .dw__t .dw__a { box-sizing: border-box; width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: color-mix(in srgb, var(--acc) 12%, var(--card)); color: var(--acc); transition: transform .25s var(--ease), background-color .2s, color .2s; }
   .dw__t:hover .dw__a { background: color-mix(in srgb, var(--acc) 20%, var(--card)); }
-  .dw__t.is-on .dw__a { background: var(--acc); color: #fff; }
 }
 @media (max-width: 600px) {
   .dw__t { grid-template-columns: 40px minmax(0, 1fr) auto 30px; }
   .dw__t .dw__a { width: 30px; height: 30px; padding: 6px; }
 }
+.dlq p a { color: var(--acc); font-weight: 600; }

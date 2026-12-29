@@ -472,3 +472,4 @@ body.has-cobar .co-pg { padding-bottom: 110px; }
 .co__lg--cdek { background: #00B33C; }
 .co__lg--ya { background: #FFF0EA; }
 .co__lg--ya img { width: 64%; }
+.co__note a { color: var(--acc); font-weight: 600; }
