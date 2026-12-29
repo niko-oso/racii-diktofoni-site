@@ -145,7 +145,7 @@
       (d && d.price === null ? '<p class="co__small">' + ico('info') + '<span>Стоимость доставки согласует менеджер, она оплачивается отдельно</span></p>' : '') +
       '<div class="co__total"><span>Итого к' + NB + 'оплате</span><b>' + rub(t.total) + '</b></div>' +
       (t.bonus ? '<p class="co__bon">' + ico('star') + '<span>+' + rub(t.bonus).replace('₽', 'бонусов') + ' начислим после получения заказа</span></p>' : '') +
-      '<button type="submit" class="btn btn--acc btn--block co__go">' + btnText(t) + (S.pay && S.pay !== 'inv' ? '' : ' ' + ico('arr')) + '</button>' +
+      '<button type="submit" class="btn btn--acc btn--block co__go">' + btnText(t) + '</button>' +
       '<p class="co__safe">' + ico('lock') + '<span>' + (S.pay === 'inv' ? 'Счёт придёт на' + NB + 'e-mail. Отгрузим после поступления оплаты' : 'Оплата на' + NB + 'защищённой странице Ozon' + NB + 'Pay. Чек придёт на' + NB + 'e-mail') + '</span></p>';
     $('#coCnt').textContent = goods(t.n);
     bar.innerHTML = '<div class="co-bar__p"><b>' + rub(t.total) + '</b><small>' + goods(t.n) + (d ? '' : ' · без доставки') + '</small></div><button type="button" class="btn btn--acc" data-go>' + (S.pay === 'inv' ? 'Получить счёт' : S.pay ? 'Оплатить' : 'Оформить') + '</button>';

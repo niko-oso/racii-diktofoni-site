@@ -47,7 +47,7 @@
       fld('Телефон', tel()) +
       fld('Как к&nbsp;вам обращаться', '<input type="text" name="name" autocomplete="given-name" placeholder="Имя">', { optional: true }) +
       '<div class="fld"><span>Когда позвонить</span>' + chips('when', ['Сейчас', 'Через час', 'Вечером']) + '</div>' +
-      '<button class="btn btn--acc btn--block" type="submit">' + ico('phone') + 'Жду звонка</button>' +
+      '<button class="btn btn--acc btn--block" type="submit">Жду звонка</button>' +
       '<p class="mf__note">' + ico('clock') + 'Ежедневно 9:00–20:00. Вне этого времени перезвоним утром.</p>' + PD +
     '</form>',
     ['Заявка принята', 'Перезвоним в&nbsp;течение 5&nbsp;минут с&nbsp;номера ' + PHONE.replace(/ /g, NB) + '.']);

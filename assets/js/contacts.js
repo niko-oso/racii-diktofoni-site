@@ -20,6 +20,17 @@
   }
   status(); setInterval(status, 60000);
 
+  /* значок «i» у статуса: стрелка плашки — под значком; на телефоне открывается касанием */
+  var stw = $('.ct-stw'), ic = stw && $('.ct-i', stw);
+  if (ic) {
+    var place = function () { $('.ct-i__t', stw).style.setProperty('--ax', ic.offsetLeft + ic.offsetWidth / 2 + 'px'); };
+    place(); setInterval(place, 60000); window.addEventListener('resize', place);
+    ic.addEventListener('click', function (e) { e.stopPropagation(); place(); stw.classList.toggle('is-on'); });
+    ic.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stw.classList.toggle('is-on'); } });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.ct-i__t')) stw.classList.remove('is-on'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stw.classList.remove('is-on'); });
+  }
+
   /* форма «Написать нам» */
   var f = $('#ctF');
   if (f) {
@@ -39,8 +50,31 @@
       var first = null;
       Object.keys(rules).forEach(function (k) { var inp = f.elements[k]; if (!err(inp, rules[k](inp.value.trim())) && !first) first = inp; });
       if (first) { first.focus(); return; }
-      f.hidden = true; ok.hidden = false; f.reset();
+      f.hidden = true; ok.hidden = false; f.reset(); if (selPick) selPick(0);
     });
+
+    /* «Тема» — выпадающий список в стиле сайта: мышь, клавиатура (↑ ↓ Enter Esc), закрытие по клику мимо */
+    var sel = $('#ctTopic'), selPick = null;
+    if (sel) {
+      var sb = $('.ct-sel__btn', sel), sv = $('#ctTopicV'), sh = $('input', sel), opts = $$('li', sel);
+      var open = function (on) { sel.classList.toggle('is-open', on); sb.setAttribute('aria-expanded', on); if (on) (opts.filter(function (o) { return o.classList.contains('is-on'); })[0] || opts[0]).focus(); };
+      selPick = function (i) {
+        opts.forEach(function (o, j) { o.classList.toggle('is-on', j === i); o.setAttribute('aria-selected', j === i); });
+        sh.value = opts[i].dataset.v; sv.innerHTML = opts[i].innerHTML.replace(/<svg[\s\S]*<\/svg>/, '');
+      };
+      sb.addEventListener('click', function () { open(!sel.classList.contains('is-open')); });
+      sb.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); } });
+      opts.forEach(function (o, i) {
+        o.addEventListener('click', function () { selPick(i); open(false); sb.focus(); });
+        o.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus(); }
+          else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selPick(i); open(false); sb.focus(); }
+          else if (e.key === 'Escape') { e.stopPropagation(); open(false); sb.focus(); }
+          else if (e.key === 'Tab') open(false);
+        });
+      });
+      document.addEventListener('click', function (e) { if (!sel.contains(e.target)) open(false); });
+    }
     f.addEventListener('input', function (e) { var k = e.target.name; if (rules[k] && e.target.closest('.is-err')) err(e.target, rules[k](e.target.value.trim())); });
     $('#ctAgain').addEventListener('click', function () { ok.hidden = true; f.hidden = false; f.elements.name.focus(); });
   }

@@ -564,8 +564,18 @@
       });
       return pm;
     });
-    var fit = function () { if (marks.length > 1) map.setBounds(map.geoObjects.getBounds(), { checkZoomRange: true, zoomMargin: 60 }); };
+    /* все точки в кадре; справа отступ больше — там кнопки масштаба */
+    var fit = function () { if (marks.length > 1) map.setBounds(map.geoObjects.getBounds(), { checkZoomRange: true, zoomMargin: [64, 72, 48, 56] }); };
     fit();
+    /* размер карты изменился (поворот экрана, смена ширины окна, переход на мобильную раскладку) — подогнать карту и снова показать все точки */
+    if (window.ResizeObserver) {
+      var lastW = box.offsetWidth, lastH = box.offsetHeight, rt;
+      new ResizeObserver(function () {
+        if (box.offsetWidth === lastW && box.offsetHeight === lastH) return;
+        lastW = box.offsetWidth; lastH = box.offsetHeight;
+        clearTimeout(rt); rt = setTimeout(function () { map.container.fitToViewport(); if (!map.balloon.isOpen()) fit(); }, 150);
+      }).observe(box);
+    }
     /* «По всей России» — вернуть обзор обеих точек */
     document.querySelectorAll('.pt:not([data-ll])').forEach(function (p) { p.addEventListener('click', function () { map.balloon.close(); fit(); }); });
     /* смена палитры — перекрасить метки */
