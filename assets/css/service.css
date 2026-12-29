@@ -1,0 +1,150 @@
+/* «Лев Радио» — страница «Сервис и ремонт». Основа — delivery.css (первый экран, FAQ, блок менеджера), форма заявки — contacts.css + warranty.css */
+
+/* ---------- первый экран: фото мастерской ---------- */
+.sv-hero__m { position: relative; overflow: hidden; min-height: 460px; border-radius: 28px; background: var(--card); }
+.sv-hero__m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; }
+@media (max-width: 1100px) { .sv-hero__m img { object-position: 50% 86%; } }
+@media (max-width: 600px) { .sv-hero__m img { object-position: 0% 40%; } }
+
+/* ---------- прайс: вкладки и обычная таблица ---------- */
+.sv-pr { padding: 12px 12px 8px; border-radius: 28px; background: var(--card); }
+.sv-pr__tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 18px; background: var(--bg); }
+.sv-pr__tabs button { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 13px; font-size: 15px; font-weight: 650; color: var(--txt); transition: background-color .2s, color .2s; }
+.sv-pr__tabs button small { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 99px; background: color-mix(in srgb, var(--acc) 10%, var(--card)); font-size: 12px; font-weight: 700; color: var(--acc); }
+.sv-pr__tabs button:hover { color: var(--acc); }
+/* активная вкладка — акцентная */
+.sv-pr__tabs button.is-on { background: var(--acc); color: #fff; }
+.sv-pr__tabs button.is-on small { background: #fff; color: var(--acc); }
+.sv-pr__tabs button:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 35%, transparent); }
+.sv-pr__hd, .sv-pr__l { margin: 0 16px; }
+.sv-pr__hd, .sv-pr__l li { display: grid; grid-template-columns: minmax(0, 1fr) 180px 160px; column-gap: 24px; align-items: center; }
+.sv-pr__hd { padding: 24px 0 12px; font-size: 13px; font-weight: 650; color: var(--mute); }
+.sv-pr__hd span:last-child, .sv-pr__l em { text-align: right; }
+.sv-pr__l { padding: 0; list-style: none; }
+/* строки разделены простой линией, без скруглений и подсветки */
+.sv-pr__l li { min-height: 62px; padding: 16px 0; border-top: 1px solid var(--line); }
+.sv-pr__l b { min-width: 0; font-size: 16px; font-weight: 650; line-height: 1.35; text-wrap: pretty; }
+.sv-pr__l b small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 400; color: var(--mute); }
+.sv-pr__l span { min-width: 0; font-size: 15px; color: var(--mute); }
+.sv-pr__l em { min-width: 0; font-style: normal; font-size: 17px; font-weight: 700; color: var(--acc); white-space: nowrap; }
+.wr-note a { color: var(--acc); font-weight: 600; }
+.wr-note a:hover { text-decoration: underline; }
+
+/* ---------- как передать в ремонт ---------- */
+.sv-way { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.sv-way__c { display: flex; flex-direction: column; padding: 36px 40px; border-radius: 28px; background: var(--card); }
+.sv-way__h { display: flex; align-items: center; gap: 16px; }
+.sv-way__h i { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: color-mix(in srgb, var(--acc) 10%, var(--bg)); color: var(--acc); }
+.sv-way__h i .ico { width: 26px; height: 26px; }
+.sv-way__h h3 { font-size: 22px; font-weight: 750; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+.sv-way__h span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--mute); }
+.sv-way__s { display: grid; gap: 0; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: svw; }
+.sv-way__s li { position: relative; min-height: 30px; padding: 3px 0 18px 44px; font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
+.sv-way__s li::before { counter-increment: svw; content: counter(svw); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--acc); color: #fff; font-size: 14px; font-weight: 800; }
+/* линия между номерами шагов */
+.sv-way__s li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 32px; bottom: -2px; width: 2px; border-radius: 2px; background: color-mix(in srgb, var(--acc) 18%, transparent); }
+.sv-way__s li:last-child { padding-bottom: 0; }
+.sv-way__s a { color: var(--acc); font-weight: 600; }
+.sv-way__a { align-self: flex-start; gap: 8px; margin-top: auto; padding-top: 26px; }
+
+/* ---------- условия платного ремонта ---------- */
+.sv-cond { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.sv-cond li { display: flex; flex-direction: column; align-items: flex-start; padding: 26px 24px; border-radius: 24px; background: var(--card); }
+.sv-cond i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: color-mix(in srgb, var(--acc) 10%, var(--bg)); color: var(--acc); }
+.sv-cond i .ico { width: 24px; height: 24px; }
+.sv-cond b { margin-top: 22px; font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: var(--acc); }
+.sv-cond strong { margin-top: 6px; font-size: 17px; font-weight: 750; }
+.sv-cond span { margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--mute); text-wrap: pretty; }
+
+/* плашка «Рация на гарантии?» */
+.sv-wr { display: flex; align-items: center; gap: 18px; margin-top: 16px; padding: 20px 28px 20px 20px; border-radius: 22px; background: var(--card); transition: box-shadow .25s; }
+.sv-wr i { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--grad, var(--acc)); color: #fff; }
+.sv-wr i .ico { width: 24px; height: 24px; }
+.sv-wr > span { flex: 1; min-width: 0; font-size: 15px; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+.sv-wr b { display: block; font-size: 17px; font-weight: 750; color: var(--txt); }
+.sv-wr em { flex: none; display: inline-flex; align-items: center; gap: 8px; font-style: normal; font-size: 15.5px; font-weight: 700; color: var(--acc); }
+.sv-wr em .ico { width: 18px; height: 18px; transition: transform .2s; }
+.sv-wr:hover { box-shadow: var(--sh-l); }
+.sv-wr:hover em .ico { transform: translateX(3px); }
+
+/* в программировании подсказка длиннее — даём полю больше строк */
+.v2-sv .wr-f textarea { min-height: 120px; }
+
+/* ---------- адаптив ---------- */
+@media (max-width: 1200px) {
+  .sv-pr__hd, .sv-pr__l li { grid-template-columns: minmax(0, 1fr) 150px 150px; }
+  .sv-way__c { padding: 32px; }
+  .sv-cond { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .sv-hero__m { min-height: 440px; }
+}
+@media (max-width: 900px) {
+  .sv-pr__hd { display: none; }
+  .sv-pr__l { padding-top: 10px; }
+  .sv-pr__l li:first-child { border-top: 0; }
+  .sv-pr__l li { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n n" "s p"; column-gap: 16px; row-gap: 6px; padding: 16px 0; }
+  .sv-pr__l b { grid-area: n; }
+  .sv-pr__l span { grid-area: s; }
+  .sv-pr__l em { grid-area: p; }
+  .sv-way { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sv-cond { gap: 12px; }
+}
+@media (max-width: 760px) {
+  .sv-wr { flex-wrap: wrap; }
+  .sv-wr em { width: 100%; padding-left: 70px; }
+}
+@media (max-width: 600px) {
+  .sv-hero__m { min-height: 310px; border-radius: 22px; }
+  .sv-pr { padding: 8px 8px 10px; border-radius: 22px; }
+  .sv-pr__l li { padding: 14px 0; }
+  .sv-pr__hd, .sv-pr__l { margin: 0 12px; }
+  .sv-pr__l b { font-size: 15px; }
+  .sv-pr__l span { font-size: 14px; }
+  .sv-pr__l em { font-size: 15.5px; }
+  .sv-way__c { padding: 24px 18px; border-radius: 22px; }
+  .sv-way__h { gap: 14px; }
+  .sv-way__h i { width: 46px; height: 46px; border-radius: 12px; }
+  .sv-way__h h3 { font-size: 19px; }
+  .sv-way__s li { font-size: 15px; }
+  .sv-cond { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sv-cond li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 18px; border-radius: 18px; }
+  .sv-cond i { grid-row: span 2; width: 44px; height: 44px; align-self: start; }
+  .sv-cond b { grid-column: 3; grid-row: 1; margin: 0; font-size: 19px; white-space: nowrap; }
+  .sv-cond strong { grid-column: 2; grid-row: 1; margin: 0; font-size: 16px; }
+  .sv-cond span { grid-column: 2 / 4; grid-row: 2; margin-top: 4px; font-size: 14px; }
+  .sv-wr { gap: 14px; padding: 18px; border-radius: 18px; }
+  .sv-wr i { width: 44px; height: 44px; border-radius: 12px; }
+  .sv-wr em { padding-left: 58px; }
+}
+
+/* мобилка: «Ремонт / Программирование» в форме — в один ряд по ширине текста */
+@media (max-width: 600px) {
+  .v2-sv .wr-type { display: flex; flex-wrap: nowrap; gap: 6px; }
+  .v2-sv .wr-type label { flex: 1 1 auto; }
+  .v2-sv .wr-type span { padding: 0 12px; }
+  /* H1 в две строки: «Сервис» / «и ремонт раций» */
+  .sv-h1b { display: block; }
+}
+@media (max-width: 374px) {
+  .v2-sv .wr-type span { padding: 0 10px; font-size: 14px; }
+}
+
+/* группы прайса. Планшет: три равные части в одну строку */
+.sv-pr__sel { display: none; }
+@media (min-width: 601px) and (max-width: 1100px) {
+  .sv-pr__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sv-pr__tabs button { justify-content: center; height: auto; min-height: 48px; padding: 8px 12px; text-align: center; line-height: 1.25; }
+}
+/* мобилка: выпадающий список в стиле полей формы */
+@media (max-width: 600px) {
+  .sv-pr__tabs { display: none; }
+  .sv-pr__sel { display: block; }
+  .sv-pr__sel .ct-sel__btn { height: auto; min-height: 54px; padding: 10px 14px 10px 16px; }
+  .sv-pr__sel .ct-sel__btn span { white-space: normal; line-height: 1.25; }
+  .sv-pr__sel .ct-sel__btn span { font-weight: 700; }
+  .sv-pr__sel .ct-sel__btn em { flex: none; margin-left: auto; font-style: normal; font-size: 14px; color: var(--mute); }
+  .sv-pr__sel .ct-sel__list li { min-height: 46px; }
+  .sv-pr__sel .ct-sel__list li small { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--mute); }
+}
+@media (min-width: 601px) and (max-width: 760px) { .sv-pr__tabs button { gap: 6px; padding: 8px; font-size: 14px; } }

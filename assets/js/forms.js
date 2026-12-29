@@ -63,6 +63,20 @@
     '</form>',
     ['Вопрос отправлен', 'Инженер ответит в&nbsp;течение часа.']);
 
+
+  /* сервис: «Нет вашего бренда?» — проверка модели перед ремонтом или программированием */
+  H += modal('mBrand',
+    '<h3 id="mBrandT">Проверим вашу рацию</h3><p>Напишите бренд и&nbsp;модель&nbsp;— мастер проверит, есть&nbsp;ли запчасти и&nbsp;программатор, и&nbsp;назовёт примерную цену.</p>' +
+    '<form class="mf__f" novalidate data-ok="brand">' +
+      fld('Бренд и&nbsp;модель', '<input type="text" name="model" placeholder="Например, Vertex VX-261" required>') +
+      '<div class="fld"><span>Что нужно сделать</span>' + chips('need', ['Ремонт', 'Программирование', 'Пока не&nbsp;знаю']) + '</div>' +
+      fld('Что случилось', '<textarea name="msg" rows="3" placeholder="Например: не&nbsp;включается после падения, нужно прописать частоты PMR"></textarea>', { optional: true }) +
+      fld('Телефон', tel()) +
+      fld('Как к&nbsp;вам обращаться', '<input type="text" name="name" autocomplete="given-name" placeholder="Имя">', { optional: true }) +
+      '<button class="btn btn--acc btn--block" type="submit">Отправить заявку</button>' +
+      '<p class="mf__note">' + ico('clock') + 'Ответим в&nbsp;течение рабочего дня: Пн–Пт&nbsp;9:00&#8288;–&#8288;17:00.</p>' + PD +
+    '</form>',
+    ['Заявка принята', 'Мастер проверит модель и&nbsp;перезвонит в&nbsp;течение рабочего дня.']);
   /* КП / условия / счёт для организаций */
   H += modal('mKP',
     '<h3 id="mKPT" data-t>КП за&nbsp;2&nbsp;часа</h3><p data-s></p><ul class="mf__ben" data-ben hidden>' +
@@ -271,7 +285,8 @@
   var OKS = {
     ask: function (f) { var ch = $('input[name="ch"]:checked', f).value; return 'Инженер ответит в&nbsp;течение часа ' + ({ tel: 'по&nbsp;телефону', tg: 'в&nbsp;Telegram', mail: 'на&nbsp;e-mail' }[ch]) + '.'; },
     call: function (f) { var w = $('input[name="when"]:checked', f).value; return (w === 'Сейчас' ? 'Перезвоним в&nbsp;течение 5&nbsp;минут' : w === 'Через час' ? 'Перезвоним через час' : 'Перезвоним вечером, до&nbsp;20:00') + ' с&nbsp;номера ' + PHONE.replace(/ /g, NB) + '.'; },
-    quiz: function (f) { var ch = $('input[name="qch"]:checked', f).value; return 'Инженер пришлёт 3&nbsp;модели ' + ({ tg: 'в&nbsp;Telegram', max: 'в&nbsp;MAX', call: 'и&nbsp;перезвонит' }[ch]) + ' в&nbsp;течение 15&nbsp;минут.'; }
+    quiz: function (f) { var ch = $('input[name="qch"]:checked', f).value; return 'Инженер пришлёт 3&nbsp;модели ' + ({ tg: 'в&nbsp;Telegram', max: 'в&nbsp;MAX', call: 'и&nbsp;перезвонит' }[ch]) + ' в&nbsp;течение 15&nbsp;минут.'; },
+    brand: function (f) { var n = $('input[name="need"]:checked', f).value; return 'Мастер проверит модель и&nbsp;перезвонит в&nbsp;течение рабочего дня' + (n === 'Программирование' ? '&nbsp;— расскажет, какие частоты можно прописать и&nbsp;сколько это стоит.' : n === 'Ремонт' ? '&nbsp;— скажет, есть&nbsp;ли запчасти и&nbsp;сколько займёт ремонт.' : '&nbsp;— подскажет, что можно сделать с&nbsp;рацией.'); }
   };
   document.addEventListener('submit', function (e) {
     var f = e.target;

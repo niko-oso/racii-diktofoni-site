@@ -183,12 +183,13 @@
 }
 @media (max-width: 600px) {
   .dlv-hero { gap: 12px; }
-  .dlv-hero__l { padding: 26px 20px 20px; border-radius: 22px; }
+  .dlv-hero__l { padding: 26px 16px 16px; border-radius: 22px; }
   .dlv-hero__lead { font-size: 16px; margin-top: 14px; }
-  .dlv-facts { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 22px; }
-  .dlv-facts li { flex-direction: row; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; }
-  .dlv-facts i { width: 40px; height: 40px; }
-  .dlv-facts b { font-size: 15.5px; }
+  .dlv-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 22px; }
+  .dlv-facts li { gap: 10px; padding: 14px 12px; border-radius: 16px; font-size: 13px; line-height: 1.4; }
+  .dlv-facts i { width: 38px; height: 38px; border-radius: 11px; }
+  .dlv-facts b { font-size: 15px; line-height: 1.25; margin-bottom: 3px; }
+  .dlv-facts .nw { white-space: normal; }
   .dlc { padding: 22px 18px; border-radius: 22px; }
   .dlc__h h2 { font-size: 20px; }
   .dlc__t { font-size: 14px; }
@@ -283,3 +284,17 @@
   .dw__t .dw__a { width: 30px; height: 30px; padding: 6px; }
 }
 .dlq p a { color: var(--acc); font-weight: 600; }
+
+/* самые узкие экраны: факты первого экрана снова в одну колонку, иконка слева */
+@media (max-width: 359px) {
+  .dlv-hero__l { padding: 26px 18px 18px; }
+  .dlv-facts { grid-template-columns: minmax(0, 1fr); }
+  .dlv-facts li { flex-direction: row; align-items: center; gap: 14px; padding: 12px 14px; font-size: 13.5px; }
+  .dlv-facts i { width: 40px; height: 40px; }
+}
+
+/* блок менеджера без номера телефона (страница гарантии) */
+.dlv-ask--nt { grid-template-columns: 64px minmax(0, 1fr) auto; }
+@media (max-width: 1100px) and (min-width: 761px) { .dlv-ask--nt .dlv-ask__b { grid-column: auto; } }
+/* мобилка: аватар по верхнему краю заголовка */
+@media (max-width: 760px) { .dlv-ask__ava { align-self: start; } }

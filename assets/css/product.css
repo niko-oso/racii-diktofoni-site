@@ -194,6 +194,8 @@
 .dl__g .ico { width: 19px; height: 19px; color: var(--acc); }
 .dl__g b { display: block; font-size: 14px; }
 .dl__g span span { color: var(--mute); }
+.dl__g a { display: block; color: var(--acc); font-weight: 600; }
+.dl__g a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 .help { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: var(--r); padding: 14px 16px; font-size: 14px; }
 .help b { display: block; font-size: 15px; }
