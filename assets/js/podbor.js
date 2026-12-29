@@ -294,7 +294,7 @@
             [['call', 'Звонок', 'phone'], ['tg', 'Telegram', 'chat'], ['max', 'MAX', 'chat']].map(function (c, i) { return '<label class="mf__chip"><input type="radio" name="ch" value="' + c[0] + '"' + (i ? '' : ' checked') + '><span>' + ico(c[2]) + c[1] + '</span></label>'; }).join('') +
           '</div></div>' +
           '<button class="btn btn--acc btn--block" type="submit">Проверить подбор</button>' +
-          '<small class="pd">Нажимая кнопку, вы&nbsp;соглашаетесь с&nbsp;<a href="#">политикой обработки персональных данных</a>. Ответы и&nbsp;3&nbsp;модели отправятся вместе с&nbsp;заявкой.</small>' +
+          '<small class="pd">Нажимая кнопку, вы&nbsp;соглашаетесь с&nbsp;<a href="doc.html?d=policy">политикой обработки персональных данных</a>. Ответы и&nbsp;3&nbsp;модели отправятся вместе с&nbsp;заявкой.</small>' +
         '</div></div><div class="pr__fph"><img src="assets/img/pq-office.jpg" alt="Специалист проверяет и настраивает рации" loading="lazy"></div></form>';
     wrap.classList.add('is-res'); res.hidden = false; card.hidden = true;
     step = N; save(); setUrl(true);

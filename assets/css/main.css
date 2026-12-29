@@ -2386,3 +2386,6 @@ html.mdl-lock { overflow: hidden; }
 .sq__rx .ico { width: 16px; height: 16px; }
 .sq__rx:hover { background: var(--soft-2); color: var(--txt); }
 .sq--m .sq__rx { right: 2px; }
+
+/* под футером не должно просвечивать светлое: высота страницы бывает дробной, браузер округляет её вверх — закрываем этот зазор цветом футера (тень не меняет высоту страницы) */
+.ftr { box-shadow: 0 4px 0 var(--ink); }

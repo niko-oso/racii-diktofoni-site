@@ -9,7 +9,7 @@
   var ico = function (n, c) { return '<svg class="ico' + (c ? ' ' + c : '') + '"><use href="#i-' + n + '"/></svg>'; };
   var rub = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NB) + NB + '₽'; };
   var PHONE = '+7 (988) 544-33-29';
-  var PD = '<small class="pd">Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="#">политикой обработки персональных данных</a>.</small>';
+  var PD = '<small class="pd">Нажимая кнопку, вы соглашаетесь с&nbsp;<a href="doc.html?d=policy">политикой обработки персональных данных</a>.</small>';
 
   function toast(msg) {
     var t = $('#toast'); if (!t) return;
@@ -264,7 +264,12 @@
     } else if (id === 'mAsk' || id === 'mReview') {
       setProd(m, p);
       if (id === 'mAsk') $('[data-t]', m).innerHTML = p ? 'Вопрос о&nbsp;модели' : 'Задайте вопрос инженеру';
-      if (id === 'mReview') { $('h3', m).innerHTML = p ? 'Отзыв о&nbsp;модели' : 'Ваш отзыв'; }
+      if (id === 'mReview') {
+        var sh = o.hasAttribute('data-mshop'), sp = $('h3 + p', m);
+        $('h3', m).innerHTML = sh ? 'Отзыв о&nbsp;магазине' : p ? 'Отзыв о&nbsp;модели' : 'Ваш отзыв';
+        sp.innerHTML = sh ? 'Как прошли консультация, оплата, доставка или&nbsp;сервис? Напишите, что понравилось и&nbsp;что стоит улучшить.' : 'Помогите другим выбрать: где пользовались и&nbsp;как рация себя показала.';
+        $('textarea', m).placeholder = sh ? 'Что понравилось, что нет, что стоит улучшить' : 'Что понравилось, что нет, в каких условиях пользовались';
+      }
     } else if (id === 'mParts') {
       var pp = pageProd() || { p: +(o.dataset.price || 0) }, part = Math.ceil(pp.p / 4), d = new Date(), M = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
       setProd(m, pageProd());
